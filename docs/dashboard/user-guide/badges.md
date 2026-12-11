@@ -20,7 +20,7 @@ Examples:
 ![SkillTree New Badge](../../screenshots/admin/modal-badges-new_badge.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
 :::
 
 Creating badges is simple: 
