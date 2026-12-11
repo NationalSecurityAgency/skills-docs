@@ -497,9 +497,9 @@ skills.config.exponentialBackOffRate=2
 ```
 
 :::tip
-These two backoff properties also configure AI grading retries. When omitted, AI grading uses different
+These two backoff properties also configure SI grading retries. When omitted, SI grading uses different
 fallback defaults: a base delay of 1,800 seconds and a multiplier of 1. Explicitly setting either property
-overrides its fallback for both general tasks and AI grading.
+overrides its fallback for both general tasks and SI grading.
 :::
 
 Tasks explicitly marked as non-retryable stop immediately instead of following this retry policy.
@@ -1045,21 +1045,21 @@ The dashboard user interface will also display a warning message on a flagged pr
 
 If an administrator does not retain the project within the `expirationGracePeriod` days, the project is permanently removed.
 
-### AI Assistant Configuration
+### SI Assistant Configuration
 
-The AI Assistant enhances content creation by generating learning materials automatically. To enable this feature, configure the following settings:
+The SI Assistant enhances content creation by generating learning materials automatically. To enable this feature, configure the following settings:
 
 #### Prerequisites
 - **OpenAI API Key**: A valid API key with access to OpenAI's Chat Completions API
 - **API Endpoint Access**: The service requires outbound access to:
-    - `<openai-host>/v1/chat/completions` - Primary endpoint for AI text generation
+    - `<openai-host>/v1/chat/completions` - Primary endpoint for SI text generation
     - `<openai-host>/v1/models` - Endpoint for retrieving available models
 
-#### Enabling the AI Assistant
-Add this property to enable the AI Assistant in your SkillTree Dashboard:
+#### Enabling the SI Assistant
+Add this property to enable the SI Assistant in your SkillTree Dashboard:
 
 ```properties
-# Enable AI Assistant integration
+# Enable SI Assistant integration
 skills.config.ui.enableOpenAIIntegration=true
 
 # Required: Your OpenAI API key
@@ -1068,62 +1068,62 @@ skills.openai.key=your-api-key-here
 # Optional: Set a different OpenAI API endpoint (default: http://localhost:50001)
 # skills.openai.host=https://your-custom-openai.com
 
-# Optional: Default model to use for AI generation (e.g., "gpt-4", "gpt-3.5-turbo")
+# Optional: Default model to use for SI generation (e.g., "gpt-4", "gpt-3.5-turbo")
 # skills.config.ui.openaiDefaultModel=gpt-4
 
 # Optional: Default temperature setting (0.0 to 1.0, where 0 is more deterministic)
 # skills.config.ui.openaiModelDefaultTemperature=0.5
 
-# Required: Model used for AI grading
+# Required: Model used for SI grading
 skills.openai.gradingModel=gpt-4
 
-# Optional: Temperature used for AI grading setting (default: 0.0)
+# Optional: Temperature used for SI grading setting (default: 0.0)
 # skills.openai.gradingModelTemperature=0.5
 
-# Optional: Custom footer message to display in the AI Assistant interface
-# skills.config.ui.openaiFooterMsg=AI-generated content should be reviewed before use
+# Optional: Custom footer message to display in the SI Assistant interface
+# skills.config.ui.openaiFooterMsg=SI-generated content should be reviewed before use
 ```
 
 ::: tip
-AI prompts can be customized via `Settings -> AI Prompts` in the Dashboard, which requires the `root` role.
+SI prompts can be customized via `Settings -> SI Prompts` in the Dashboard, which requires the `root` role.
 :::
 
-#### AI Grading
+#### SI Grading
 
 ``skills.openai.gradingModel`` selects the server-side model for grading text-input quiz answers and is unconfigured
 by default. ``skills.openai.gradingModelTemperature`` defaults to ``0.0``.
 Configure confidence, answer length, and retries with the following defaults:
 
 ```properties
-# Default minimum confidence for AI grading (percentage; question settings may override it)
+# Default minimum confidence for SI grading (percentage; question settings may override it)
 skills.openai.textInputAiGraderDefaultMinimumConfidenceLevel=75
-# Maximum characters in the correct answer configured for AI grading
+# Maximum characters in the correct answer configured for SI grading
 skills.config.ui.maxTextInputAiGradingCorrectAnswerLength=10000
-# Retry limit for failed AI grading tasks
+# Retry limit for failed SI grading tasks
 skills.config.aiGraderMaxRetries=48
 ```
 
-The confidence setting supplies the default for question-level AI grading configuration; valid question values are
+The confidence setting supplies the default for question-level SI grading configuration; valid question values are
 greater than 0 and no greater than 100. The correct-answer limit applies to the grading reference answer,
 not the trainee's submitted response.
-AI grading initially uses ``skills.config.taskSchedulingDelayInSeconds`` and, after failures, the shared
+SI grading initially uses ``skills.config.taskSchedulingDelayInSeconds`` and, after failures, the shared
 ``skills.config.exponentialBackOffSeconds`` and ``skills.config.exponentialBackOffRate`` properties described
 in [Asynchronous Task Scheduling and Retry](#asynchronous-task-scheduling-and-retry).
-When those backoff properties are omitted, AI grading retries use a 1,800-second base delay and a multiplier of 1.
+When those backoff properties are omitted, SI grading retries use a 1,800-second base delay and a multiplier of 1.
 
-#### AI Prompt and Generation Status Settings
+#### SI Prompt and Generation Status Settings
 
-Configure the length of prompts edited in ``Settings -> AI Prompts`` and the interval between status messages
+Configure the length of prompts edited in ``Settings -> SI Prompts`` and the interval between status messages
 while content generation has not yet returned any content:
 
 ```properties
-# Maximum characters in an AI prompt edited through Dashboard settings
+# Maximum characters in an SI prompt edited through Dashboard settings
 skills.config.ui.maxAiPromptLength=5000
 # Interval between generation status messages, in milliseconds
 skills.config.ui.openaiTakingLongerThanExpectedTimeoutPerMsg=12000
 ```
 
-``skills.config.ui.maxAiPromptLength`` limits configured prompt templates, not AI chat conversation history.
+``skills.config.ui.maxAiPromptLength`` limits configured prompt templates, not SI chat conversation history.
 The status interval controls UI messages; it does not cancel the provider request or impose a generation timeout.
 
 The generation status messages can also be customized as an indexed list. The following are the defaults:
@@ -1137,12 +1137,12 @@ skills.config.ui.openaiTakingLongerThanExpectedMessages[4]=This is taking longer
 skills.config.ui.openaiTakingLongerThanExpectedMessages[5]=I am trying but unfortunately it is still taking way longer than expected.
 ```
 
-#### AI Grading Text Logging
+#### SI Grading Text Logging
 
-Full AI grading prompts and responses are excluded from logs by default. Enable text logging for debugging:
+Full SI grading prompts and responses are excluded from logs by default. Enable text logging for debugging:
 
 ```properties
-# Log AI grading prompt and response text (default: false)
+# Log SI grading prompt and response text (default: false)
 skills.openai.logPromptAndResponseText=true
 ```
 
@@ -1152,14 +1152,14 @@ when parsing fails. Restart ``skills-service`` after changing these properties.
 
 #### Request and Consumption Limits
 
-The AI Assistant enforces server-side limits on chat requests, including requests made directly to `/openai/chat`.
+The SI Assistant enforces server-side limits on chat requests, including requests made directly to `/openai/chat`.
 The following defaults are enabled automatically and can be overridden using application properties.
 They are intentionally generous starting values for local testing; tune them for your deployment's workload and provider capacity.
 Restart SkillTree after changing these settings.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `skills.openai.limits.allowedModels` | Empty list | Models permitted for AI chat. An empty list allows any model accessible to the configured provider key. When populated, matching is exact and case-sensitive, and the model selector only lists permitted models returned by the provider. |
+| `skills.openai.limits.allowedModels` | Empty list | Models permitted for SI chat. An empty list allows any model accessible to the configured provider key. When populated, matching is exact and case-sensitive, and the model selector only lists permitted models returned by the provider. |
 | `skills.openai.limits.maxRequestBytes` | `10485760` (10 MiB) | Maximum size of the entire JSON request body, enforced before deserialization. Also applies to chunked requests and requests without a `Content-Length` header. |
 | `skills.openai.limits.maxMessages` | `1000` | Maximum number of messages in the submitted conversation history, including both user and assistant messages. |
 | `skills.openai.limits.maxMessageCharacters` | `1000000` | Maximum content length of any individual submitted message. |
@@ -1167,7 +1167,7 @@ Restart SkillTree after changing these settings.
 | `skills.openai.limits.maxOutputTokens` | `32768` | Maximum completion tokens requested from the provider through `max_completion_tokens`. The selected provider/model must support and honor this parameter. This is a ceiling, not the number of tokens necessarily generated. |
 | `skills.openai.limits.requestsPerMinutePerUser` | `600` | Maximum admitted chat requests per authenticated user during a fixed one-minute window. Users are identified by their authenticated user ID, rather than their IP address. |
 | `skills.openai.limits.requestsPerMinuteGlobal` | `6000` | Maximum admitted chat requests across all users on one SkillTree instance during a fixed one-minute window. |
-| `skills.openai.limits.maxConcurrentRequestsGlobal` | `200` | Maximum active AI chat streams across all users on one SkillTree instance. Excess requests are rejected immediately rather than queued. |
+| `skills.openai.limits.maxConcurrentRequestsGlobal` | `200` | Maximum active SI chat streams across all users on one SkillTree instance. Excess requests are rejected immediately rather than queued. |
 
 Character limits count UTF-16 code units in submitted message content, including conversation history.
 They do not count JSON formatting or the server's configured system prompt, and they are not token counts.
@@ -1198,7 +1198,7 @@ In a deployment with multiple replicas, the effective request allowance and acti
 Fixed rate windows can also allow bursts around window boundaries; the separate active-stream cap limits simultaneous work.
 Use a shared gateway if deployment-wide rate or concurrency enforcement is required.
 
-These controls apply to AI Assistant chat. AI quiz-answer grading uses its existing server-selected model and scheduled retry policy.
+These controls apply to SI Assistant chat. SI quiz-answer grading uses its existing server-selected model and scheduled retry policy.
 Request limits do not impose a monetary budget; configure a hard usage or spending limit with the provider where supported, and verify that it rejects excess usage rather than only sending budget alerts.
 
 #### Measuring Requests During Testing
@@ -1206,7 +1206,7 @@ Request limits do not impose a monetary budget; configure a hard usage or spendi
 The backend logs input sizes at **INFO** level without including message contents:
 
 ```text
-AI chat input sizes: model=[...], messageCount=[12], totalCharacters=[18432], largestMessageCharacters=[4096], maxOutputTokens=[32768]
+SI chat input sizes: model=[...], messageCount=[12], totalCharacters=[18432], largestMessageCharacters=[4096], maxOutputTokens=[32768]
 ```
 
 `totalCharacters` measures all submitted message content, while `largestMessageCharacters` measures the largest individual message.
