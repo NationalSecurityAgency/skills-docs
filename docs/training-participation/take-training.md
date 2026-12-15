@@ -24,6 +24,10 @@ From here users can proceed to:
 
 At the bottom of the page, you'll find a **Download Transcript** button that allows you to save a detailed record of your training progress. For more information about the transcript and its contents, check out the [Transcript](/training-participation/take-training.html#transcript) section.
 
+::: tip Good To Know
+If this training uses skills from the Skills Catalog, eligible progress you've already earned on those skills can count here too. While SkillTree syncs that credit, the progress home page may show **Loading your latest progress**. You can keep browsing. The home page refreshes automatically when the sync finishes.
+:::
+
 ::: tip
 If the project has not been added to your homepage, you will see a `My Projects +` button shortcut at the top of the page to seamlessly add this project to your training portfolio.
 To learn more about managing your training portfolio on the homepage, please visit the [Home Page](/training-participation/training-portfolio.html#home-page) section.
