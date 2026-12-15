@@ -8,6 +8,24 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 
 </conditional>
 
+## 5.1
+<release-date date="December 2026" />
+
+<span aria-hidden="true">🛠️</span> **Training administration**
+
+- **Skills Catalog credit follows project participation.** Learners receive credit for imported skills once they visit a project’s Progress and Rankings page or earn at least one point in that project. Any eligible progress they earned on the original skills carries over automatically, even if they earned it before participating in the project.
+- **Copy questions between quizzes or between surveys.** Copy one or more questions to another quiz or survey of the same type that you administer. The copies appear in their original order after the destination’s existing questions.
+- **Remove a learner’s project progress.** In the project’s **Users** area, use **Remove User** to clear a learner’s participation and permanently delete their progress in that project. The learner keeps their account, roles, and access. The project’s activity history records the removal.
+- **Browse large lists of shared prerequisites.** The available prerequisites table now supports pagination. To search shared skills in the learning path’s From picker, select Include skills shared from other projects.
+- **Review more self-report requests at once.** The approval queue now offers page sizes of 50 and 100 requests.
+- **Refine SI-generated quiz questions with follow-up prompts.** The SI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
+
+<span aria-hidden="true">🎓</span> **Learner experience**
+
+- **Switch to a compact progress view.** Choose between **Compact** and **Expanded** views on project and subject progress pages. Project admins can set the default, and learners can choose their own default in **User Preferences**. Skills displays embedded through the Skills Client remember the learner’s choice in their browser.
+- **See what’s next in your learning path.** After completing a skill or project badge, follow the **Up Next** link to the next available step. If the next item is locked, the link can take you to an unfinished prerequisite.
+- **Follow links in PDF slides.** Open web links and jump to other pages in the PDF directly from the slide viewer, even in full-screen mode.
+
 ## 5.0
 <release-date date="October 2026" />
 
