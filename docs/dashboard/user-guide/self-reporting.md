@@ -45,7 +45,7 @@ the available Quizzes or Surveys.
 ![Quiz Skill Configuration Screenshot](../../screenshots/admin/component-quiz-skill.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
 :::
 
 ::: tip Useful Tips

@@ -11,7 +11,7 @@ To create a skill, navigate to ``Project -> Subject`` then click on ``Skill +``,
 ![SkillTree Skills Page](../../screenshots/admin/modal-skills-new_skill.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
 :::
 
 | Property                                                                         | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 

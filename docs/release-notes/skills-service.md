@@ -25,7 +25,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 - **[Markdown Editing](/dashboard/user-guide/rich-text-editor.html)** - Enhanced the Rich Text Editor to support Markdown editing alongside the existing WYSIWYG (What You See Is What You Get) mode
 - **[Skill Copying](/dashboard/user-guide/skills.html#copying-skills-into-hidden-subjects)** - Added support for copying skills into hidden subjects, making it easier to prepare content before making it available to trainees
 - **[Contact Project Administrators](/dashboard/user-guide/quizzes-and-surveys.html#skill-association)** - Added a Contact button to the associated skills table on quiz and survey administration pages to email administrators of projects you cannot administer
-- **Software Stack Upgrades** - Upgraded Spring Boot, Spring AI, and Spring AWS
+- **Software Stack Upgrades** - Upgraded Spring Boot, Spring SI, and Spring AWS
 - **Database Migration Tool** - Migrated database schema management from Liquibase to Flyway
 - **Bug Fixes**
 
@@ -119,9 +119,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 ## 4.1
 <release-date date="February 2026" />
-- ✨ **[AI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#ai-powered-grading)** - Streamlined grading experience for Input Text questions using AI technology
-  - Configure the AI grader with correct answers and confidence thresholds directly from question cards
-  - Automatic AI grading with transparency through confidence levels and detailed reasoning
+- ✨ **[SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#ai-powered-grading)** - Streamlined grading experience for Input Text questions using SI technology
+  - Configure the SI grader with correct answers and confidence thresholds directly from question cards
+  - Automatic SI grading with transparency through confidence levels and detailed reasoning
   - Manual grade-override functionality with optional user email notifications
   - Failed grading attempts are automatically retried
 - **Self-Admin Removal** - Allow users to remove themselves from admin roles
@@ -134,8 +134,8 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 ## 4.0
 <release-date date="January 2026" />
-- ✨ [AI-Powered Content Generation](/dashboard/user-guide/ai-assistant.html)
-  - **AI Assistant Integration**: Streamline your content creation with our new AI Assistant, now available for generating high-quality skill descriptions and quiz questions
+- ✨ [SI-Powered Content Generation](/dashboard/user-guide/ai-assistant.html)
+  - **SI Assistant Integration**: Streamline your content creation with our new SI Assistant, now available for generating high-quality skill descriptions and quiz questions
   - **Smart Quiz Creation**: Automatically generate complete quizzes for skills based on their descriptions, complete with multiple-choice questions and answers
 - **Improved Learning Path Display**: Better handling of large skill sets with optimized rendering and navigation as well as full-screen display option
 - **Improved Skill Navigation**: Quick access to adjacent skills with Previous and Next buttons in the Admin Skill Details page

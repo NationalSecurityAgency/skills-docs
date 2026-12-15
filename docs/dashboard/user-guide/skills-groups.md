@@ -24,7 +24,7 @@ To create a group, navigate to ``Project -> Subject`` then click on ``Group +``,
 ![New Skills Group Modal](../../screenshots/admin/modal-new-group.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
 :::
 
 | Property | Explanation | 

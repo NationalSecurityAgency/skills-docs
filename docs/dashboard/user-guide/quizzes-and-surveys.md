@@ -47,7 +47,7 @@ in order to earn the skill and its points. In the case of a quiz, then the quiz 
 Quizzes support five types of questions:
 - [Multiple Choice](#multiple-choice-questions) - Single correct answer
 - [Multiple Answers](#multiple-answers-questions) - Multiple correct choices; all must be selected to earn credit
-- [Input Text](#input-text-questions) - Free-form text response, graded manually or with AI when configured
+- [Input Text](#input-text-questions) - Free-form text response, graded manually or with SI when configured
 - [Matching](#matching-questions) - Match items from one list with their correct matches in another list
 - [Fill-in-the-Blank](#fill-in-the-blank-questions) - Enter missing words or phrases; answers are automatically graded against the accepted answers configured for each blank
 
@@ -71,7 +71,7 @@ Use the `Preview` button on the top left below the Quiz name in order to see wha
 :::
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate quiz questions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-single-quiz-question-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate quiz questions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-single-quiz-question-generation)
 :::
 
 ### Multiple Choice Questions
@@ -120,7 +120,7 @@ On a quiz, participants must select all correct options and no incorrect options
 
 ### Input Text Questions
 
-Input Text questions let participants write a free-form response instead of choosing from predefined options. This question type is available for both quizzes and surveys. Quiz responses require [manual grading](#manual-answer-grading) or [AI grading](#ai-powered-grading) when configured; survey responses are collected without grading.
+Input Text questions let participants write a free-form response instead of choosing from predefined options. This question type is available for both quizzes and surveys. Quiz responses require [manual grading](#manual-answer-grading) or [SI grading](#ai-powered-grading) when configured; survey responses are collected without grading.
 
 To create an Input Text question:
 
@@ -136,7 +136,7 @@ For example:
 Question: Explain how you would identify and report a phishing email.
 ```
 
-For manually graded quizzes, administrators mark each response as correct or wrong after submission. If AI grading is enabled for the question, the configured AI grader evaluates the response. Unlike Fill-in-the-Blank questions, Input Text responses are not automatically checked against a list of accepted words or phrases.
+For manually graded quizzes, administrators mark each response as correct or wrong after submission. If SI grading is enabled for the question, the configured SI grader evaluates the response. Unlike Fill-in-the-Blank questions, Input Text responses are not automatically checked against a list of accepted words or phrases.
 
 ### Matching Questions
 
@@ -165,7 +165,7 @@ Each configured pair defines a correct match; you do not need to check correct-a
 
 ### Fill-in-the-Blank Questions
 
-Fill-in-the-Blank questions let participants complete a statement by entering missing words or phrases directly into the question. This question type is available for quizzes, not surveys, and does not require manual or AI grading.
+Fill-in-the-Blank questions let participants complete a statement by entering missing words or phrases directly into the question. This question type is available for quizzes, not surveys, and does not require manual or SI grading.
 
 To create a Fill-in-the-Blank question:
 
@@ -264,62 +264,62 @@ When overriding a grade, the system presents a modal dialog where administrators
 - Provide an optional justification for the grade change
 - Choose whether to notify the user of the grade update
 
-### AI-Powered Grading 
+### SI-Powered Grading 
 <since project="skills-service" version="4.1" />
 
-SkillTree now supports AI-powered grading for text input questions, enabling automated evaluation of free-form responses using Large Language Models (LLMs). This feature helps reduce the manual grading burden while maintaining consistent and accurate assessment.
+SkillTree now supports SI-powered grading for text input questions, enabling automated evaluation of free-form responses using Large Language Models (LLMs). This feature helps reduce the manual grading burden while maintaining consistent and accurate assessment.
 
 **Key Features:**
-- **Automated Grading**: Text input answers are automatically graded using AI models
-- **Confidence Scoring**: AI provides confidence levels for each grading decision
+- **Automated Grading**: Text input answers are automatically graded using SI models
+- **Confidence Scoring**: SI provides confidence levels for each grading decision
 - **Configurable Thresholds**: Administrators set minimum confidence levels for automatic grading
 
-#### Configuring AI Grading
+#### Configuring SI Grading
 
-To enable AI grading for text input questions:
+To enable SI grading for text input questions:
 
 1. Navigate to the ``Quizzes and Surveys -> Quiz -> Questions`` page
-2. Click on the **AI Grader** button next to the Input Text question
+2. Click on the **SI Grader** button next to the Input Text question
 
 ![component-ai-text-input-grader.png](../../screenshots/admin/component-ai-text-input-grader.png)
 
 Configure the following settings:
 | Setting                          | Description                                                                                                       |
 |:---------------------------------|:------------------------------------------------------------------------------------------------------------------|
-| **AI Grader Enabled**            | Toggle to activate AI-powered grading for text input questions                                                    |
-| **Grading Instructions**         | Enter grading instructions, including a preferred answer and any specific criteria for the AI to evaluate answers |
+| **SI Grader Enabled**            | Toggle to activate SI-powered grading for text input questions                                                    |
+| **Grading Instructions**         | Enter grading instructions, including a preferred answer and any specific criteria for the SI to evaluate answers |
 | **Minimum Correct Confidence %** | Set the confidence threshold (1-100%) for automatic grading                                                       |
 
-##### AI Grading Process
+##### SI Grading Process
 
-When AI grading is enabled:
+When SI grading is enabled:
 
-1. **Automatic Submission**: Text input answers are automatically submitted for AI evaluation after quiz completion
-2. **AI Evaluation**: The AI model evaluates each answer using the provided grading instructions 
-3. **Confidence Assessment**: The AI provides a confidence score and a justification for each grading decision
+1. **Automatic Submission**: Text input answers are automatically submitted for SI evaluation after quiz completion
+2. **SI Evaluation**: The SI model evaluates each answer using the provided grading instructions 
+3. **Confidence Assessment**: The SI provides a confidence score and a justification for each grading decision
 4. **Result Processing**: 
    - Answers meeting or exceeding the minimum confidence level are automatically graded as correct
    - Answers below the threshold are graded as incorrect
 5. **Final Grading**: The quiz attempt is finalized once all answers are graded (either automatically or manually)
 
-#### AI Grading Preview
+#### SI Grading Preview
 
-While configuring AI grading for your text input questions, you can test and refine your grading configuration using the AI Grading Preview feature. This allows you to enter sample answers and see how the AI model will grade them based on your current settings.
+While configuring SI grading for your text input questions, you can test and refine your grading configuration using the SI Grading Preview feature. This allows you to enter sample answers and see how the SI model will grade them based on your current settings.
 
-To use the AI Grading Preview, enter a sample answer in the **Answer** field and click the **Test Answers** button.  This will show you the AI's grading decision, confidence level, and justification for each answer based on the current settings.
+To use the SI Grading Preview, enter a sample answer in the **Answer** field and click the **Test Answers** button.  This will show you the SI's grading decision, confidence level, and justification for each answer based on the current settings.
 
 **What the Preview Shows:**
 
-- **Grading Decision**: Whether the AI would mark the answer as correct or incorrect
-- **AI Confidence Level**: The AI's confidence level in its grading decision (0-100%)
-- **AI Justification**: The AI's explanation for why it made that particular grading decision
+- **Grading Decision**: Whether the SI would mark the answer as correct or incorrect
+- **SI Confidence Level**: The SI's confidence level in its grading decision (0-100%)
+- **SI Justification**: The SI's explanation for why it made that particular grading decision
 
 **Using Preview Results to Refine Settings:**
 
-- **Adjust Grading Instructions**: If the AI is consistently grading incorrectly, modify your grading instructions to be more specific
+- **Adjust Grading Instructions**: If the SI is consistently grading incorrectly, modify your grading instructions to be more specific
 - **Fine-tune Confidence Thresholds**: Based on preview results, adjust your minimum confidence percentage
 - **Test Edge Cases**: Try various answer formats, partial answers, and common misconceptions
-- **Iterate and Improve**: Continue testing until the AI's grading aligns with your expectations
+- **Iterate and Improve**: Continue testing until the SI's grading aligns with your expectations
 
 **Best Practices for Preview Testing:**
 
@@ -328,31 +328,31 @@ To use the AI Grading Preview, enter a sample answer in the **Answer** field and
 - **Validate Consistency**: Ensure similar answers receive similar grading decisions
 - **Document Decisions**: Keep notes of which preview results you agree or disagree with for future reference
 
-The AI Grading Preview helps ensure your AI grading configuration will work effectively before deploying it to live quiz attempts, reducing the need for manual corrections after implementation.
+The SI Grading Preview helps ensure your SI grading configuration will work effectively before deploying it to live quiz attempts, reducing the need for manual corrections after implementation.
 
-#### Monitoring AI Grading
+#### Monitoring SI Grading
 
-Administrators can monitor AI grading results by visiting the [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) page and then selecting the run details button to the right of the user to view details of that particular Quiz/Survey run.
+Administrators can monitor SI grading results by visiting the [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) page and then selecting the run details button to the right of the user to view details of that particular Quiz/Survey run.
 If a failure is encountered, the grading mechanism is designed with resiliency in mind and will continue retrying the
 grading for an extended period of time. The number of failed and remaining attempts are displayed both on the [Grading](/dashboard/user-guide/quizzes-and-surveys.html#answer-grading)
 and [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) pages. In the unlikely event that all attempts are exhausted, the system will email all quiz administrators and
 manual grading will be required.
 
-#### Manually Override AI Grade
+#### Manually Override SI Grade
 
-Administrators can manually override AI grades by navigating to
+Administrators can manually override SI grades by navigating to
 the [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) page and drilling down to a specific quiz run. Each
 graded Text Input question displays an "Override Grade" button in the top-right corner of the question section.
 
-When overriding an AI grade, the system presents a modal dialog where administrators can:
+When overriding an SI grade, the system presents a modal dialog where administrators can:
 - Provide an optional justification
 - Choose whether to notify the user of the updated decision
  
-#### Best Practices for AI Grading
+#### Best Practices for SI Grading
 
 - **Clear Grading Criteria**: Provide detailed, specific instructions for what constitutes correct answers
-- **Appropriate Confidence Thresholds**: Start with conservative thresholds (70-80%) and adjust based on AI performance
-- **Regular Review**: Periodically review AI-graded answers to ensure accuracy and consistency
+- **Appropriate Confidence Thresholds**: Start with conservative thresholds (70-80%) and adjust based on SI performance
+- **Regular Review**: Periodically review SI-graded answers to ensure accuracy and consistency
 
 #### Grading Notifications
 SkillTree will send email notifications to quiz administrators when grading is requested, and also send email notifications to quiz takers when answers are graded.
@@ -645,7 +645,7 @@ On the other hand associating a survey is method to get feedback about that skil
 data related to the skill.
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to auto generate new quizzes for existing skills amd associate the new quiz with the skill, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-quiz-generation-for-a-skill)
+Did you know, you can use **SkillTree's SI Assistant** to auto generate new quizzes for existing skills amd associate the new quiz with the skill, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-quiz-generation-for-a-skill)
 :::
 
 
