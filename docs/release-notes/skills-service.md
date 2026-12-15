@@ -18,7 +18,7 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 - **Remove a learner’s project progress.** In the project’s **Users** area, use **Remove User** to clear a learner’s participation and permanently delete their progress in that project. The learner keeps their account, roles, and access. The project’s activity history records the removal.
 - **Browse large lists of shared prerequisites.** The available prerequisites table now supports pagination. To search shared skills in the learning path’s From picker, select Include skills shared from other projects.
 - **Review more self-report requests at once.** The approval queue now offers page sizes of 50 and 100 requests.
-- **Refine SI-generated quiz questions with follow-up prompts.** The AI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
+- **Refine SI-generated quiz questions with follow-up prompts.** The SI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
 
 <span aria-hidden="true">🎓</span> **Learner experience**
 
