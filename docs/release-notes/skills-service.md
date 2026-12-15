@@ -16,9 +16,9 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 - **Skills Catalog credit follows project participation.** Learners receive credit for imported skills once they visit a project’s Progress and Rankings page or earn at least one point in that project. Any eligible progress they earned on the original skills carries over automatically, even if they earned it before participating in the project.
 - **Copy questions between quizzes or between surveys.** Copy one or more questions to another quiz or survey of the same type that you administer. The copies appear in their original order after the destination’s existing questions.
 - **Remove a learner’s project progress.** In the project’s **Users** area, use **Remove User** to clear a learner’s participation and permanently delete their progress in that project. The learner keeps their account, roles, and access. The project’s activity history records the removal.
-- **Find cross-project prerequisites for learning paths.** When setting up a learning path, you can sort and page through the skills that other projects have shared for use as prerequisites. You can also include those skills when searching in the prerequisite picker.
+- **Browse large lists of shared prerequisites.** The available prerequisites table now supports pagination. To search shared skills in the learning path’s From picker, select Include skills shared from other projects.
 - **Review more self-report requests at once.** The approval queue now offers page sizes of 50 and 100 requests.
-- **Refine AI-generated quiz questions with follow-up prompts.** The AI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
+- **Refine SI-generated quiz questions with follow-up prompts.** The AI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
 
 <span aria-hidden="true">🎓</span> **Learner experience**
 
