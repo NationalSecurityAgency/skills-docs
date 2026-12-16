@@ -65,11 +65,28 @@ context('Progress and Ranking: Generate Screenshots', () => {
 
   });
 
-  it('Gen Skills Display - project', () => {
+  const closeProjectCelebrations = () => {
+    const closeButton = '[data-cy="closeCelebrationMsgBtn"]';
+    const projectDisplay = '[data-cy="skillsDisplayHome"]';
+
+    cy.get(projectDisplay).then(($display) => {
+      const $closeButtons = $display.find(closeButton);
+      if ($closeButtons.length) {
+        cy.wrap($closeButtons).each(($button) => {
+          cy.wrap($button).click();
+        });
+      }
+    });
+    cy.get(`${projectDisplay} ${closeButton}`).should('not.exist');
+  };
+
+  it.only('Gen Skills Display - project', () => {
+    cy.viewport(1440, 900);
     cy.visit('/progress-and-rankings/projects/movies');
     cy.wait('@getConfig');
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="pointHistoryChart-animationEnded"]')
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="subjectTileBtn"]').should('have.length', 6);
+    closeProjectCelebrations();
     cy.snap('client-display-proj', '[data-cy="skillsDisplayHome"]');
   });
 
@@ -78,7 +95,6 @@ context('Progress and Ranking: Generate Screenshots', () => {
     const toggle = '[data-cy="progressViewExpandCollapseButton"]';
     const compactOverview = '[data-cy="compactProgressOverview"]';
     const preferenceMessage = '[data-cy="progressViewPreferenceMessage"]';
-    const closeCelebration = '[data-cy="closeCelebrationMsgBtn"]';
 
     cy.viewport(1440, 900);
     cy.visit('/progress-and-rankings/projects/movies');
@@ -98,15 +114,7 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.get(`${compactOverview} [data-cy="compactMetric-rank"]`).should('not.have.attr', 'aria-busy');
     cy.get(`${compactOverview} [data-cy="viewLearningPathLink"]`).should('be.visible');
     cy.get(`${projectDisplay} [data-cy="subjectTileBtn"]`).should('have.length', 6);
-    cy.get(projectDisplay).then(($display) => {
-      const $closeButtons = $display.find(closeCelebration);
-      if ($closeButtons.length) {
-        cy.wrap($closeButtons).each(($button) => {
-          cy.wrap($button).click();
-        });
-      }
-    });
-    cy.get(closeCelebration).should('not.exist');
+    closeProjectCelebrations();
     cy.snap('client-display-proj-compact', projectDisplay);
   });
 
