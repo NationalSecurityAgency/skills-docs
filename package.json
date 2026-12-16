@@ -20,14 +20,14 @@
     "vue": "3.5.47"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.19",
-    "@vuepress/plugin-register-components": "2.0.0-rc.66",
-    "@vuepress/plugin-search": "2.0.0-rc.70",
-    "@vuepress/theme-default": "2.0.0-rc.69",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/plugin-register-components": "2.0.0-rc.143",
+    "@vuepress/plugin-search": "2.0.0-rc.144",
+    "@vuepress/theme-default": "2.0.0-rc.144",
     "cypress": "16.6.0",
     "cypress-real-events": "1.15.1",
     "license-checker": "25.0.1",
     "sass-embedded": "1.109.0",
-    "vuepress": "2.0.0-rc.19"
+    "vuepress": "2.0.0-rc.33"
   }
 }

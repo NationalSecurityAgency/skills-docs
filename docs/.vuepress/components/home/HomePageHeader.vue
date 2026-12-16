@@ -1,39 +1,40 @@
 <script setup>
+import { VPImage } from '@vuepress/theme-default/client'
 
+const logo = {
+  light: '/img/skilltree_logo.svg',
+  dark: '/img/skilltree_logo_dark_mode.svg',
+  alt: 'SkillTree',
+  width: 716,
+  height: 384,
+}
 </script>
 
 <template>
-  <div class="" style="margin-top: 3rem;">
-      <div class="vp-hero">
-        <div class="">
-          <img height="280"
-               class="logo"
-               :src="$withBase('/img/skilltree_logo.svg')"
-               alt="SkillTree Logo"/>
-
-          <img height="280"
-               class="darkModeLogo"
-               :src="$withBase('/img/skilltree_logo_dark_mode.svg')"
-               alt="SkillTree Darkmode Logo"/>
-        </div>
-        <h1 class="vp-hero-description" style="font-weight: 500;">A micro-learning gamification platform</h1>
-        <p class="">
-          <a href="overview/"
-             style="font-size: 1.5rem;"
-           class="st-home-button">Read Docs</a>
-        </p>
-      </div>
-  </div>
+  <header class="st-home-hero">
+    <VPImage :image="logo" class="st-home-logo" />
+    <h1>A micro-learning gamification platform</h1>
+    <a :href="$withBase('/overview/')" class="st-home-button">Read Docs</a>
+  </header>
 </template>
 
 <style scoped>
-.darkModeLogo {
-  display: none;
+.st-home-hero {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
 }
-[data-theme='dark'] .darkModeLogo {
-  display: inline-block;
+
+.st-home-hero :deep(.st-home-logo) {
+  width: min(100%, 26rem);
+  height: auto;
+  margin: 0 auto;
 }
-[data-theme='dark'] .logo {
-  display: none;
+
+.st-home-hero h1 {
+  margin: 1.25rem 0 1.5rem;
+  color: var(--vp-c-text-2);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.3;
 }
 </style>

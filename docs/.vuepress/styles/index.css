@@ -1,28 +1,34 @@
 :root {
-  --vp-c-accent: #163f2c;
-
-  --content-width: 1200px;
-  --homepage-width: 1200px;
-
+  --vp-c-brand: #163f2c;
 }
 
 [data-theme='dark'] {
-  --vp-c-accent: #ddfaee;
+  --vp-c-brand: #ddfaee;
 }
 
-.st-home-button {
+.vp-home .vp-home-content,
+.vp-doc-layout.has-aside .content > .content-container {
+  max-width: 1200px;
+}
+
+.st-home-page .vp-home > .vp-home-hero {
+  display: none;
+}
+
+.vp-doc a.st-home-button {
   display: inline-block;
   box-sizing: border-box;
   padding: 0.5rem 1.5rem;
   border-radius: 8px;
-  background-color: #198754 !important;
-  color: white !important;
+  background-color: #157347;
+  color: white;
   font-size: 1.2rem;
-  text-decoration: none !important;
+  text-decoration: none;
 }
 
-.st-home-button:hover {
-  background-color: #2d7853;
+.vp-doc a.st-home-button:hover {
+  background-color: #115c3a;
+  color: white;
 }
 
 .st-text-uppercase {
