@@ -541,8 +541,16 @@ To use an existing Quiz/Survey as a template you can easily copy its declaration
 To copy a Quiz/Survey please use the ![copy button](./screenshots/copy_btn.png) button available on a quizzes/surveys administration page.
 The system will prompt you to enter a new Quiz/Survey name and optionally modify the Quiz/Survey id.
 
-Similarly, to copy a question please use the ![copy button](./screenshots/copy_btn.png) button available on a questions page within a single Quiz/Survey administration.
+To duplicate a question within the same quiz or survey, use the ![copy button](./screenshots/copy_btn.png) button on its **Questions** page.
 
+### Copy questions to another quiz or survey
+
+You can copy one, several, or all questions to another quiz or survey you administer. Quiz questions can only be copied to another quiz, and survey questions can only be copied to another survey. The original questions stay in place, and you can edit each copy independently.
+
+1. Open the **Questions** page of the quiz or survey you want to copy from.
+2. In the **Questions** header above the question list, turn on **Select Questions**. Use the checkbox at the top of each question card to select individual questions, or click **Select All** just above the first question.
+3. After selecting at least one question, click **Action** next to **Select Questions** in the header. In the menu, choose **Copy to Another Quiz**. This menu label is the same for quizzes and surveys.
+4. In the **Copy Questions** dialog, select the destination from **Copy Question To**, then click **Copy**.
 
 ## Results
 Summarized quiz/survey results can be located on the Results page (``Quizzes and Surveys -> Quiz/Survey -> Results ``). 
