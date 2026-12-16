@@ -51,7 +51,9 @@ If you're viewing SkillTree training inside another web application, SkillTree s
 
 ## My Rank Page
 
-In **Expanded** view, click the **View** button inside the **My Rank** card to open the My Rank page. This page provides a comprehensive overview of your ranking, including:
+To open the My Rank page, select **View** in the **My Rank** card in **Expanded** view, or select **Rank details** in **Compact** view when the link is available.
+
+The My Rank page shows:
 - **Your Rank**: Your current position among all participants
 - **Current Level**: Your current skill level
 - **Total Points**: Your cumulative points across all skills
@@ -68,7 +70,9 @@ Use the **10 Around Me** button to see your position relative to other participa
 
 ## My Badges Page
 
-In **Expanded** view, click the **View** button inside the **My Badges** card to open the My Badges page. This page provides a comprehensive overview of your earned and available badges, including:
+To open the My Badges page, select **View** in the **My Badges** card in **Expanded** view, or select **View badges** in **Compact** view when the link is available.
+
+The My Badges page shows:
 
 - **My Earned Badges**: A list of badges you've earned
 - **Available Badges**: A list of badges you can still earn
