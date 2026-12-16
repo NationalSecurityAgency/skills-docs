@@ -65,12 +65,57 @@ context('Progress and Ranking: Generate Screenshots', () => {
 
   });
 
+  const closeProjectCelebrations = () => {
+    const closeButton = '[data-cy="closeCelebrationMsgBtn"]';
+    const projectDisplay = '[data-cy="skillsDisplayHome"]';
+
+    cy.get(projectDisplay).then(($display) => {
+      const $closeButtons = $display.find(closeButton);
+      if ($closeButtons.length) {
+        cy.wrap($closeButtons).each(($button) => {
+          cy.wrap($button).click();
+        });
+      }
+    });
+    cy.get(`${projectDisplay} ${closeButton}`).should('not.exist');
+  };
+
   it('Gen Skills Display - project', () => {
+    cy.viewport(1440, 900);
     cy.visit('/progress-and-rankings/projects/movies');
     cy.wait('@getConfig');
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="pointHistoryChart-animationEnded"]')
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="subjectTileBtn"]').should('have.length', 6);
+    closeProjectCelebrations();
     cy.snap('client-display-proj', '[data-cy="skillsDisplayHome"]');
+  });
+
+  it('Capture the Movies project and its subjects in Compact view', () => {
+    const projectDisplay = '[data-cy="skillsDisplayHome"]';
+    const toggle = '[data-cy="progressViewExpandCollapseButton"]';
+    const compactOverview = '[data-cy="compactProgressOverview"]';
+    const preferenceMessage = '[data-cy="progressViewPreferenceMessage"]';
+
+    cy.viewport(1440, 900);
+    cy.visit('/progress-and-rankings/projects/movies');
+    cy.wait('@getConfig');
+    cy.get(toggle).should('be.visible').and('be.enabled').then(($toggle) => {
+      // The screenshot account may already default to Compact view.
+      if ($toggle.attr('aria-expanded') === 'true') {
+        // Let Chart.js finish rendering before collapsing the expanded overview.
+        cy.get('[data-cy="pointHistoryChart-animationEnded"]').should('exist');
+        cy.get(toggle).click();
+        cy.get(`${preferenceMessage} button[aria-label="Close"]`).click();
+        cy.get(preferenceMessage).should('not.exist');
+      }
+    });
+
+    cy.get(compactOverview).should('be.visible');
+    cy.get(`${compactOverview} [data-cy="compactMetric-rank"]`).should('not.have.attr', 'aria-busy');
+    cy.get(`${compactOverview} [data-cy="viewLearningPathLink"]`).should('be.visible');
+    cy.get(`${projectDisplay} [data-cy="subjectTileBtn"]`).should('have.length', 6);
+    closeProjectCelebrations();
+    cy.snap('client-display-proj-compact', projectDisplay);
   });
 
   it('Gen Skills Display - Learning Path', () => {

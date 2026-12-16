@@ -257,8 +257,14 @@ specific subject and metrics on the project page will be for the entire project.
 SkillTree JS display libraries are integrated into your existing web-based application which provide your users a fully
 interactive user ranking and progress display. The screenshots below highlight some of the features of this display. 
 
-This is a landing page for the display components that shows user's progress and ranking:
-![Client Display Project Page](../screenshots/progress-and-ranking/client-display-proj.png)
+**Expanded view** shows detailed progress and ranking on the project landing page.
+![Movies project Skills Display in Expanded view](../screenshots/progress-and-ranking/client-display-proj.png)
+
+------------------------
+------------------------
+
+**[Compact view](/training-participation/take-training.html#compact-progress-view)** summarizes the same project's progress and leaves more room for its subject cards.
+![Movies project Skills Display in Compact view with six subject cards in two rows](../screenshots/progress-and-ranking/client-display-proj-compact.png)
 
 ------------------------
 ------------------------
