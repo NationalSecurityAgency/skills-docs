@@ -11,7 +11,7 @@ Open **Project → Users** to see who is participating in your project and how f
 
 - **User:** The learner's ID and name, when available.
 - **Progress:** The learner's total points, overall percent complete, and current level.
-- **First Seen:** The earliest date SkillTree has for the learner in this project. When both dates are available, SkillTree uses the earlier of the first recorded visit and the earliest point-earning record it still has. In Excel, this column is **First Seen (UTC)**.
+- **First Seen:** The earliest date SkillTree has for the learner in this project. When both dates are available, SkillTree uses the earlier of the recorded participation date and the earliest retained earning date. In Excel, this column is **First Seen (UTC)**.
 - **Points Last Earned:** When the learner most recently earned points. The table and export show **N/A** when there is no earning date.
 
 ![User Progress Table](../../screenshots/admin/component-user_progress_table.png)
