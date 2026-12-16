@@ -55,7 +55,7 @@ Project administrators have the ability to remove individual, selected or all sk
 * To delete multiple skill events, select them and click the `Delete Selected` button
 
 ::: tip
-After **Delete All**, a learner can still appear in the project's **Users** table if SkillTree has recorded their participation, such as a visit to the project's Skills Display. SkillTree can restore eligible [Skills Catalog credit](./skills-catalog.md#how-learners-earn-credit) from the original project.
+After **Delete All**, a learner can still appear in the project's **Users** table if SkillTree has recorded their participation, such as a visit to the project's Skills Display. SkillTree can restore eligible [Skills Catalog credit](./skills-catalog.md#how-learners-earn-credit) from the original project. To clear their participation and remove them from the table, see [Remove a user from a project](#remove-a-user-from-a-project).
 :::
 
 ### Individual User Skills Display
@@ -80,6 +80,21 @@ Project administrators can now easily export transcripts for users who have made
 
 This feature offers greater flexibility and convenience for managing training records, making it easier for project
 administrators to track user progress and stay organized.
+:::
+
+### Remove a user from a project
+
+Project administrators can remove a learner from the project's **Users** list and reset their progress.
+
+1. Go to **Project → Users**, select the learner, and open **User's Display**.
+2. Select **Remove User**.
+3. Review the effects in the confirmation dialog and confirm the removal.
+
+SkillTree permanently deletes the learner's project progress, including points and achievements, and records the removal in the project's **User Actions**. The learner keeps their SkillTree account, roles, and existing project access, so they can return and start again.
+
+::: warning Effects on other projects
+- SkillTree deletes the learner's passed attempts and submissions awaiting grading for quizzes linked to the project. This can affect the learner's progress in other projects that share those quizzes.
+- If the project exports skills through the [Skills Catalog](./skills-catalog.md), the learner may lose points and achievements in projects that import those skills.
 :::
 
 ## Overall Progress
