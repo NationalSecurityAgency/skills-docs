@@ -72,13 +72,25 @@ Changes made to the settings and orientation will be saved to the browser's loca
 Cross-Project Prerequisites facilitate cross-application training and enable users to become domain experts across several applications. 
 These dependencies are critical when actions are required to be performed in more than one tool in order to complete a task.                                        
 
-To create a cross-project skill:
-1. In ``Project A`` navigate to ``Project -> Learning Path``
-2. Scroll down to the ``Share skills from this project with other projects`` section
-3. Select a skill to share with other projects, for example, ``Skill A`` is selected
-4. Select which project to share the skill with *OR* share will all projects, click ``Share`` button
-   - for example, ``Skill A`` is shared with ``Project B``
-5. In ``Project B`` navigate to ``Project -> Learning Path``, you will see that ``Skill A`` was shared with this project under ``Available skills from other projects for use as prerequisites`` section
-6. Now in ``Project B`` ``Skill A`` can be added as a prerequisite to any local skill
-   
-  
+### Share a skill
+
+1. In the project that owns the skill, open **Learning Path** and scroll to **Share skills from this project with other projects**.
+2. Select the skill to share, then choose a receiving project or check **Share With All Projects**.
+3. Click **Share**.
+
+You can share a skill with several individual projects or with **All Projects**. SkillTree blocks duplicate shares and prevents you from combining the two sharing modes for the same skill, even when the conflicting share is on another page of the table.
+
+To switch sharing modes, first remove the existing shares for that skill. **Removing a share also removes the Learning Path routes that use it.**
+
+### Add a shared skill as a prerequisite
+
+1. In the receiving project, open **Learning Path**. You can confirm the share under **Available skills from other projects for use as prerequisites**.
+2. Under **Add a new item to the learning path**, check **Include skills shared from other projects**. Shared skills are hidden in **From** by default.
+3. In **From**, choose the prerequisite from **Shared Skills**. The picker groups local suggestions under **This Project**. Type part of the shared skill’s name or ID to find it, even if it isn’t in the initial list.
+4. In **To**, select the local skill or badge that requires the prerequisite, then click **Add**.
+
+![Learning Path route form with shared skills enabled and From results grouped under This Project and Shared Skills](../../screenshots/admin/component-shared-learning-path-prerequisite.png)
+
+### Browse shared skills
+
+The outgoing table under **Share skills from this project with other projects** and the incoming table under **Available skills from other projects for use as prerequisites** both show **Total Rows**. Use the pagination controls to browse shares or change the page size, and select **Shared Skill** or **Project** to sort. Each table remembers its sort and page size independently.

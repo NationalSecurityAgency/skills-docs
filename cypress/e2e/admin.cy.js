@@ -251,13 +251,22 @@ context('Admin: Generate Screenshots', () => {
     });
 
     it('Gen Learning Path', () => {
+        const addRoute = '[data-cy="addPrerequisiteToLearningPath"]';
+        const totalRows = '[data-cy="skillsBTableTotalRows"]';
+        // The demo data already shares a skill from Shows to Movies. Add the reverse share to populate both tables.
+        cy.request('/admin/projects/movies/isSkillShared?skillId=TheAvengers&destinationProjectId=shows').then(({ body }) => {
+            if (!body.data) {
+                cy.request('POST', '/admin/projects/movies/skills/TheAvengers/shared/projects/shows');
+            }
+        });
         cy.visit('/administrator/projects/movies/learning-path')
-        cy.viewport(1400, 1400);
+        cy.viewport(displayWidth, 1400);
         cy.get('[data-cy="graphLegend"]')
-        cy.get('[data-cy="learningPathTable"] [data-cy="skillsBTableTotalRows"]')
-        cy.wait(5000);
+        cy.get(`[data-cy="learningPathTable"] ${totalRows}`).should('be.visible');
+        cy.get(`[data-cy="shareSkillsWithOtherProjectsCard"] ${totalRows}`).should('be.visible');
+        cy.get(`[data-cy="skillsSharedWithMeCard"] ${totalRows}`).should('be.visible');
         cy.snap('page-project-learning-path');
-        cy.snap('component-manage-learning-path', '[data-cy="addPrerequisiteToLearningPath"]')
+        cy.snapWithRoundedWidth('component-manage-learning-path', addRoute);
 
         cy.snap('page-project-learning-path-orientation', '.p-togglebutton')
         cy.snap('page-project-learning-path-fullscreen', '[data-cy="learningPath-fullScreenButton"]')
@@ -265,6 +274,35 @@ context('Admin: Generate Screenshots', () => {
 
         cy.get('[data-cy="learningPathSettingsMenu"]').click()
         cy.snap('page-project-learning-path-settings', '.p-popover')
+
+        cy.get('[data-cy="learningPathSettingsMenu"]').click();
+        cy.viewport(displayWidth, 700);
+        // Leave room above From so the open dropdown doesn't cover the checkbox below it.
+        cy.get(addRoute).scrollIntoView({ offset: { top: -400, left: 0 } });
+        cy.get('[data-cy="includeShared"]').click({ scrollBehavior: false });
+        // Keep a match in each group without scrolling the dropdown (Insurgent and Marvel's Agents of S.H.I.E.L.D.).
+        cy.get('[data-cy="learningPathFromSkillSelector"] input').type('gent', { scrollBehavior: false });
+        cy.contains('[data-pc-section="optiongroup"]', 'This Project').should('be.visible');
+        cy.contains('[data-pc-section="optiongroup"]', 'Shared Skills').should('be.visible');
+        cy.get('[data-cy="skillsSelectionItem-shows-MarvelsAgentsofSHIELD"]').should('be.visible')
+            .closest('[data-pc-section="overlay"]').then(($overlay) => {
+                cy.get(addRoute).then(($card) => {
+                    const card = $card[0].getBoundingClientRect();
+                    const overlay = $overlay[0].getBoundingClientRect();
+                    const top = Math.floor(Math.min(card.top, overlay.top));
+                    const bottom = Math.ceil(Math.max(card.bottom, overlay.bottom));
+                    // The dropdown extends outside the card, so capture both together from the viewport.
+                    cy.snap('component-shared-learning-path-prerequisite', null, {
+                        capture: 'viewport',
+                        clip: {
+                            x: Math.floor(card.left),
+                            y: top - 8,
+                            width: Math.floor(card.width),
+                            height: bottom - top + 16,
+                        },
+                    });
+                });
+            });
     })
 
     it('user performed skills', () => {
