@@ -119,6 +119,14 @@ Below the diagram, the **Learning Path Routes** table lists each prerequisite re
 
 Click a skill or badge name in the table to open its details. You can sort the columns and use the pagination controls to browse longer paths. Prerequisites shared from another project include the source project's name.
 
+### Continue with Up Next
+
+After you complete a skill or earn a project badge in a learning path, look for **Up Next** near the achievement date on its details page. Click the linked skill or badge name to continue. **Up Next** suggests one step at a time and skips items you've already completed. If there’s no remaining step to suggest, the link doesn't appear.
+
+![Completed skill showing the Up Next link beside the achievement date](../screenshots/progress-and-ranking/client-display-learning-path-up-next.png)
+
+If the next item is locked, **Up Next** can take you to an unfinished prerequisite you can work on now. For example, if **Skill C** requires both **Skill A** and **Skill B**, completing **Skill A** can send you to **Skill B** first. Once both are complete, you can continue to **Skill C**.
+
 ### Customize the Diagram
 
 Use the controls above the diagram to switch between vertical and horizontal orientations or open the diagram in fullscreen mode. Your orientation preference is saved in your browser between sessions.
@@ -232,6 +240,8 @@ To access a Badge page, click the **View** button inside the **My Badges** card 
 The badge page shows badge's name, description, and overall badge progress followed by a list of skills and points that contribute to earning the badge.
 Earn all the skills and you will get the badge! 
 
+When you earn a project badge in a learning path, look for [**Up Next**](#continue-with-up-next) near the achievement date to continue along the path.
+
 ![client-display-badge-page.png](../screenshots/progress-and-ranking/client-display-badge-page.png)
 
 Each skill displays points and a progress bar showing completed points versus total available. Click on a skill name or progress bar to view its [Skill Page](/training-participation/take-training.html#skill-page).
@@ -296,7 +306,7 @@ Additional optional elements may appear in the skill details, depending on the s
 - **Enhanced Media**: Optional video or audio content to enrich the learning experience
 - **Expiration**: A clear deadline indicating when the skill will expire (if applicable)
 
-Use the **Next** and **Previous** buttons featured both at the top and the bottom of the skill page to move between skills.
+Use the **Next** and **Previous** buttons at the top and bottom of the skill page to browse skills in list order. After you complete a skill in a learning path, use [**Up Next**](#continue-with-up-next) near the achievement date to follow the learning path.
 
 ::: tip Keyboard Shortcuts
 Navigate between skills using these keyboard shortcuts:
