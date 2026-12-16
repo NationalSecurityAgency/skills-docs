@@ -90,7 +90,7 @@ Project administrators can remove a learner from the project's **Users** list an
 2. Select **Remove User**.
 3. Review the effects in the confirmation dialog and confirm the removal.
 
-SkillTree permanently deletes the learner's existing project progress, including points and achievements, and records the removal in the project's **User Actions**. The learner keeps their SkillTree account, roles, and existing project access, so they can return and start again. If the project imports skills from the Skills Catalog, SkillTree can automatically restore eligible credit from the original project when the learner [participates again](./skills-catalog.md#how-learners-earn-credit).
+SkillTree permanently deletes the learner's existing project progress, including points and achievements, and records the removal under **Project → Admin Activity**. The learner keeps their SkillTree account, roles, and existing project access, so they can return and start again. If the project imports skills from the Skills Catalog, SkillTree can automatically restore eligible credit from the original project when the learner [participates again](./skills-catalog.md#how-learners-earn-credit).
 
 ::: warning Effects on other projects
 - SkillTree deletes the learner's passed attempts and submissions awaiting grading for quizzes linked to the project. This can affect the learner's progress in other projects that share those quizzes.
