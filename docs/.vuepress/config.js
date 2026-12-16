@@ -3,7 +3,6 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { getDirname, path } from 'vuepress/utils'
-import { backToTopPlugin } from '@vuepress/plugin-back-to-top'
 const __dirname = import.meta.dirname || getDirname(import.meta.url)
 import { searchPlugin } from '@vuepress/plugin-search'
 
@@ -107,7 +106,7 @@ if (videosJson.length > 0) {
 sidebar = sidebar.concat([{
         text: 'Install Guide',
         collapsible: true,
-        children: [
+        items: [
             '/dashboard/install-guide/',
             '/dashboard/install-guide/quickStart',
             '/dashboard/install-guide/distributions',
@@ -119,7 +118,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Admin User Guide',
         collapsible: true,
-        children: [
+        items: [
             '/dashboard/user-guide/',
             '/dashboard/user-guide/projects',
             '/dashboard/user-guide/subjects',
@@ -149,7 +148,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Training Participation Guide',
         collapsible: true,
-        children: [
+        items: [
             '/training-participation/',
             '/training-participation/training-portfolio',
             '/training-participation/take-training',
@@ -158,7 +157,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Integration Guide',
         collapsible: true,
-        children: [
+        items: [
             '/skills-client/',
             '/skills-client/js',
             '/skills-client/auth',
@@ -168,7 +167,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Open Source Contributions',
         collapsible: true,
-        children: [
+        items: [
             '/contribution/',
             '/contribution/architecture.md',
             '/contribution/devEnv.md',
@@ -176,8 +175,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Release Notes',
         collapsible: true,
-        sidebarDepth: 3,
-        children: [
+        items: [
             '/release-notes/',
             '/release-notes/skills-service.md',
             '/release-notes/skills-client.md',
@@ -187,7 +185,7 @@ sidebar = sidebar.concat([{
 
 if (removeDocsForRootRole) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Admin User Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('contact-admins'))
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('contact-admins'))
 }
 if (removeInstallGuide) {
     const toFilter = 'Install Guide';
@@ -196,11 +194,11 @@ if (removeInstallGuide) {
 }
 if (removeProgressAndRankingPageFromDashboardUserGuide) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Admin User Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('progress-and-ranking'))
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('progress-and-ranking'))
 }
 if (removeAuthPageFromIntegrationGuide) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Integration Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('auth'))
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('auth'))
 }
 if (removeContributionsGuide) {
     nav = nav.filter((item) => item.text !== 'Contribute');
@@ -209,13 +207,18 @@ if (removeContributionsGuide) {
 if (pkiAuthInstallOnly) {
     // remove Auth section all together, it's not adding any value to pki-only install
     const integrationGuide = sidebar.find((item) => item.text === 'Integration Guide');
-    integrationGuide.children = integrationGuide.children.filter((item) => !item.endsWith('auth'))
+    integrationGuide.items = integrationGuide.items.filter((item) => !item.endsWith('auth'))
 }
 
 console.log(`Sidebar object:\n${JSON.stringify(sidebar, null, 2)}`);
 
 export default defineUserConfig({
-    bundler: viteBundler(),
+    bundler: viteBundler({
+        viteOptions: {
+            // The theme helper imports VuePress-generated sidebar data via @temp.
+            ssr: { noExternal: ['@vuepress/theme-helper'] },
+        },
+    }),
     port: 9999,
     lang: 'en-US',
     description: 'Innovative approach to application training!',
@@ -231,7 +234,6 @@ export default defineUserConfig({
         registerComponentsPlugin({
             componentsDir: path.resolve(__dirname, './components'),
         }),
-        backToTopPlugin({ progress: false}),
         searchPlugin({
             isSearchable: (page) => {
                 if (removeContributionsGuide && page.path.startsWith('/contribution')) {
@@ -253,11 +255,12 @@ export default defineUserConfig({
         contributors: false,
         navbar: nav,
         sidebar,
-        sidebarDepth: 4,
-        container: 'fluid',
-        logo: '/img/skilltree_logo_v1.svg',
-        logoDark: '/img/skilltree_logo_v1_dark_mode.svg',
-        logoAlt: 'SkillTree Home',
+        outline: [2, 5],
+        logo: {
+            light: '/img/skilltree_logo_v1.svg',
+            dark: '/img/skilltree_logo_v1_dark_mode.svg',
+            alt: 'SkillTree Home',
+        },
         lastUpdated: true,
         visibility: {
             progressAndRankingInstallNote: !removeProgressAndRankingInstallNote,
@@ -275,6 +278,9 @@ export default defineUserConfig({
         installType: installTypeProp,
         skillTreeServiceUrl,
         themePlugins: {
+            // Keep the chosen hash until scroll tracking accounts for the sticky header.
+            activeHeaderLinks: false,
+            backToTop: { progress: false },
             git: false,
         }
     }),

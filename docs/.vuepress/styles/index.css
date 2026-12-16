@@ -1,0 +1,78 @@
+:root {
+  --vp-c-brand: #163f2c;
+}
+
+:root:not([data-theme='dark']) {
+  --vp-c-brand-hover: #157347;
+}
+
+[data-theme='dark'] {
+  --vp-c-brand: #ddfaee;
+}
+
+@media (min-width: 48rem) {
+  /* Search sits near the navbar's start in this layout. */
+  .vp-navbar-search .vp-search-bar .vp-search-bar-suggestions {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+}
+
+.vp-home .vp-home-content,
+.vp-doc-layout.has-aside .content > .content-container {
+  max-width: 1200px;
+}
+
+.st-home-page .vp-home > .vp-home-hero {
+  display: none;
+}
+
+.vp-doc a.st-home-button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  background-color: #157347;
+  color: white;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.vp-doc a.st-home-button:hover {
+  background-color: #115c3a;
+  color: white;
+}
+
+.st-text-uppercase {
+  text-transform: uppercase;
+}
+
+.st-flex-row {
+  display: flex;
+  gap: 3rem;
+}
+
+@media (max-width: 750px) {
+  .st-flex-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.st-mt-2rem {
+  margin-top: 2rem;
+}
+
+.st-mt-3rem {
+  margin-top: 3rem;
+}
+
+.token.comment {
+  color: #dfdede;
+}
+.token.keyword {
+  color: #afd6e6;
+}
+.token.number {
+  color: #ecc3e4;
+}
