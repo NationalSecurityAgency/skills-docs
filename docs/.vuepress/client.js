@@ -5,6 +5,7 @@ const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home'
 
 function followHeading(headingId) {
     const input = new AbortController()
+    const options = { passive: true, signal: input.signal }
     let frame = 0
     const observer = new ResizeObserver(scheduleAlignment)
     let article
@@ -18,6 +19,10 @@ function followHeading(headingId) {
                 return
             }
             observer.observe(article)
+            // VuePress resets focus during navigation, before the first frame of the new page.
+            window.addEventListener('focusin', (event) => {
+                if (!document.getElementById(headingId)?.contains(event.target)) stop()
+            }, options)
         }
 
         const heading = document.getElementById(headingId)
@@ -44,7 +49,6 @@ function followHeading(headingId) {
 
     // Browser scroll events also fire for our own scrolls and for layout shifts.
     // Release the heading on reader input instead, so those events don't stop alignment early.
-    const options = { passive: true, signal: input.signal }
     for (const event of ['wheel', 'touchmove', 'pointerdown']) {
         window.addEventListener(event, stop, options)
     }
@@ -84,7 +88,12 @@ export default defineClientConfig({
                 if (restoringHistory || (failure && to.fullPath !== from.fullPath)) return
                 follow(to.hash)
             })
-            follow(router.currentRoute.value.hash)
+
+            // VuePress can restore a saved reading position on a reload or history traversal.
+            const navigation = performance.getEntriesByType('navigation')[0]
+            if (navigation?.type !== 'reload' && navigation?.type !== 'back_forward') {
+                follow(router.currentRoute.value.hash)
+            }
         })
 
         onUnmounted(() => {
