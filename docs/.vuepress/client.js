@@ -2,6 +2,15 @@ import { onMounted, onUnmounted } from 'vue'
 import { defineClientConfig, useRouter } from 'vuepress/client'
 
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
+const alignedHeadingKey = 'skills-docs:aligned-heading'
+
+function distanceFromHeading(heading) {
+    const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0
+    const top = window.scrollY + heading.getBoundingClientRect().top - margin
+    const page = document.scrollingElement
+    const destination = Math.max(0, Math.min(top, page.scrollHeight - page.clientHeight))
+    return Math.abs(destination - window.scrollY)
+}
 
 function followHeading(headingId) {
     const input = new AbortController()
@@ -28,11 +37,7 @@ function followHeading(headingId) {
         const heading = document.getElementById(headingId)
         if (!heading || !article.contains(heading)) return
 
-        const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0
-        const distance = heading.getBoundingClientRect().top - margin
-        const page = document.scrollingElement
-        const destination = Math.max(0, Math.min(window.scrollY + distance, page.scrollHeight - page.clientHeight))
-        if (Math.abs(destination - window.scrollY) > 1) {
+        if (distanceFromHeading(heading) > 1) {
             heading.scrollIntoView({ block: 'start', behavior: 'instant' })
         }
     }
@@ -74,6 +79,20 @@ export default defineClientConfig({
             stopFollowing = hash ? followHeading(hash.slice(1)) : undefined
         }
 
+        function rememberAlignedHeading() {
+            const { hash, fullPath } = router.currentRoute.value
+            const heading = document.getElementById(hash.slice(1))
+            try {
+                if (heading?.closest('main .vp-doc') && distanceFromHeading(heading) <= 1) {
+                    sessionStorage.setItem(alignedHeadingKey, fullPath)
+                } else {
+                    sessionStorage.removeItem(alignedHeadingKey)
+                }
+            } catch {
+                // Storage can be unavailable; VuePress still owns scroll restoration.
+            }
+        }
+
         onMounted(() => {
             // Let VuePress restore the reader's saved position on Back and Forward.
             removeHistoryListener = router.options.history.listen((to, _from, { delta }) => {
@@ -89,14 +108,24 @@ export default defineClientConfig({
                 follow(to.hash)
             })
 
-            // VuePress can restore a saved reading position on a reload or history traversal.
-            const navigation = performance.getEntriesByType('navigation')[0]
-            if (navigation?.type !== 'reload' && navigation?.type !== 'back_forward') {
-                follow(router.currentRoute.value.hash)
+            // Reloads keep the saved reading position unless it represented the heading itself.
+            window.addEventListener('pagehide', rememberAlignedHeading)
+            const { hash, fullPath } = router.currentRoute.value
+            const navigationType = performance.getEntriesByType('navigation')[0]?.type
+            let reloadAtHeading = false
+            try {
+                reloadAtHeading = sessionStorage.getItem(alignedHeadingKey) === fullPath
+                sessionStorage.removeItem(alignedHeadingKey)
+            } catch {
+                // Preserve the saved reading position if the marker is unavailable.
+            }
+            if (navigationType !== 'back_forward' && (navigationType !== 'reload' || reloadAtHeading)) {
+                follow(hash)
             }
         })
 
         onUnmounted(() => {
+            window.removeEventListener('pagehide', rememberAlignedHeading)
             stopFollowing?.()
             removeRouteHook?.()
             removeHistoryListener?.()
