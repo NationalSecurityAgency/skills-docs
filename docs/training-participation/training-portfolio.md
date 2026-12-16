@@ -108,7 +108,8 @@ To customize your personal preferences:
 
 Available customization options:
 
-- **Rank and Leaderboard Opt-Out**: When enabled, you'll be excluded from the Leaderboard and won't receive a rank in any trainings you're taking
 - **Dark Mode**: Switch to a light-on-dark color scheme
-- **Keyboard Shortcuts**: Customize keyboard shortcuts for training navigation and search
+- **Default Progress View**: Choose **Compact** or **Expanded** to set the starting view for project and subject progress across projects. Choose **Use project default** to follow each project's setting. See [Compact Progress View](/training-participation/take-training.html#compact-progress-view).
 - **Default Home Page**: Choose your default landing page (only applicable to training creators)
+- **Rank and Leaderboard Opt-Out**: When enabled, you'll be excluded from the Leaderboard and won't receive a rank in any trainings you're taking
+- **Keyboard Shortcuts**: Customize keyboard shortcuts for training navigation and search

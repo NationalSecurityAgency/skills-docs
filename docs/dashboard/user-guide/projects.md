@@ -143,6 +143,10 @@ setting will hide the group's information from the skill page.
 Trainee achievement celebrations are displayed throughout training displays when levels, badges, and skills are
 achieved. These congratulatory messages can be hidden by enabling the `Hide Achievement Celebration` setting.
 
+### Setting: Default to Compact User Progress
+
+Enable this setting to start learners in [Compact view](/training-participation/take-training.html#compact-progress-view) on project and subject progress pages. Learners can override this setting in [User Preferences](/training-participation/training-portfolio.html#preferences).
+
 ### Setting: Project Deletion Protection
 
 When this setting is enabled, project deletion will be prevented, and the Delete button will be hidden. 

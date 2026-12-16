@@ -379,7 +379,7 @@ context('Admin: Generate Screenshots', () => {
         cy.snap('modal-edit-skill', '.p-dialog');
     });
 
-    it('Gen Settings pages', () => {
+    it.only('Gen Settings pages', () => {
 
         // subjects page
         cy.visit('/settings/');
