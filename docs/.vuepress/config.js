@@ -278,6 +278,8 @@ export default defineUserConfig({
         installType: installTypeProp,
         skillTreeServiceUrl,
         themePlugins: {
+            // Keep the chosen hash until scroll tracking accounts for the sticky header.
+            activeHeaderLinks: false,
             backToTop: { progress: false },
             git: false,
         }

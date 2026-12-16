@@ -8,4 +8,6 @@ tagline: null
 title: SkillTree Documentation
 ---
 
-<ClientOnly><HomePage /></ClientOnly>
+<main>
+  <ClientOnly><HomePage /></ClientOnly>
+</main>

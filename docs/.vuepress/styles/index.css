@@ -2,8 +2,20 @@
   --vp-c-brand: #163f2c;
 }
 
+:root:not([data-theme='dark']) {
+  --vp-c-brand-hover: #157347;
+}
+
 [data-theme='dark'] {
   --vp-c-brand: #ddfaee;
+}
+
+@media (min-width: 48rem) {
+  /* Search sits near the navbar's start in this layout. */
+  .vp-navbar-search .vp-search-bar .vp-search-bar-suggestions {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
 }
 
 .vp-home .vp-home-content,
