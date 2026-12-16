@@ -83,6 +83,22 @@ Cypress.Commands.add('snap', (name, selector = null, options = {}) => {
     }
 });
 
+Cypress.Commands.add('snapWithRoundedWidth', (name, selector) => {
+    let originalWidth;
+    return cy.snap(name, selector, {
+        onBeforeScreenshot($content) {
+            const content = $content[0];
+            originalWidth = content.style.width;
+            // Cypress's crop and stitch steps round fractional widths differently.
+            const width = Math.round(content.getBoundingClientRect().width);
+            content.style.width = `${width}px`;
+        },
+        onAfterScreenshot($content) {
+            $content[0].style.width = originalWidth;
+        },
+    });
+});
+
 Cypress.Commands.add('login', (username = 'bill@email.org') => {
     cy.visit('/')
     cy.get('[id="username"]').type(username);
