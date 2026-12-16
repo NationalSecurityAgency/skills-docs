@@ -177,6 +177,33 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.snap('client-display-skill-page-avatar', '#mainContent2');
   });
 
+  it('Gen Skills Display - Up Next learning path link', () => {
+    const skillId = 'HarryPotterandthePhilosophersStone';
+    const learner = 'user2@email.com';
+    const day = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+
+    // Use older events so the achievement banner doesn't obscure the screenshot.
+    [10, 9, 8].forEach((daysAgo) => {
+      cy.request('POST', `/api/projects/movies/skills/${skillId}`, { userId: learner, timestamp: now - daysAgo * day });
+    });
+    cy.request('POST', '/logout');
+    cy.login(learner);
+
+    cy.visit(`/progress-and-rankings/projects/movies/subjects/Family/skills/${skillId}`);
+    cy.get('[data-cy="achievementDate"]').should('be.visible');
+    cy.get('[data-cy="nextLearningPathHint"]').should('be.visible').and('contain.text', 'Up Next');
+    cy.get('[data-cy="nextLearningPathHintItem_HarryPotterandtheChamberofSecrets"]').should('be.visible');
+    const content = '#mainContent2';
+    cy.get('[data-cy="achievementAndNextStep"]').then(($row) => {
+      const { top } = $row.closest(content)[0].getBoundingClientRect();
+      const { bottom } = $row[0].getBoundingClientRect();
+      cy.snap('client-display-learning-path-up-next', content, {
+        clip: { x: 0, y: 0, width: displayWidth, height: Math.ceil(bottom - top) + 4 },
+      });
+    });
+  });
+
   it('self report honor tag', () => {
     cy.visit('/progress-and-rankings/projects/movies/subjects/Comedy/skills/MonstersInc');
     cy.get('[data-cy="skillProgressTitle"]').should('be.visible')

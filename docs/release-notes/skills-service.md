@@ -23,7 +23,7 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 <span aria-hidden="true">🎓</span> **Learner experience**
 
 - **[Switch to a compact progress view](/training-participation/take-training.html#compact-progress-view).** Choose between **Compact** and **Expanded** views on project and subject progress pages. Project admins can set the default, and learners can choose their own default in **User Preferences**. Skills displays embedded through the Skills Client remember the learner’s choice in their browser.
-- **See what’s next in your learning path.** After completing a skill or project badge, follow the **Up Next** link to the next available step. If the next item is locked, the link can take you to an unfinished prerequisite.
+- **See what’s next in your learning path.** After completing a skill or project badge, follow the [**Up Next**](/training-participation/take-training.html#continue-with-up-next) link to the next available step. If the next item is locked, the link can take you to an unfinished prerequisite.
 - **Follow links in PDF slides.** Open web links and jump to other pages in the PDF directly from the slide viewer, even in full-screen mode.
 
 ## 5.0
