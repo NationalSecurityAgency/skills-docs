@@ -41,10 +41,15 @@ context('Admin: Generate Screenshots', () => {
     })
 
     it('Gen User Progress Table', () => {
-        // projects page
         cy.visit('/administrator/projects/movies/users')
-        cy.get('[data-cy="usersTable"]').contains('Current Level:')
-        cy.snap('component-user_progress_table', '#mainContent2');
+        cy.contains('[data-cy="usersTable"] [data-cy="progressLevels"]', 'Current Level:').should('be.visible');
+        cy.get('[data-cy="projectLastReportedSkillValue"]').should('be.visible');
+
+        cy.get('[data-cy="usersTable"] [data-pc-name="pcrowperpagedropdown"]').click();
+        cy.contains('[data-pc-section="option"]', /^5$/).click();
+        cy.get('[data-cy="usersTable"] tbody tr[data-p-index]').should('have.length', 5);
+
+        cy.snapWithRoundedWidth('component-user_progress_table', '#mainContent2');
     })
 
     it('Users Archive component', () => {
@@ -52,7 +57,7 @@ context('Admin: Generate Screenshots', () => {
         cy.visit('/administrator/projects/movies/users')
         cy.get('[data-cy="usersTable"] [data-p-index="0"] [data-pc-name="pcrowcheckbox"]').click()
         cy.get('[data-cy="usersTable"] [data-p-index="1"] [data-pc-name="pcrowcheckbox"]').click()
-        cy.snap('component-users_table_ready_to_archive', '#mainContent2');
+        cy.snapWithRoundedWidth('component-users_table_ready_to_archive', '#mainContent2');
         cy.get('[data-cy="archiveUsersTableBtn"]').click()
 
         cy.get('[data-cy="userArchiveBtn"]').click()

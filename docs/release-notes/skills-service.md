@@ -104,7 +104,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 - **Quiz Experience Enhancements**
   - **[Project Association Visibility](/training-participation/training-portfolio.html#quizzes-and-surveys-history)** - Enhanced My Quiz Attempts table and single attempt pages to display project associations with navigation back to the originating skill
   - **Try Again Functionality** - Added "Try Again" button on quiz-attempt pages when quizzes are failed and additional attempts remain available
-- **[Native Skills Filter](/dashboard/user-guide/users.html#progress-table-with-imported-skills)** - Added filter to project Users pages to display only users with points from native (non-imported) skills, with toggle option to show/hide imported points and achievements
+- **Native Skills Filter** - Added filter to project Users pages to display only users with points from native (non-imported) skills, with toggle option to show/hide imported points and achievements
 - **[Automated Email Notifications](/dashboard/user-guide/skills.html#expiration-notifications)**
   - **Expiration Reminders** - Automated email notifications to remind users when skills with daily expiration settings are approaching expiration
   - **Expiration Notifications** - Email notifications to inform users when monthly or yearly expiration skills have passed their expiration date and achievements were removed
