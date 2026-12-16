@@ -80,7 +80,7 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.get(`${projectDisplay} ${closeButton}`).should('not.exist');
   };
 
-  it.only('Gen Skills Display - project', () => {
+  it('Gen Skills Display - project', () => {
     cy.viewport(1440, 900);
     cy.visit('/progress-and-rankings/projects/movies');
     cy.wait('@getConfig');

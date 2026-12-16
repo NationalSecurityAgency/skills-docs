@@ -41,7 +41,9 @@ On a project or subject progress page, the toggle is in the top-right corner of 
 
 ![Movies project in Compact view, with the expand button at the top right of the progress overview and six subject cards below](../screenshots/progress-and-ranking/client-display-proj-compact.png)
 
-To set the starting view across projects, go to [User Preferences](/training-participation/training-portfolio.html#preferences) and choose **Default Progress View**. Select **Compact**, **Expanded**, or **Use project default**. A saved **Compact** or **Expanded** preference overrides the project's default.
+In the SkillTree dashboard, the toggle changes the view only for the current page. If you navigate away or reload the page, SkillTree returns to your saved preference or the project's default.
+
+To set the starting view across projects, go to [User Preferences](/training-participation/training-portfolio.html#preferences) and choose **Default Progress View**. Select **Compact** or **Expanded** to override the project default, or select **Use project default** to follow each project's setting.
 
 ::: tip Good To Know
 If you're viewing SkillTree training inside another web application, SkillTree saves your view choice in the browser you're using instead of in **User Preferences**.
