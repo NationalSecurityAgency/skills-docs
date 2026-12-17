@@ -3,6 +3,7 @@
 context('Admin: Generate Screenshots', () => {
 
     const displayWidth = 1200;
+    const createdFixtures = [];
     beforeEach(() => {
         cy.viewport(displayWidth, 900);
         cy.register('bob1@email.org', 'password', 'Bob', 'Smith')
@@ -18,6 +19,11 @@ context('Admin: Generate Screenshots', () => {
         }).as('loadConfig');
     });
 
+    afterEach(() => {
+        // Remove dependents first, so imported skills don't block catalog cleanup.
+        createdFixtures.splice(0).reverse().forEach((url) => cy.request('DELETE', url));
+    });
+
     it('Gen Projects pages', () => {
         // projects page
         cy.visit('/administrator')
@@ -27,6 +33,7 @@ context('Admin: Generate Screenshots', () => {
 
         // new project modal
         cy.get('[data-cy="newProjectButton"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-cy="projectName"]');
         cy.snap('modal-projects-new_project', '.p-dialog')
     })
@@ -109,6 +116,7 @@ context('Admin: Generate Screenshots', () => {
         cy.visit('/administrator/projects/movies')
         cy.get('[data-cy="subjectCard-Action"]');
         cy.get('[data-cy="btn_Subjects"]').click()
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="subjectName"]')
         cy.wait(2000)
@@ -120,6 +128,7 @@ context('Admin: Generate Screenshots', () => {
 
         cy.visit('/administrator/projects/movies/badges')
         cy.get('[data-cy="btn_Badges"]').click();
+        cy.discardRestoredForm();
         // cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="name"]')
         cy.snap('modal-badges-new_badge', '.p-dialog')
@@ -130,6 +139,7 @@ context('Admin: Generate Screenshots', () => {
         // new skill modal
         cy.visit('/administrator/projects/movies/subjects/Action/');
         cy.get('[data-cy="newSkillButton"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.wait(1000)
         cy.get('[data-cy="skillName"]').clear()
@@ -139,7 +149,8 @@ context('Admin: Generate Screenshots', () => {
         cy.snap('modal-skills-new_skill', '.p-dialog')
     })
 
-    it('New Skill modals - ai dialog', () => {
+    it('New Skill modals - SI Assistant dialog', () => {
+        const skillUrl = '/admin/projects/movies/subjects/Action/skills/HowtoPlayChessSkill';
         cy.intercept('GET', '/public/config', (req) => {
             req.reply((res) => {
                 const conf = res.body;
@@ -147,55 +158,108 @@ context('Admin: Generate Screenshots', () => {
                 res.send(conf);
             });
         }).as('getConfig');
-        cy.intercept('POST', '/admin/projects/movies/subjects/Action/skills/HowtoPlayChessSkill').as('saveSkill')
+        cy.intercept('POST', skillUrl).as('saveSkill')
         cy.viewport(1200, 2000);
         // new skill modal
         cy.visit('/administrator/projects/movies/subjects/Action/');
         cy.get('@getConfig')
         cy.get('[data-cy="newSkillButton"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-cy="skillName"]').clear()
         cy.get('[data-cy="skillName"]').type('How to Play Chess')
-        // cy.wait(1000)
         cy.get('[data-cy="aiButton"]').click()
-        cy.get('[data-cy="instructionsInput"]').type('A brief description on how to play chess{enter}')
+        const chessDescription = [
+            '### Learn to Play Chess',
+            '',
+            'Start with an empty board and work up to your first full game. You’ll learn how the pieces move, how to spot threats, and how to tell when the game is over.',
+            '',
+            '#### Get to know the pieces',
+            '',
+            '| Piece | How it moves | What to practice |',
+            '| --- | --- | --- |',
+            '| **Pawn** | Moves forward; captures one square diagonally. | Try a two-square move from its starting square. |',
+            '| **Knight** | Moves in an L shape and can jump over pieces. | Find every square it can reach from the center. |',
+            '| **Bishop** | Slides diagonally. | Notice that it stays on the same color. |',
+            '| **Rook** | Slides horizontally or vertically. | Find an open file where it has room to move. |',
+            '| **Queen** | Slides horizontally, vertically, or diagonally. | Trace the lines it can attack from the center. |',
+            '| **King** | Moves one square in any direction, but never into check. | Find every safe square when it’s under attack. |',
+            '',
+            '#### Play your first practice game',
+            '',
+            '1. **Set up the board.** Keep a light square at each player’s bottom right and place each queen on her own color.',
+            '2. **Open with a purpose.** Try `1. e4` as White, then bring out your knights and bishops. Castle when it’s legal to tuck your king away.',
+            '3. **Learn the endings.** *Check* means the king is under attack. *Checkmate* means there’s no legal escape. In *stalemate*, the player to move has no legal move but isn’t in check, so the game is a draw.',
+            '',
+            '> **Before every move:** Ask, “What did my opponent’s last move threaten?”',
+            '',
+            '**After the game:** Replay one position where you lost a piece and find a safer move.',
+        ].join('<<newline>>');
+        cy.intercept({ method: 'POST', url: '/openai/chat', times: 1 }, {
+            headers: { 'Content-Type': 'text/event-stream' },
+            body: `data:${chessDescription}\n\ndata:[DONE]\n\n`,
+        }).as('generateChessDescription');
+        cy.get('[data-cy="instructionsInput"]').type('Write a beginner-friendly description for a skill on learning to play chess.{enter}')
+        cy.wait('@generateChessDescription');
+        cy.get('[data-cy="aiMsg-2"] [data-cy="generatedSegment"]')
+            .should('contain.text', 'Replay one position where you lost a piece')
+            .find('table tbody tr').should('have.length', 6);
         cy.get('[data-cy="aiMsg-2"] [data-cy="finalSegment"]', {
           timeout: 60000,
         }).should('contain.text', 'Take a look at what I came up with!');
-        const aiDialog = 'div.p-dialog.p-component:has(span:contains("AI Assistant"))';
+        const siDialog = 'div.p-dialog.p-component:has(span:contains("SI Assistant"))';
 
-        cy.get(aiDialog)
+        cy.get(siDialog)
             .find('.p-dialog-content')
-            .scrollTo('top', { duration: 0 });
+            .scrollTo('top', { duration: 0, ensureScrollable: false });
 
-        cy.get(aiDialog)
+        cy.get(siDialog)
             .find('.p-dialog-content')
             .should(($content) => {
                 expect($content[0].scrollTop).to.equal(0);
             });
 
-        cy.snap('ai-gen-new-skill-description', aiDialog);
+        // Let Cypress stitch the entire dialog instead of capturing a scrollable viewport.
+        cy.get(siDialog).then(($dialog) => {
+            const $mask = $dialog.parent();
+            const dialogStyle = $dialog.attr('style');
+            const maskStyle = $mask.attr('style');
+            $dialog.css('max-height', 'none');
+            $mask.css({ position: 'absolute', alignItems: 'flex-start' });
+            cy.snap('ai-gen-new-skill-description', siDialog, {
+                onAfterScreenshot() {
+                    $dialog.attr('style', dialogStyle);
+                    $mask.attr('style', maskStyle);
+                },
+            });
+        });
 
         cy.get('[data-cy="useGenValueBtn-2"]').click()
         cy.get('[data-cy="saveDialogBtn"]').click()
-        cy.get('@saveSkill')
+        cy.wait('@saveSkill').then(({ response }) => {
+            expect(response.statusCode).to.eq(200);
+            createdFixtures.push(skillUrl);
+        });
         cy.get('[data-cy="manageSkillLink_HowtoPlayChessSkill"]').click()
         cy.get('[data-cy="generateQuizBtn"]')
         cy.snap('ai-gen-new-quiz-for-skill-button', '[data-cy="selfReportMediaCard"]')
         cy.get('[data-cy="generateQuizBtn"]').click()
         cy.get('[data-cy="instructionsInput"]').type('Quiz chess{enter}')
-        cy.wait(15000)
-        cy.snap('ai-gen-new-quiz-for-skill', 'div.p-dialog.p-component:has(span:contains("AI Assistant"))')
+        cy.get('[data-cy="aiMsg-2"] [data-cy="finalSegment"]', {
+            timeout: 60000,
+        }).should('contain.text', 'Take a look at what I came up with!');
+        cy.snap('ai-gen-new-quiz-for-skill', siDialog)
         cy.realPress('Escape');
-        cy.request('DELETE', '/admin/projects/movies/subjects/Action/skills/HowtoPlayChessSkill', {});
     })
 
     it('Gen Self Report page', () => {
         cy.viewport(1450, 1200);
+        cy.stubEmailAvailable();
 
         cy.visit('/administrator/projects/movies/badges')
 
         cy.clickNav('Self Report');
         cy.get('[data-cy="skillsReportApprovalTable"] [data-p-index="1"]')
+        cy.get('[data-cy="emailServiceWarning"]').should('not.exist');
 
         cy.snap('page-project-self_report', '#mainContent1 [data-cy="nav"]');
     });
@@ -238,8 +302,7 @@ context('Admin: Generate Screenshots', () => {
         cy.get('[data-cy="skillActionsBtn"]').click();
         cy.get('[data-cy="skillsActionsMenu"] [aria-label="Add Tag"]').click();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
-        cy.wait(1000)
-        cy.get('[data-cy="existingTag"]').click();
+        cy.get('[data-cy="existingTag"]').should('be.visible');
         cy.snap('existing-tag-dropdown', '.p-dialog')
         cy.get('[data-cy="closeDialogBtn"]').click()
 
@@ -361,7 +424,7 @@ context('Admin: Generate Screenshots', () => {
     })
 
     it('Email notification pages', () => {
-        // going to expect email server is already configured
+        cy.stubEmailAvailable();
 
         // project admins page
         cy.visit('/administrator/contactAdmins');
@@ -381,6 +444,7 @@ context('Admin: Generate Screenshots', () => {
         cy.snap('page-skills');
 
         cy.get('[data-cy="btn_edit-subject"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[aria-label="icon selector"]').click();
         cy.contains('address-book');
@@ -411,6 +475,7 @@ context('Admin: Generate Screenshots', () => {
 
         // edit skill modal
         cy.get('[data-cy="editSkillButton_EdgeofTomorrow"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="skillName"]').should('have.value', 'Edge of Tomorrow');
 
@@ -508,7 +573,7 @@ context('Admin: Generate Screenshots', () => {
     })
 
     it('Gen Expiration Settings page', () => {
-        cy.intercept('/public/isFeatureSupported?feature=emailservice', 'true');
+        cy.stubEmailAvailable();
         cy.visit('/administrator/projects/movies/subjects/Action/skills/TheMatrix/config-expiration')
         cy.snap('page-expiration-config', '[data-cy="nav"]')
     })
@@ -517,6 +582,7 @@ context('Admin: Generate Screenshots', () => {
         // cy.viewport(1800, 1200); // some modals require a lot more vertical real estate
         cy.visit('/administrator/projects/movies/badges')
         cy.get('[data-cy="btn_Badges"]').click()
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="timeLimitCheckbox"]').click()
         cy.snap('modal-new-badge-component-bonus-award', '[data-cy="bonusAwardCard"]')
@@ -525,12 +591,15 @@ context('Admin: Generate Screenshots', () => {
     it('New Skill Group Modal', () => {
         cy.visit('/administrator/projects/movies/subjects/Family/')
         cy.get('[data-cy="newGroupButton"]').click();
+        cy.discardRestoredForm();
         cy.contains('New Skills Group');
 
         cy.snap('modal-new-group', '.p-dialog');
     })
 
     it('Skill Catalog', () => {
+        const subjectUrl = '/admin/projects/shows/subjects/ImportedSkillsSubject';
+        cy.intercept('POST', '/admin/projects/movies/skills/export').as('exportSkills');
         cy.visit('/administrator/projects/movies/subjects/Family/');
         // cy.get('[data-cy="selectAllSkillsBtn"]').click();
         for (let i = 0; i < 5; i++) {
@@ -538,22 +607,33 @@ context('Admin: Generate Screenshots', () => {
         }
         cy.get('[data-cy="skillActionsBtn"]').click();
         cy.get('[data-cy="skillsActionsMenu"] [aria-label="Export To Catalog"]').click()
-        cy.get('.p-dialog').should('be.visible');
+        cy.get('[data-cy="exportToCatalogButton"]').should('be.enabled');
 
         cy.snap('page-export-to-catalog', null, {
             capture: 'viewport',
+        });
+        cy.get('[data-cy="exportToCatalogButton"]').click();
+        cy.wait('@exportSkills').then(({ request, response }) => {
+            expect(response.statusCode).to.eq(200);
+            request.body.forEach((skillId) => {
+                createdFixtures.push(`/admin/projects/movies/skills/${encodeURIComponent(skillId)}/export`);
+            });
         });
 
         cy.visit('/administrator/projects/movies/skills-catalog');
         cy.contains('Exported to Catalog')
         cy.snap('page-skills-exported-to-catalog');
 
-        cy.intercept('POST', '/admin/projects/shows/subjects/ImportedSkillsSubject').as('saveSubject')
+        cy.intercept('POST', subjectUrl).as('saveSubject')
         cy.visit('/administrator/projects/shows');
         cy.get('[data-cy="btn_Subjects"]').click();
+        cy.discardRestoredForm();
         cy.get('[data-cy="subjectName"]').clear().type('Imported Skills');
         cy.get('[data-cy="saveDialogBtn"]').click();
-        cy.wait('@saveSubject')
+        cy.wait('@saveSubject').then(({ response }) => {
+            expect(response.statusCode).to.eq(200);
+            createdFixtures.push(subjectUrl);
+        });
 
         cy.visit('/administrator/projects/shows/subjects/ImportedSkillsSubject');
         cy.get('[data-cy="importFromCatalogBtn"]').click({force:true});
@@ -562,11 +642,14 @@ context('Admin: Generate Screenshots', () => {
 
         cy.snap('modal-import_catalog_skills', '.p-dialog');
 
+        cy.intercept('POST', `${subjectUrl}/import`).as('importSkills');
         cy.get('[data-cy="importBtn"]').click();
+        cy.wait('@importSkills').its('response.statusCode').should('eq', 200);
         cy.snap('component-table_with_disabled_skills', '[data-cy="skillsTable"]');
         cy.snap('component-catalog_finalize_alert', '[data-cy="importFinalizeAlert"]');
         // edit button
         cy.get('[data-cy="skillsTable"] tr:nth-child(1) [title="Edit Skill"]').click();
+        cy.discardRestoredForm('[data-cy="EditImportedSkillModal"]');
         cy.snap('modal-edit_imported_skill', '.p-dialog');
     })
 
@@ -591,26 +674,9 @@ context('Admin: Generate Screenshots', () => {
         cy.snap('modal-share_proj', '.p-dialog');
     })
 
-    Cypress.Commands.add('clickToolbarButton', (buttonName) => {
-        cy.get(`button.${buttonName}`).click({force: true})
-    });
-    Cypress.Commands.add('addHeading', (headingLevel, headingText) => {
-        cy.clickToolbarButton('heading')
-        cy.get(`ul > li[data-level=${headingLevel}]`).click({force: true})
-        cy.focused().type(headingText);
-    });
-    Cypress.Commands.add('selectParagraphText', () => {
-        cy.clickToolbarButton('heading')
-        cy.get('ul > li[data-type=Paragraph]').click({force: true})
-    });
-    Cypress.Commands.add('addBold', (text) => {
-        cy.clickToolbarButton('bold')
-        cy.focused().type(text);
-    });
-
     it('Gen Rich Text Editor', () => {
 
-        // email should be enabled already
+        cy.stubEmailAvailable();
         cy.visit('/administrator/');
 
         cy.intercept('GET', '/app/userInfo/hasRole/ROLE_SUPER_DUPER_USER')
@@ -624,114 +690,109 @@ context('Admin: Generate Screenshots', () => {
         cy.get('[data-cy="nav-Contact Admins"]')
           .click();
         cy.wait('@isRoot');
-        const markdownInput = '[data-cy=markdownEditorInput]';
+        const editor = '[data-cy="markdownEditorInput"]';
+        const wysiwyg = `${editor} .toastui-editor-ww-container .toastui-editor-contents`;
+        const markdown = `${editor} .toastui-editor-md-container [contenteditable="true"]`;
+        const modeTab = `${editor} .toastui-editor-mode-switch .tab-item`;
+        const showExample = (lines) => {
+            cy.contains(modeTab, 'Markdown').click();
+            cy.get(markdown).click();
+            cy.realPress([Cypress.platform === 'darwin' ? 'Meta' : 'Control', 'a']);
+            cy.realPress('Backspace');
+            cy.get(markdown).should('have.text', '')
+                .then(($input) => {
+                    const input = $input[0];
+                    const { ClipboardEvent, DataTransfer } = input.ownerDocument.defaultView;
+                    const clipboardData = new DataTransfer();
+                    clipboardData.setData('text/plain', lines.join('\n'));
+                    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+                });
+            cy.contains(modeTab, 'WYSIWYG').click();
+            cy.get(`${editor} .toastui-editor-ww-container`).scrollTo('top', { ensureScrollable: false });
+        };
 
-        cy.get(markdownInput).clear()
-        cy.addHeading(1, 'Title1\n')
-        cy.addHeading(2, 'Title2\n')
-        cy.addHeading(3, 'Title3\n')
-        cy.addHeading(4, 'Title4\n')
-        cy.addHeading(5, 'Title5\n')
-        cy.addHeading(6, 'Title6')
+        showExample([
+            '# Heading 1',
+            '## Heading 2',
+            '### Heading 3',
+            '#### Heading 4',
+            '##### Heading 5',
+            '###### Heading 6',
+        ]);
+        cy.get(`${wysiwyg} h6`).should('have.text', 'Heading 6');
+        cy.snap('rich-text-editor-1', editor);
 
-        cy.snap('rich-text-editor-1', markdownInput);
-        cy.get(markdownInput).clear()
+        showExample([
+            'Start with a short paragraph to introduce your learning plan.',
+            '',
+            'Use **bold text** for key actions, *italic text* for emphasis, and ~~strikethrough~~ for old information.',
+            '',
+            '---',
+            '',
+            '> Tip: Use a horizontal line to separate sections and a block quote to call out a useful note.',
+        ]);
+        cy.get(`${wysiwyg} blockquote`).should('contain.text', 'Tip:');
+        cy.snap('rich-text-editor-2', editor);
 
-        cy.selectParagraphText()
-        cy.focused().type('regular paragraph text\n\n');
-
-        cy.focused().type('bold: ');
-        cy.clickToolbarButton('bold')
-        cy.focused().type('bolded\n\n');
-
-        cy.focused().type('strikethrough: ');
-        cy.clickToolbarButton('strike')
-        cy.focused().type('struck\n');
-
-        cy.clickToolbarButton('hrline')
-        cy.focused().type('{downArrow}Separator\n');
-
-        cy.snap('rich-text-editor-2', markdownInput);
-        cy.get(markdownInput).clear()
-
-        cy.focused().type('bulleted list and ordered list: \n');
-        cy.clickToolbarButton('bullet-list')
-        cy.focused().type('Item 1\nItem 1-A')
-        cy.clickToolbarButton('indent')
-        cy.focused().type('\nItem 1-B\nItem 2');
-        cy.clickToolbarButton('outdent')
-        cy.focused().type('\n\n')
-
-        cy.clickToolbarButton('ordered-list')
-        cy.focused().type('Item 1\nItem 1-A')
-        cy.clickToolbarButton('indent')
-        cy.focused().type('\nItem 1-B\nItem 2');
-        cy.clickToolbarButton('outdent')
-        // cy.focused().type('\n\n')
-        cy.snap('rich-text-editor-3', markdownInput);
-        cy.get(markdownInput).clear()
-
-        cy.clickToolbarButton('image')
-        cy.get('div.toastui-editor-popup.toastui-editor-popup-add-image').contains('URL').click()
-        cy.get('#toastuiImageUrlInput').type('https://github.com/NationalSecurityAgency/skills-service/raw/master/skilltree_logo.png')
-        cy.get('.toastui-editor-ok-button').click()
-        cy.focused().type('\n\n')
-        cy.clickToolbarButton('link')
-        cy.get('#toastuiLinkUrlInput').type('https://skilltreeplatform.dev/')
-        cy.get('#toastuiLinkTextInput').type('SkillTree Documentation Link')
-        cy.get('.toastui-editor-ok-button').click()
-        cy.snap('rich-text-editor-4', markdownInput);
-        cy.get(markdownInput).clear()
-
-        cy.focused().type('This is some ');
-        cy.clickToolbarButton('code')
-        cy.focused().type('inline code');
-        cy.clickToolbarButton('code')
-        cy.focused().type('surrounded by normal text\n\n');
-
-        cy.focused().type('\n{upArrow}Some text followed by a code block\n');
-        cy.clickToolbarButton('codeblock')
-        cy.focused().type('\n' +
-          'const validateMarkdown = (markdown, snapshotName) => {\n' +
-          '}\n');
-        cy.clickToolbarButton('codeblock')
-
-        cy.snap('rich-text-editor-5', markdownInput);
-
-        cy.get(markdownInput).clear()
-        cy.focused().type('Table:')
-        // Click the table button in the toolbar
-        cy.clickToolbarButton('table')
-
-        // Target the table selection container
-        cy.get('.toastui-editor-popup-body .toastui-editor-table')
-          .within(() => {
-            cy.get('.toastui-editor-table-row').eq(1)
-              .find('.toastui-editor-table-cell').eq(2)
-              .click();
-          });
-
-        // Target the inserted table cells inside the editor
-        cy.get('.toastui-editor-contents table').within(() => {
-          cy.get('thead tr').eq(0)
-            .find('th').eq(0)
-            .as('targetHeaderCell'); // Save cell as alias
+        showExample([
+            '**Before you start**',
+            '',
+            '- Sign in to SkillTree.',
+            '- Pick a topic you want to learn.',
+            '  - Start with the fundamentals if you’re new to the topic.',
+            '',
+            '**Track your progress**',
+            '',
+            '1. Open your learning plan.',
+            '2. Complete your first skill.',
+            '3. Check your progress on the dashboard.',
+        ]);
+        cy.get(`${wysiwyg} ul ul > li`).should('have.length', 1);
+        cy.get(`${wysiwyg} ol > li`).should('have.length', 3);
+        cy.get(`${wysiwyg} li`).each(($item) => {
+            expect($item.children('p').text().trim()).not.to.be.empty;
         });
-        cy.get('.toastui-editor-contents table').within(() => {
-        cy.get('tbody tr').eq(0)
-          .find('td').eq(0)
-          .as('targetBodyCell'); // Save cell as alias
+        cy.snap('rich-text-editor-3', editor);
+
+        const logoUrl = new URL('/skilltree_logo.png', Cypress.config('baseUrl')).href;
+        cy.intercept('GET', logoUrl, {
+            fixture: 'skilltree_logo.png,null',
+        }).as('richTextEditorLogo');
+        showExample([
+            `![SkillTree logo](${logoUrl})`,
+            '',
+            '[Read the SkillTree documentation](https://skilltreeplatform.dev/)',
+        ]);
+        cy.get(`${wysiwyg} img[src="${logoUrl}"]`).should(($logo) => {
+            expect($logo[0].naturalWidth).to.be.greaterThan(0);
         });
+        cy.snap('rich-text-editor-4', editor);
 
-        // Click the cells to focus and type text
-        cy.get('@targetHeaderCell')
-          .click()
-          .type('First Name{rightArrow}Last Name{rightArrow}Address')
-        cy.get('@targetBodyCell')
-          .click()
-          .type('Jane{rightArrow}Doe{rightArrow}123 Main St')
+        showExample([
+            'Use `skillId` for a short identifier that stays the same when the display name changes.',
+            '',
+            '```javascript',
+            'const skill = {',
+            '  skillId: "markdownBasics",',
+            '  name: "Markdown Basics",',
+            '};',
+            '```',
+        ]);
+        cy.get(`${wysiwyg} pre`).should('contain.text', 'markdownBasics');
+        cy.snap('rich-text-editor-5', editor);
 
-        cy.snap('rich-text-editor-6', markdownInput);
+        showExample([
+            '**Example learning plan**',
+            '',
+            '| Skill | Activity | Time |',
+            '| --- | --- | --- |',
+            '| Editor basics | Format a paragraph | 10 min |',
+            '| Lists and links | Build a resource list | 15 min |',
+            '| Tables | Organize a learning plan | 20 min |',
+        ]);
+        cy.get(`${wysiwyg} table tbody tr`).should('have.length', 3);
+        cy.get(`${wysiwyg} pre`).should('not.exist');
+        cy.snap('rich-text-editor-6', editor);
     })
 
     it('access page', () => {
@@ -800,16 +861,8 @@ context('Admin: Generate Screenshots', () => {
 
         cy.visit('/administrator/projects/movies/subjects/Action/')
         cy.get('[data-cy="newSkillButton"]').click()
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
-        // discard the form reload warning if present
-        cy.get('body').then(($body) => {
-            const $button = $body.find('[data-cy="discardContentButton"]')
-                .filter(':visible');
-
-            if ($button.length) {
-                cy.wrap($button.first()).click();
-            }
-        });
         cy.wait(1000)
         cy.get('[data-cy="skillName"]').type('Test Skill')
         cy.get('[data-cy="selfReportEnableCheckbox"]').click();
@@ -918,7 +971,7 @@ context('Admin: Generate Screenshots', () => {
         cy.viewport(1400, 900);
         cy.get('[data-cy="notifBtn"]').click()
         cy.get('[data-cy="notifPanel"] [data-cy="notif-0"]')
-        cy.snap('component-notifications-dropdown', null, {clip: { x: 600, y: 0, width: 700, height: 350 }});
+        cy.snap('component-notifications-dropdown', null, {clip: { x: 500, y: 0, width: 1000, height: 350 }});
     });
 
 
