@@ -1,5 +1,5 @@
 In many cases, it is useful to define a **global** success and/or error handler function rather than defining event listeners on
-each element where you include the [reporting utility](#skillsreporter-js-utility).  
+each element where you include the [reporting utility](/skills-client/js.html#skillsreporter-js-utility).
 For example:
 - display messages congratulating users on skills completion as well as level and badge achievements 
 - handle all reporting errors by sending them to a logging service  

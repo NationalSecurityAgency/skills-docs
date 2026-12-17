@@ -64,12 +64,12 @@ You can see what the skills profile and progress display would look like for a p
 The preview shows the project from the learner's point of view, including their current progress. Opening an admin preview does not record learner participation.
 
 ::: tip
-We suggest visiting the [Skills Display](/skills-client/#skills-display) view often while building a skill profile to better understand how your users will view the gamification profile and their progress.
-Optionally you can also [Add Events Manually](/dashboard/user-guide/skills.html#manually-add-skill-event) to better understand the client display.
+We suggest visiting the [Skills Display](/skills-client/#skills-display-integration) view often while building a skill profile to better understand how your users will view the gamification profile and their progress.
+Optionally you can also [Add Events Manually](/dashboard/user-guide/skills.html#manually-report-skills) to better understand the client display.
 :::
 
 If your gamification profile is utilizing [Skills Versioning](/dashboard/user-guide/skills.html#skills-versioning) then you can view
-what the [Skills Display](/skills-client/#skills-display) would look like for a specific version by selecting a different version in the drop-down located on the top-right of the page.
+what the [Skills Display](/skills-client/#skills-display-integration) would look like for a specific version by selecting a different version in the drop-down located on the top-right of the page.
 
 ::: tip
 Project administrators can now easily export transcripts for users who have made progress in the project, providing a convenient way to manage training records. To download a user's transcript, follow these steps:

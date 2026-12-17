@@ -71,7 +71,7 @@ Use the `Preview` button on the top left below the Quiz name in order to see wha
 :::
 
 ::: tip
-Did you know, you can use **SkillTree's SI Assistant** to generate quiz questions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-single-quiz-question-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate quiz questions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-single-quiz-question-generation)
 :::
 
 ### Multiple Choice Questions
@@ -120,7 +120,7 @@ On a quiz, participants must select all correct options and no incorrect options
 
 ### Input Text Questions
 
-Input Text questions let participants write a free-form response instead of choosing from predefined options. This question type is available for both quizzes and surveys. Quiz responses require [manual grading](#manual-answer-grading) or [SI grading](#ai-powered-grading) when configured; survey responses are collected without grading.
+Input Text questions let participants write a free-form response instead of choosing from predefined options. This question type is available for both quizzes and surveys. Quiz responses require [manual grading](#manual-answer-grading) or [SI grading](#si-powered-grading) when configured; survey responses are collected without grading.
 
 To create an Input Text question:
 
@@ -334,7 +334,7 @@ The SI Grading Preview helps ensure your SI grading configuration will work effe
 
 Administrators can monitor SI grading results by visiting the [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) page and then selecting the run details button to the right of the user to view details of that particular Quiz/Survey run.
 If a failure is encountered, the grading mechanism is designed with resiliency in mind and will continue retrying the
-grading for an extended period of time. The number of failed and remaining attempts are displayed both on the [Grading](/dashboard/user-guide/quizzes-and-surveys.html#answer-grading)
+grading for an extended period of time. The number of failed and remaining attempts are displayed both on the [Grading](#manual-answer-grading)
 and [Runs](/dashboard/user-guide/quizzes-and-surveys.html#runs) pages. In the unlikely event that all attempts are exhausted, the system will email all quiz administrators and
 manual grading will be required.
 
@@ -653,7 +653,7 @@ On the other hand associating a survey is method to get feedback about that skil
 data related to the skill.
 
 ::: tip
-Did you know, you can use **SkillTree's SI Assistant** to auto generate new quizzes for existing skills amd associate the new quiz with the skill, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-quiz-generation-for-a-skill)
+Did you know, you can use **SkillTree's SI Assistant** to auto generate new quizzes for existing skills amd associate the new quiz with the skill, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-quiz-generation-for-a-skill)
 :::
 
 

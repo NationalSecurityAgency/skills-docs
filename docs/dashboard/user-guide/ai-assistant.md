@@ -5,7 +5,7 @@ SkillTree's SI Assistant is a powerful tool that helps administrators create hig
 <conditional visibilityFlag="showInstallGuide">
 
 ::: warning
-SkillTree SI Assistant is disabled by default and must be enabled via Configuration Properties. Please visit the [SI Assistant Configuration Settings](/dashboard/install-guide/config.html#ai-assistant-configuration) to learn more.
+SkillTree SI Assistant is disabled by default and must be enabled via Configuration Properties. Please visit the [SI Assistant Configuration Settings](/dashboard/install-guide/config.html#si-assistant-configuration) to learn more.
 :::
 
 </conditional>
@@ -158,5 +158,5 @@ Key Features:
 - **SI Grading Preview** - Administrative testing function to preview how SI will grade different answer variations
 
 ::: tip Ready to dive deeper?
-Check out the comprehensive [SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#ai-powered-grading) guide in our Quizzes and Surveys documentation.
+Check out the comprehensive [SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#si-powered-grading) guide in our Quizzes and Surveys documentation.
 :::

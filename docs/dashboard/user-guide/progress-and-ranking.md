@@ -4,7 +4,7 @@ The Progress and Ranking pages visualize the user's current Progress and Ranking
 There is also a way to drill-down into a specific project to view its progress and ranking.    
 
 The Progress and Ranking views support:
-1. Customization of [My Projects](#manage-my-projects-page) - only view progress and ranking for the selected projects
+1. Customization of [My Projects](#projects-catalog) - only view progress and ranking for the selected projects
 1. Customization of the sort order of 'My Projects'
 1. View [Progress and Ranking](#progress-and-ranking-my-projects) across all of your projects 
 1. Drill-down into a specific project to view current progress and ranking
@@ -46,7 +46,7 @@ You can re-arrange projects' display order by grabbing the arrows icon on the to
 :::
 
 ::: tip
-By default, the Progress and Ranking view is the landing page for the SkillTree dashboard. This can be changed to the [Admin View](/dashboard/user-guide/admin-view.html) via the [Preferences Page](/dashboard/user-guide/settings.html#preferences).
+By default, the Progress and Ranking view is the landing page for the SkillTree dashboard. This can be changed to the [Admin View](#admin-view) via the [Preferences Page](/dashboard/user-guide/settings.html#preferences).
 :::
 
 ## Selecting Default Landing Page

@@ -3,7 +3,7 @@
 The Contact Admins page allows root users to communicate with all Project Administrators in this instance of SkillTree. 
 
 ::: warning Important
-This feature will only be enabled if the necessary [email configuration](/dashboard/user-guide/settings.html#email-notifications) properties have been set for this instance
+This feature will only be enabled if the necessary <RootDocLink to="/dashboard/user-guide/settings.html#email-notifications">email configuration</RootDocLink> properties have been set for this instance
 of SkillTree
 :::
 

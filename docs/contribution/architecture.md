@@ -2,7 +2,7 @@
 
 This section explains how the code is structured and how it relates to deployed daemons and artifacts.
 Before reading further, please ensure you are familiar with the [Install Guide](/dashboard/install-guide/), the
-[Dashboard User Guide](/dashboard/user-guide/), and the [Integration Guide](/skills-client/#client-display-integration).
+[Dashboard User Guide](/dashboard/user-guide/), and the [Integration Guide](/skills-client/#skills-display-integration).
 
 SkillTree's `skills-service` is designed with minimal runtime requirements.
 You can start the service with zero configuration other than the datasource properties required to connect to an available <external-url label="PostgreSQL" url="https://www.postgresql.org/" /> database.
