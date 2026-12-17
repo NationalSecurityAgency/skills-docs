@@ -444,7 +444,7 @@ skills.selfReport.noEmailableAdmins.create-project-issue=true
 
 #### Email Dispatch and Retry
 
-Email notifications require configured [email settings](/dashboard/user-guide/settings.html#email-settings).
+Email notifications require configured <RootDocLink to="/dashboard/user-guide/settings.html#email-settings">email settings</RootDocLink>.
 Configure dispatch, batching, and failed-notification retention using these defaults:
 
 ```properties
@@ -1039,7 +1039,7 @@ If a project has not been used for `expireUnusedProjectsOlderThan` days, it is f
 Activity includes editing project definitions on the administration panel or trainees reporting skills.
 
 Once a project is flagged for removal, project administrators are notified and can choose to retain the project.
-Notifications are sent via email, so ensure you configure your [email settings](/dashboard/user-guide/settings.html#email-settings) accordingly.
+Notifications are sent via email, so ensure you configure your <RootDocLink to="/dashboard/user-guide/settings.html#email-settings">email settings</RootDocLink> accordingly.
 
 The dashboard user interface will also display a warning message on a flagged project, alongside a button to retain it.
 

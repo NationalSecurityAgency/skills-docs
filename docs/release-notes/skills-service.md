@@ -137,7 +137,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 ## 4.1
 <release-date date="February 2026" />
-- ✨ **[SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#ai-powered-grading)** - Streamlined grading experience for Input Text questions using SI technology
+- ✨ **[SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#si-powered-grading)** - Streamlined grading experience for Input Text questions using SI technology
   - Configure the SI grader with correct answers and confidence thresholds directly from question cards
   - Automatic SI grading with transparency through confidence levels and detailed reasoning
   - Manual grade-override functionality with optional user email notifications
@@ -308,9 +308,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
   - [Project Metrics Skills](/dashboard/user-guide/metrics.html#project-skills-metrics): Analyze skills data in a concise table format
   - [Skill Definitions](/dashboard/user-guide/skills.html#skills-definition-export): Access detailed skill definitions in a downloadable table on the subject page
 - User Training Transcript Export: Now, users can easily export their current training transcript to PDF format.
-  - Additionally, project admins have the ability to [export transcripts for any user](/dashboard/user-guide/users.html#skills-display-client-display) who has made progress in the project, providing greater flexibility and convenience for managing training records.
+  - Additionally, project admins have the ability to [export transcripts for any user](/dashboard/user-guide/users.html#individual-user-skills-display) who has made progress in the project, providing greater flexibility and convenience for managing training records.
 - Quiz and Survey Enhancements:
-  - Multi-Attempt Capability: A new property allows users to take [surveys](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion-2) or [quizzes](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion) multiple times, with accurate tracking and presentation of metrics.
+  - Multi-Attempt Capability: A new property allows users to take [surveys](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion-1) or [quizzes](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion) multiple times, with accurate tracking and presentation of metrics.
   - [Detailed Feedback](/dashboard/user-guide/quizzes-and-surveys.html#quiz-settings): A new quiz option provides users with detailed feedback on failed attempts, showing correct and incorrect questions and answers to help them learn and improve.
 - [Visual Learning Path Representation](/dashboard/user-guide/learning-path.html#learning-path): Enhanced the Learning Path graph to showcase the skills associated with each badge, providing a more intuitive visual representation of the Learning Path.
 - Skills Progress: Skills Display now has a new progress bar on project and subject pages which visualizes the number of completed skills, providing a clear and concise snapshot of user progress.
@@ -373,7 +373,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 #### 2.8
 <release-date date="July 2023" />
 - Added ability to embed [training videos](/dashboard/user-guide/skills.html#videos) into skill's description
-- Added ability to [achieve skill](/dashboard/user-guide/skills.html#achieve-skill-by-watching-the-video) based on watching embedded video
+- Added ability to [achieve skill](/dashboard/user-guide/skills.html#achieving-skills-through-audio-video-playback) based on watching embedded video
 - Added [bonus award](/dashboard/user-guide/badges.html#bonus-award) feature to create more competitive aspect to badges
 
 #### 2.7
@@ -468,9 +468,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 #### 2.0
 <release-date date="August 2022" />
-- [Invite-Only / Private Project](/dashboard/user-guide/projects.html#setting-visibility) - Progress and Ranking pages can only be accessed by users who have been invited to join the project and who have accepted the invite, any other user attempting to access the project will receive an ``Access Denied`` error
+- [Invite-Only / Private Project](/dashboard/user-guide/projects.html#setting-project-discoverability) - Progress and Ranking pages can only be accessed by users who have been invited to join the project and who have accepted the invite, any other user attempting to access the project will receive an ``Access Denied`` error
 - [Copy Project Definition](/dashboard/user-guide/projects.html#copy-project) - use an existing Project as a template - copy its training profile (subjects, skills, badges, etc..) into a brand-new project.
-- [Move Skills](/dashboard/user-guide/skills.html#move-skills) between subjects and groups in the same project.
+- [Move Skills](/dashboard/user-guide/skills.html#moving-skills) between subjects and groups in the same project.
 - Project-level capability to [customize certain labels](/dashboard/user-guide/projects.html#setting-custom-labels) on the Skills Display components
 - Optionally require the comment/justification for self-report skills
 - When old client lib is being used, display a record on the [Issues](/dashboard/user-guide/projects.html#issues) page that suggests upgrading

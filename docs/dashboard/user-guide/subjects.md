@@ -17,7 +17,7 @@ To create a Subject navigate to ``Project -> Subjects`` and then click the ``Sub
 ![SkillTree New Subject](../../screenshots/admin/modal-subjects-new_subject.png)
 
 ::: tip
-Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-description-generation)
 :::
 
 | Property                                                                              | Explanation                                                                                                                                                                                                                                                                                                                                                                       | 
@@ -59,6 +59,6 @@ Existing visible skills cannot be added or moved to a hidden subject. You can, h
 :::
 
 ## Best practices   
-- Do your best to create subjects in multiples of 3. On a larger screen, the [Skills Display](/skills-client/#skills-display) renders up-to 3 subjects per row so 3, 6, 9, 12, etc., will look the best.
+- Do your best to create subjects in multiples of 3. On a larger screen, the [Skills Display](/skills-client/#skills-display-integration) renders up-to 3 subjects per row so 3, 6, 9, 12, etc., will look the best.
 - Use the same icon style/set for all subjects. We support font awesome, material and custom [icons](/dashboard/user-guide/icons.html) 
 - Strive for each subject to have a similar number of points. The ``Project -> Subjects`` page shows subject cards and each card exposes the ``Points %`` which reflects the subject's percentage of the total available Project points. 

@@ -3,7 +3,7 @@
 The SkillTree Dashboard requires very little administration, however there are several settings that may need attention depending on your configuration.
 
 Administration settings can be accessed by users via the ```Settings``` menu entry in the drop-down menu located on the top-right of the application.
-Please note that number of settings' section are only visible to users with the [Root](/dashboard/user-guide/users.html#root) role. 
+Please note that some settings are only visible to users with the <RootDocLink to="/dashboard/user-guide/users.html#root">Root</RootDocLink> role.
 
 ## Preferences
 Ability to customize your personal user preference, including: 
@@ -33,7 +33,7 @@ Enabling Dark Mode will switch UI into light-on-dark color scheme. For example:
 ## Security Settings
 <requires-role role="Root" />
 
-The ```Security``` menu item supports the administration of [Root](/dashboard/user-guide/users.html#root) users and [Supervisor](/dashboard/user-guide/users.html#supervisor) users.
+The ```Security``` menu item supports the administration of [Root](/dashboard/user-guide/users.html#root) users.
 
 ![Security Settings](../../screenshots/admin/page-settings-security.png)
 
@@ -71,7 +71,7 @@ both html and plaintext are required if configuring a header or footer
 :::
 
 ## Email Notifications
-SkillTree sends email notifications (ex. when [Self Reported](/dashboard/user-guide/self-reporting.htm) skills are requested). 
+SkillTree sends email notifications (ex. when [Self Reported](/dashboard/user-guide/self-reporting.html) skills are requested).
 
 In order for the notifications to work the following must be configured: 
 - [Email Server Settings](/dashboard/user-guide/settings.html#email-settings)

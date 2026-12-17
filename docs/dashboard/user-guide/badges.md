@@ -20,7 +20,7 @@ Examples:
 ![SkillTree New Badge](../../screenshots/admin/modal-badges-new_badge.png)
 
 ::: tip
-Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-description-generation)
 :::
 
 Creating badges is simple: 
@@ -37,7 +37,7 @@ Creating badges is simple:
 | Badge ID                                                   | The badge ID                                                                                                                                                                                                                                                                                                                                                                    |
 | [Description](/dashboard/user-guide/rich-text-editor.html) | *(Optional)* Description, can be used to describe how to achieve the badge or what it's significance is.                                                                                                                                                                                                                                                                        |
 | Help URL/Path                                              | *(Optional)* URL pointing to a help article further documenting information about this badge. Please note that this property works in conjunction with the [Root Help Url](/dashboard/user-guide/projects.html#setting-root-help-url) project setting. You can also author external links into the description itself if more than one external resource needs to be linked to. |
-| Enable Gem Feature                                         | *(Optional)* Enables the [Gem](#Gem) feature, allowing badges to be only available within a specific time window                                                                                                                                                                                                                                                                |
+| Enable Gem Feature                                         | *(Optional)* Enables the [Gem](#gem) feature, allowing badges to be only available within a specific time window                                                                                                                                                                                                                                                                |
 | Bonus Award                                                | *(Optional)* Add a competitive edge by awarding a special [Bonus Award](/dashboard/user-guide/badges.html#bonus-award) when trainees complete the badge within the configured time frame                                                                                                                                                                                        |  
 
 ## Bonus Award
