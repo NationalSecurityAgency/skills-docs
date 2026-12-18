@@ -1,5 +1,6 @@
 import { onMounted, onUnmounted } from 'vue'
 import { defineClientConfig, useRouter } from 'vuepress/client'
+import PagefindSearch from './PagefindSearch.vue'
 
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
 const alignedHeadingKey = 'skills-docs:aligned-heading'
@@ -66,6 +67,9 @@ function followHeading(headingId) {
 }
 
 export default defineClientConfig({
+    enhance({ app }) {
+        if (!__VUEPRESS_DEV__) app.component('SearchBox', PagefindSearch)
+    },
     setup() {
         const router = useRouter()
         let stopFollowing

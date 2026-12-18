@@ -10,12 +10,16 @@
   --vp-c-brand: #ddfaee;
 }
 
-@media (min-width: 48rem) {
-  /* Search sits near the navbar's start in this layout. */
-  .vp-navbar-search .vp-search-bar .vp-search-bar-suggestions {
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-  }
+.docs-search {
+  --pf-text: var(--vp-c-text-1);
+  --pf-text-secondary: var(--vp-c-text-2);
+  --pf-text-muted: var(--vp-c-text-2);
+  --pf-background: var(--vp-c-bg);
+  --pf-hover: var(--vp-c-bg-alt);
+  --pf-border: var(--vp-c-divider);
+  --pf-border-focus: var(--vp-c-text-2);
+  --pf-outline-focus: var(--vp-c-brand);
+  --pf-mark: var(--vp-c-text-1);
 }
 
 .vp-home .vp-home-content,

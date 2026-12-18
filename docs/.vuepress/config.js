@@ -3,8 +3,8 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { getDirname, path } from 'vuepress/utils'
+import { pagefindPlugin } from './pagefind.js'
 const __dirname = import.meta.dirname || getDirname(import.meta.url)
-import { searchPlugin } from '@vuepress/plugin-search'
 
 const videosJson = require('./components/videos/skilltree-training-videos.json');
 
@@ -216,16 +216,14 @@ export default defineUserConfig({
         registerComponentsPlugin({
             componentsDir: path.resolve(__dirname, './components'),
         }),
-        searchPlugin({
-            isSearchable: (page) => {
-                if (removeInstallGuide && page.path.startsWith('/dashboard/install-guide')) {
-                    return false;
-                }
-
-                return true
-            },
-            getExtraFields: (page) => page.frontmatter.tags ?? [],
-        }),
+        pagefindPlugin(({ path }) => path !== '/' &&
+            !path.includes('/common/') &&
+            !path.startsWith('/skills-client/auth/') &&
+            !(removeInstallGuide && path.startsWith('/dashboard/install-guide/')) &&
+            !(removeAuthPageFromIntegrationGuide && path === '/skills-client/auth.html') &&
+            !(removeDocsForRootRole && path === '/dashboard/user-guide/contact-admins.html') &&
+            !(removeProgressAndRankingPageFromDashboardUserGuide && path === '/dashboard/user-guide/progress-and-ranking.html')
+        ),
     ],
     theme: defaultTheme({
         contributors: false,
