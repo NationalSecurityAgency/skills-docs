@@ -9,7 +9,9 @@ the tab below based on your specific installation mode.
 
 </conditional>
 
-<form-and-pki 
+<form-and-pki
+    section-id="authentication-mode"
+    section-title="Authentication"
     pki-path="/skills-client/auth/authPKI.md"
     form-path="/skills-client/auth/authForm.md"/>
 

@@ -1,8 +1,17 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import {useThemeData} from "@vuepress/theme-default/client";
+import { computed, onMounted, ref, watch } from 'vue'
+import { onContentUpdated, useRoute } from 'vuepress/client'
+import { useThemeData } from '@vuepress/theme-default/client'
 
 const props = defineProps({
+  sectionId: {
+    type: String,
+    required: true,
+  },
+  sectionTitle: {
+    type: String,
+    required: true,
+  },
   pkiPath: {
     type: String,
     required: true,
@@ -13,67 +22,88 @@ const props = defineProps({
   },
 })
 const themeData = useThemeData()
+const route = useRoute()
 
-const getNavItems = () => {
-  let res = [
+const tabItems = computed(() => {
+  const { installType, visibility } = themeData.value
+  const items = [
     {
-      name: '<b>PKI Auth</b> Install',
+      mode: 'pki',
+      name: 'PKI Auth',
       path: props.pkiPath,
       helpUrl: '/dashboard/install-guide/installModes.html#pki-auth-mode',
-      isVisible: false,
+      enabled: visibility.pkiAuthInstall,
     },
     {
-      name: '<b>Password Auth</b> Install',
+      mode: 'password',
+      name: 'Password Auth',
       path: props.formPath,
       helpUrl: '/dashboard/install-guide/installModes.html#password-auth-mode',
-      isVisible: false,
+      enabled: visibility.passwordAuthInstall,
     },
-  ];
+  ]
+  if (installType === 'form') items.reverse()
+  return items.filter((item) => item.enabled)
+})
+const selectedMode = ref(tabItems.value[0]?.mode)
+const showTabs = computed(() => tabItems.value.length > 1)
+const currentSelected = computed(() => tabItems.value.find((item) => item.mode === selectedMode.value))
+const panelId = (item) => `${props.sectionId}-${item.mode}`
 
-  if (themeData.value.installType === 'form') {
-    res = res.reverse();
+let pendingAnchor
+function selectLinkedTab() {
+  if (!pendingAnchor) return
+
+  const target = document.getElementById(pendingAnchor)
+  const item = tabItems.value.find((item) => {
+    const id = panelId(item)
+    return id === pendingAnchor || (target && document.getElementById(id)?.contains(target))
+  })
+  if (item) {
+    selectedMode.value = item.mode
+    pendingAnchor = undefined
   }
-
-  res[0].isVisible = true
-  return res;
 }
-const tabItems = ref(getNavItems())
 
-const updateNavItems = (visibleName) => {
-  tabItems.value = tabItems.value.map((item) => {
-    item.isVisible = item.name === visibleName
-    return item
+if (showTabs.value) {
+  // A link to a Markdown heading inside a panel may resolve after its async content loads.
+  onContentUpdated(selectLinkedTab)
+  onMounted(() => {
+    watch(() => route.hash, (hash) => {
+      pendingAnchor = hash.slice(1)
+      selectLinkedTab()
+    }, { immediate: true })
   })
 }
-const passwordAuthInstallVisible = computed(()=> themeData.value.visibility.passwordAuthInstall)
-const pkiAuthInstallVisible = computed(()=> themeData.value.visibility.pkiAuthInstall)
-const showTabs = computed(() => passwordAuthInstallVisible.value && pkiAuthInstallVisible.value)
-const currentSelected = computed (() => tabItems.value.find(item => item.isVisible))
-const currentPath = computed (() => currentSelected.value.path)
 </script>
 
-
 <template>
-    <div>
-      <div v-if="showTabs">
-        <ul class="tabs">
-          <li v-for="(tabItem, index) in tabItems" :key="tabItem.name">
-            <button @click="updateNavItems(tabItem.name)" class="link-button"
-               :class="{ 'active': tabItem.isVisible }"><span v-html="tabItem.name" /></button>
-          </li>
-        </ul>
-        <div style="text-align: right; margin-bottom: 0.2rem;">
-          Visit to learn about this mode:  <a :href="$withBase(currentSelected.helpUrl)"
-           target="_blank"><span v-html="currentSelected.name"></span></a>
-        </div>
+  <div>
+    <template v-if="showTabs">
+      <ul class="tabs">
+        <li v-for="tabItem in tabItems" :key="tabItem.mode">
+          <button type="button" class="link-button"
+            :class="{ active: tabItem.mode === selectedMode }"
+            :aria-controls="panelId(tabItem)"
+            :aria-pressed="tabItem.mode === selectedMode"
+            @click="selectedMode = tabItem.mode">
+            <b>{{ tabItem.name }}</b> Install
+          </button>
+        </li>
+      </ul>
+      <div style="text-align: right; margin-bottom: 0.2rem;">
+        Visit to learn about this mode:
+        <a :href="$withBase(currentSelected.helpUrl)" target="_blank"><b>{{ currentSelected.name }}</b> Install</a>
+      </div>
+    </template>
 
-        <Content id="tab1" :path="currentPath"/>
-      </div>
-      <div v-else>
-        <Content v-if="passwordAuthInstallVisible" :path="formPath"/>
-        <Content v-if="pkiAuthInstallVisible" :path="pkiPath"/>
-      </div>
+    <!-- Keep both enabled panels in the HTML so Pagefind can index them. -->
+    <div v-for="tabItem in tabItems" v-show="tabItem.mode === selectedMode"
+      :id="panelId(tabItem)" :key="tabItem.mode"
+      :data-pagefind-title="`${sectionTitle} — ${tabItem.name}`">
+      <Content :path="tabItem.path" />
     </div>
+  </div>
 </template>
 
 <style scoped>

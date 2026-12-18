@@ -1,6 +1,8 @@
 <Content path="/skills-client/common/skillsConfiguration/skillsConfigurationHeader.md"/>
 
-<form-and-pki 
+<form-and-pki
+    section-id="skills-configuration"
+    section-title="Skills Configuration"
     pki-path="/skills-client/common/skillsConfiguration/js/configExamplePki.md"
     form-path="/skills-client/common/skillsConfiguration/js/configExampleForm.md"/>
 
