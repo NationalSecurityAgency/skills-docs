@@ -1,9 +1,15 @@
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { defineClientConfig, useRouter } from 'vuepress/client'
 import PagefindSearch from './PagefindSearch.vue'
 
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
 const alignedHeadingKey = 'skills-docs:aligned-heading'
+
+function getScrollTarget(anchorId) {
+    const anchor = document.getElementById(anchorId)
+    const targetId = anchor?.dataset.scrollTarget
+    return targetId ? document.getElementById(targetId) ?? anchor : anchor
+}
 
 function distanceFromHeading(heading) {
     const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0
@@ -35,11 +41,11 @@ function followHeading(headingId) {
             }, options)
         }
 
-        const heading = document.getElementById(headingId)
-        if (!heading || !article.contains(heading)) return
+        const target = getScrollTarget(headingId)
+        if (!target || !article.contains(target)) return
 
-        if (distanceFromHeading(heading) > 1) {
-            heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+        if (distanceFromHeading(target) > 1) {
+            target.scrollIntoView({ block: 'start', behavior: 'instant' })
         }
     }
 
@@ -72,6 +78,12 @@ export default defineClientConfig({
     },
     setup() {
         const router = useRouter()
+        const authMode = ref()
+        provide('skilltree-auth-mode', authMode)
+        watch(() => router.currentRoute.value.path, () => {
+            authMode.value = undefined
+        }, { flush: 'sync' })
+
         let stopFollowing
         let removeRouteHook
         let removeHistoryListener
@@ -85,9 +97,9 @@ export default defineClientConfig({
 
         function rememberAlignedHeading() {
             const { hash, fullPath } = router.currentRoute.value
-            const heading = document.getElementById(hash.slice(1))
+            const target = getScrollTarget(hash.slice(1))
             try {
-                if (heading?.closest('main .vp-doc') && distanceFromHeading(heading) <= 1) {
+                if (target?.closest('main .vp-doc') && distanceFromHeading(target) <= 1) {
                     sessionStorage.setItem(alignedHeadingKey, fullPath)
                 } else {
                     sessionStorage.removeItem(alignedHeadingKey)

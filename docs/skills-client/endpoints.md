@@ -19,8 +19,7 @@ Public Endpoints (only 1 so far):
   - *Purpose:* Report Skill Events
   - *Detailed Description:* [Click Here](#report-skill-event-endpoint)
 
-This endpoint requires authentication and a user id in order to perform its functions. 
-Please select your installation type below for specific instructions:
+This endpoint requires authentication and a user ID.
 
 <form-and-pki
     section-id="endpoint-authentication"
