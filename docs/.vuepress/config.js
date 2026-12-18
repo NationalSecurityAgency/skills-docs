@@ -157,7 +157,6 @@ sidebar = sidebar.concat([{
             '/skills-client/js',
             '/skills-client/auth',
             '/skills-client/endpoints',
-            '/skills-client/legacy',
         ]
     }, {
         text: 'Release Notes',
@@ -223,9 +222,6 @@ export default defineUserConfig({
                     return false;
                 }
 
-                if (page.path.startsWith('/skills-client/legacy.html')) {
-                    return false
-                }
                 return true
             },
             getExtraFields: (page) => page.frontmatter.tags ?? [],
