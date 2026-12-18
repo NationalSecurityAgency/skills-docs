@@ -18,8 +18,40 @@
   --pf-hover: var(--vp-c-bg-alt);
   --pf-border: var(--vp-c-divider);
   --pf-border-focus: var(--vp-c-text-2);
+  --pf-skeleton: var(--vp-c-bg-soft);
+  --pf-skeleton-shine: var(--vp-c-divider);
   --pf-outline-focus: var(--vp-c-brand);
   --pf-mark: var(--vp-c-text-1);
+}
+
+.docs-search pagefind-modal {
+  --pf-modal-max-width: min(40rem, calc(100% - 2rem));
+  --pf-input-font-size: 1.125rem;
+  --pf-summary-font-size: 0.875rem;
+  --pf-result-title-font-size: 1.0625rem;
+  --pf-result-excerpt-font-size: 0.9375rem;
+  --pf-results-gap: 0.625rem;
+}
+
+/* Pagefind sets section-link and excerpt sizes without theme variables. */
+.docs-search pagefind-modal .pf-heading-chip,
+.docs-search pagefind-modal .pf-heading-excerpt {
+  font-size: 0.875rem !important;
+}
+
+.docs-search pagefind-results:has(> .docs-search-previous-results) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-search pagefind-results:has(> .docs-search-previous-results) > .pf-results {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.docs-search pagefind-results > .pf-results:has(+ .docs-search-previous-results) {
+  /* Override Pagefind's specificity-boosted reset while the next list loads. */
+  visibility: hidden !important;
 }
 
 .vp-home .vp-home-content,

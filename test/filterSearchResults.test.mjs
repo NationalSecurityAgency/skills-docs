@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { filterSearchResults } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
+
+function hit(content, words = [0]) {
+    return { words, data: async () => ({ content }) }
+}
+
+function responseWith(...results) {
+    return { results, unfilteredResultCount: results.length }
+}
+
+test('rejects a long query that only matched a one-letter command-line flag', async () => {
+    const response = responseWith(hit('curl -d payload', [1]), hit('java -D', [1]))
+    const filtered = await filterSearchResults('djaejlejaflejelkajleajlkfejleajfeljaflejalajfelka', response)
+
+    assert.deepEqual(filtered, responseWith())
+    assert.equal(response.results.length, 2)
+})
+
+for (const [query, word] of [
+    ['quizz', 'quizzes'],
+    ['quizzes', 'quiz'],
+    ['maxProjectsPerAdmin', 'skills.config.ui.maxProjectsPerAdmin=25'],
+    ['/oauth/token', '/oauth/token'],
+    ['cafe', 'café'],
+    ['-d', '-d'],
+]) {
+    test(`keeps a meaningful match for ${query}`, async () => {
+        const response = responseWith(hit(word))
+
+        assert.equal(await filterSearchResults(query, response), response)
+    })
+}
+
+test('checks the matched word positions and keeps valid lower-ranked hits in order', async () => {
+    const irrelevant = hit('configuration c', [1])
+    const firstRelevant = hit('see configurations', [1])
+    const anotherIrrelevant = hit('-c')
+    const secondRelevant = hit('configure')
+    const response = responseWith(irrelevant, firstRelevant, anotherIrrelevant, secondRelevant)
+
+    assert.deepEqual(await filterSearchResults('configuration', response), responseWith(firstRelevant, secondRelevant))
+})
+
+test('leaves exact, empty and punctuation-only queries to Pagefind', async (t) => {
+    const data = t.mock.fn(async () => ({ content: 'quoted phrase' }))
+    const response = responseWith({ words: [0, 1], data })
+
+    for (const query of ['"quoted phrase"', '', '   ', '!?', null]) {
+        assert.equal(await filterSearchResults(query, response), response)
+    }
+    assert.equal(data.mock.callCount(), 0)
+    assert.deepEqual(await filterSearchResults('missing', responseWith()), responseWith())
+})
+
+test('leaves ranked results available if the first fragment cannot be fetched', async () => {
+    const unavailable = { words: [0], data: async () => { throw new Error('Network error') } }
+    const response = responseWith(unavailable, hit('configuration'))
+
+    assert.equal(await filterSearchResults('configuration', response), response)
+})
