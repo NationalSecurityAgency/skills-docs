@@ -10,12 +10,93 @@
   --vp-c-brand: #ddfaee;
 }
 
-@media (min-width: 48rem) {
-  /* Search sits near the navbar's start in this layout. */
-  .vp-navbar-search .vp-search-bar .vp-search-bar-suggestions {
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-  }
+.docs-search {
+  --pf-text: var(--vp-c-text-1);
+  --pf-text-secondary: var(--vp-c-text-2);
+  --pf-text-muted: var(--vp-c-text-2);
+  --pf-background: var(--vp-c-bg);
+  --pf-hover: var(--vp-c-bg-alt);
+  --pf-border: var(--vp-c-divider);
+  --pf-border-focus: var(--vp-c-text-2);
+  --pf-skeleton: var(--vp-c-bg-soft);
+  --pf-skeleton-shine: var(--vp-c-divider);
+  --pf-outline-focus: var(--vp-c-brand);
+  --pf-mark: var(--vp-c-text-1);
+}
+
+.docs-search pagefind-modal {
+  --pf-modal-max-width: min(40rem, calc(100% - 2rem));
+  --pf-input-font-size: 1.125rem;
+  --pf-summary-font-size: 0.875rem;
+  --pf-result-title-font-size: 1.0625rem;
+  --pf-result-excerpt-font-size: 0.9375rem;
+  --pf-results-gap: 0.625rem;
+}
+
+/* Pagefind sets section-link and excerpt sizes without theme variables. */
+.docs-search pagefind-modal .pf-heading-chip,
+.docs-search pagefind-modal .pf-heading-excerpt {
+  font-size: 0.875rem !important;
+}
+
+.docs-search pagefind-results:has(> .docs-search-previous-results) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-search pagefind-results:has(> .docs-search-previous-results) > .pf-results {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.docs-search pagefind-results > .pf-results:has(+ .docs-search-previous-results) {
+  /* Override Pagefind's specificity-boosted reset while the next list loads. */
+  visibility: hidden !important;
+}
+
+.docs-search .docs-search-more {
+  inline-size: fit-content;
+  min-block-size: 2.75rem;
+  margin: 1rem auto 0;
+  overflow-anchor: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  background: var(--pf-hover);
+  color: var(--vp-c-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.docs-search .docs-search-more:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.docs-search .docs-search-more::after {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  margin-block-end: 0.2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.docs-search .docs-search-more:not([aria-disabled="true"]):hover {
+  border-color: var(--vp-c-brand);
+  background: var(--pf-skeleton);
+}
+
+.docs-search .docs-search-more:focus-visible {
+  outline: 2px solid var(--pf-outline-focus);
+  outline-offset: 2px;
+}
+
+.docs-search .docs-search-more[aria-disabled="true"] {
+  cursor: wait;
 }
 
 .vp-home .vp-home-content,

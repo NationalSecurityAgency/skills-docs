@@ -14,7 +14,3 @@ Here is an example JSON payload for reporting a skill event for another user in 
   "notifyIfSkillNotApplied": false
 }
 ```
-
-::: warning Keep In Mind
-Only a project admin is allowed to supply ``userId`` and ``timestamp``.   
-:::
