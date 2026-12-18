@@ -144,12 +144,6 @@ SkillTree Platfrom is Open Source and can be found on <external-url label="GitHu
 
 Please support SkillTree by adding a :star: to the <external-url label="skills-service" url="https://github.com/NationalSecurityAgency/skills-service"/> and <external-url label="skills-client" url="https://github.com/NationalSecurityAgency/skills-client" /> projects on GitHub. 
 
-<conditional visibilityFlag="showContributionGuide" :visibility-value="true">
-
-Please visit [Contribution Guide](/contribution/#contribution-guidelines) if you are interested to contribute to the SkillTree platform.
-
-</conditional>
-
 ## Accessibility
 SkillTree is committed to accessibility, employing both manual and automated testing to ensure an inclusive experience. 
 Automated accessibility testing runs on every commit, evaluating both the Dashboard and client-facing components.

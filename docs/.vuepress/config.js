@@ -22,7 +22,6 @@ const videosJson = require('./components/videos/skilltree-training-videos.json')
  *  skillTreeServiceUrl=https://myverycoolsite.com : remove Install Guide; replaces all occurences of http://localhost:8080 with the provided url
  *  removeProgressAndRankingInstallNote=true : removes installation note in Progress and Ranking section; set this to true if the install enables Progress and Ranking views
  *  removeProgressAndRankingPageFromDashboardUserGuide=true: remove Progress and Ranking section if Progress and Ranking views are disabled
- *  removeContributionsGuide=true: remove Contribution Guide form docs
  *  noExternalLinks=true: there will be no external links in the docs
  *  removeDocsForRootRole=true: remove docs for root role
  */
@@ -30,7 +29,6 @@ const videosJson = require('./components/videos/skilltree-training-videos.json')
 let removeInstallGuide = false;
 let removeProgressAndRankingPageFromDashboardUserGuide = false;
 let removeProgressAndRankingInstallNote = false;
-let removeContributionsGuide = false;
 let removeDocsForRootRole = false;
 
 let removeAuthPageFromIntegrationGuide = false;
@@ -72,8 +70,6 @@ if (confValue) {
             docsTitle = val;
         } else if (key === 'installType') {
             installTypeProp = val;
-        } else if (key === 'removeContributionsGuide' && val === 'true') {
-            removeContributionsGuide = true;
         } else if (key === 'noExternalLinks' && val === 'true') {
             noExternalLinks = true;
         } else if (key === 'removeDocsForRootRole' && val === 'true') {
@@ -94,7 +90,6 @@ let nav = [
     { text: 'Training Participation Guide', link: '/training-participation/' },
     { text: 'Admin User Guide', link: '/dashboard/user-guide/' },
     { text: 'Integration Guide', link: '/skills-client/' },
-    { text: 'Contribute', link: '/contribution/' },
 ];
 
 let sidebar = [ { text: 'Overview', link: '/overview/', collapsible: true }];
@@ -162,15 +157,6 @@ sidebar = sidebar.concat([{
             '/skills-client/js',
             '/skills-client/auth',
             '/skills-client/endpoints',
-            '/skills-client/legacy',
-        ]
-    }, {
-        text: 'Open Source Contributions',
-        collapsible: true,
-        items: [
-            '/contribution/',
-            '/contribution/architecture.md',
-            '/contribution/devEnv.md',
         ]
     }, {
         text: 'Release Notes',
@@ -199,10 +185,6 @@ if (removeProgressAndRankingPageFromDashboardUserGuide) {
 if (removeAuthPageFromIntegrationGuide) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Integration Guide');
     dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('auth'))
-}
-if (removeContributionsGuide) {
-    nav = nav.filter((item) => item.text !== 'Contribute');
-    sidebar = sidebar.filter((item) => item.text !== 'Open Source Contributions');
 }
 if (pkiAuthInstallOnly) {
     // remove Auth section all together, it's not adding any value to pki-only install
@@ -236,16 +218,10 @@ export default defineUserConfig({
         }),
         searchPlugin({
             isSearchable: (page) => {
-                if (removeContributionsGuide && page.path.startsWith('/contribution')) {
-                    return false;
-                }
                 if (removeInstallGuide && page.path.startsWith('/dashboard/install-guide')) {
                     return false;
                 }
 
-                if (page.path.startsWith('/skills-client/legacy.html')) {
-                    return false
-                }
                 return true
             },
             getExtraFields: (page) => page.frontmatter.tags ?? [],
@@ -271,7 +247,6 @@ export default defineUserConfig({
             allAuthModes: !pkiAuthInstallOnly && !passAuthInstallOnly,
             skillTreeServiceUrl: skillTreeServiceUrl && skillTreeServiceUrl.length > 0 && skillTreeServiceUrlDefaultValue !== skillTreeServiceUrl,
             showInstallGuide: !removeInstallGuide,
-            showContributionGuide: !removeContributionsGuide,
             showDocsForRootRole,
             noExternalLinks,
         },
