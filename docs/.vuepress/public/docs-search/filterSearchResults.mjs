@@ -1,28 +1,48 @@
 const candidateBatchSize = 20
-const normalizeWord = (word) => word.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}_]/gu, '')
+const exactQuery = /^\s*".+"\s*$/
+const commonWords = new Set([
+    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'in', 'is', 'it',
+    'of', 'on', 'or', 'that', 'the', 'this', 'to', 'was', 'were', 'with', 'you', 'your',
+])
+const searchTerms = (text) => text?.match(/[\p{L}\p{M}\p{N}\p{Pc}]+/gu) ?? []
+const normalizeWord = (word) => word.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+
+export function normalizeSearchQuery(query) {
+    if (exactQuery.test(query)) return query
+
+    // Pagefind indexes the parts of hyphenated words and dotted keys separately.
+    return searchTerms(query).join(' ') || query
+}
 
 export async function filterSearchResults(query, response) {
-    if (!response?.results.length || /^\s*".+"\s*$/.test(query)) return response
+    if (!response?.results.length || exactQuery.test(query)) return response
+
+    const terms = searchTerms(query).map(normalizeWord).filter(Boolean)
+    if (!terms.length) return response
 
     // Keep prefix completion and stemming, but don't let Pagefind backtrack
     // a whole query to a tiny prefix (for example, arbitrary text to `-d`).
-    const prefixes = query?.split(/\s+/u).map(normalizeWord).filter(Boolean).map((word) => {
-        const length = Math.min(word.length, Math.max(3, Math.ceil(word.length / 2)))
-        return word.slice(0, length)
+    const substantiveTerms = terms.filter((term) => !commonWords.has(term))
+    const prefixes = substantiveTerms.map((term) => {
+        const length = Math.max(3, Math.ceil(term.length / 2))
+        return term.slice(0, length)
     })
-    if (!prefixes?.length) return response
 
     async function hasMeaningfulMatch(result) {
         const data = await result.data().catch(() => null)
         if (!data) return true
 
         const words = data.content.split(' ')
-        return result.words.some((position) => {
+        const forms = result.words.flatMap((position) => {
             const word = words[position] ?? ''
-            // Pagefind can match a field name inside a dotted configuration key.
-            const forms = [word, ...word.split(/[^\p{L}\p{M}\p{N}]+/u)].map(normalizeWord)
-            return prefixes.some((prefix) => forms.some((form) => form.startsWith(prefix)))
+            // JVM options attach -D directly to the first part of a property name.
+            const property = word.match(/^-D([\p{L}\p{N}\p{Pc}]+)\./u)?.[1]
+            const parts = searchTerms(word)
+            if (property) parts.push(property)
+            return parts.map(normalizeWord)
         })
+        if (!prefixes.length) return terms.every((term) => forms.includes(term))
+        return prefixes.every((prefix) => forms.some((form) => form.startsWith(prefix)))
     }
 
     async function checkBatch(start, previousResults) {

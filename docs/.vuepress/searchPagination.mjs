@@ -4,6 +4,15 @@ export function searchPagination(modal) {
     button.type = 'button'
     button.className = 'docs-search-more'
 
+    // Pagefind uses this translation for both the summary and screen reader announcements.
+    const translate = instance.translate
+    instance.translate = function (key, replacements) {
+        if (key === 'zero_results' && this.searchResult?.loadMore && !this.searchResult.results.length) {
+            return 'No matches in the results checked so far. More results can be checked.'
+        }
+        return translate.call(this, key, replacements)
+    }
+
     let current
     function update(response) {
         current = response?.loadMore ? response : undefined
@@ -45,11 +54,14 @@ export function searchPagination(modal) {
         update(next)
         // Publish through Pagefind's results hook so its results, summary and announcements stay in sync.
         instance.searchResult = next
-        if (next.results.length !== response.results.length) instance.__dispatch__('results', next)
+        if (next.results.length !== response.results.length || (!next.loadMore && !next.results.length)) {
+            instance.__dispatch__('results', next)
+        }
     })
 
     return () => {
         update()
+        instance.translate = translate
         modal.removeEventListener('input', clearPagination)
         button.remove()
         // Pagefind removes hooks owned by the modal when it disconnects.

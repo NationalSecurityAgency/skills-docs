@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { filterSearchResults } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
+import { filterSearchResults, normalizeSearchQuery } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
 
 function hit(content, words = [0]) {
     return { words, data: async () => ({ content }) }
@@ -22,6 +22,7 @@ for (const [query, word] of [
     ['quizz', 'quizzes'],
     ['quizzes', 'quiz'],
     ['maxProjectsPerAdmin', 'skills.config.ui.maxProjectsPerAdmin=25'],
+    ['javax.net.ssl.keyStore', '-Djavax.net.ssl.keyStore=/certs/keyStore.p12'],
     ['/oauth/token', '/oauth/token'],
     ['cafe', 'café'],
     ['-d', '-d'],
@@ -32,6 +33,26 @@ for (const [query, word] of [
         assert.equal(await filterSearchResults(query, response), response)
     })
 }
+
+test('splits punctuation for Pagefind while preserving quoted phrases and identifier underscores', () => {
+    assert.equal(normalizeSearchQuery('client-certificate'), 'client certificate')
+    assert.equal(normalizeSearchQuery('javax.net.ssl.keyStore'), 'javax net ssl keyStore')
+    assert.equal(normalizeSearchQuery('first_name'), 'first_name')
+    assert.equal(normalizeSearchQuery('"client-certificate"'), '"client-certificate"')
+    assert.equal(normalizeSearchQuery(null), null)
+})
+
+test('requires matches for every substantive query term', async () => {
+    const onlyClient = hit('client certificate', [0])
+    const both = hit('client certificate', [0, 1])
+    const hyphenated = hit('client-certificate')
+    const response = responseWith(onlyClient, both, hyphenated)
+
+    for (const query of ['client-certificate', 'client certificate', 'a client certificate']) {
+        assert.deepEqual(await filterSearchResults(query, response), responseWith(both, hyphenated))
+    }
+    assert.deepEqual(await filterSearchResults('a djaejlejaflejelkajl', responseWith(hit('a'), hit('-d'))), responseWith())
+})
 
 test('checks the matched word positions and keeps valid lower-ranked hits in order', async () => {
     const irrelevant = hit('configuration c', [1])
@@ -75,6 +96,17 @@ test('checks 20 candidates at a time and keeps relevant hits from later batches'
     const last = await more.loadMore()
     assert.equal(lowerRankedData.mock.callCount(), 21)
     assert.deepEqual(last, responseWith(optionHit, ...lowerRanked.slice(1)))
+})
+
+test('an empty batch can still have unchecked candidates', async () => {
+    const weakHit = hit('a')
+    const response = responseWith(...Array(41).fill(weakHit))
+    const first = await filterSearchResults('a configuration', response)
+    const second = await first.loadMore()
+
+    assert.deepEqual(first.results, [])
+    assert.deepEqual(second.results, [])
+    assert.deepEqual(await second.loadMore(), responseWith())
 })
 
 test('leaves exact, empty and punctuation-only queries to Pagefind', async (t) => {
