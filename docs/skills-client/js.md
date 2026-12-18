@@ -12,7 +12,7 @@ Distribution is also available through Content Delivery Network (CDN) using http
 This JS library contains: 
 1. Skills Configuration - Global configuration used by Skills utilities.
 1. Skills Display - Visualize your website users' skill profile
-1. Skill Event Reporting - Report skill events using Vue.js directives or JS utility
+1. Skill Event Reporting - Report skill events using JS utility
 
 Generally you will be in one of **these scenarios**: 
 1. [Option 1](/skills-client/js.html#option-1-javascript-module-bundler): Use a JavaScript module bundler such as [webpack](https://webpack.js.org/) or [rollup.js](https://rollupjs.org)
