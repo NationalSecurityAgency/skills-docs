@@ -43,6 +43,15 @@ test('checks the matched word positions and keeps valid lower-ranked hits in ord
     assert.deepEqual(await filterSearchResults('configuration', response), responseWith(firstRelevant, secondRelevant))
 })
 
+test('drops weak lower-ranked hits even when the top hit matches', async () => {
+    const topHit = hit('authorization')
+    const weakHit = hit('authorization author', [1])
+    const anotherMatch = hit('authorize')
+    const response = responseWith(topHit, weakHit, anotherMatch)
+
+    assert.deepEqual(await filterSearchResults('authorization', response), responseWith(topHit, anotherMatch))
+})
+
 test('leaves exact, empty and punctuation-only queries to Pagefind', async (t) => {
     const data = t.mock.fn(async () => ({ content: 'quoted phrase' }))
     const response = responseWith({ words: [0, 1], data })

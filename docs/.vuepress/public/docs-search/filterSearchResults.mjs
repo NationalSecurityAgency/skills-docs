@@ -24,11 +24,9 @@ export async function filterSearchResults(query, response) {
         })
     }
 
-    // The highest-ranked hit is normally about to be loaded by the UI anyway.
-    const [first, ...remaining] = response.results
-    if (await hasMeaningfulMatch(first)) return response
+    const matches = await Promise.all(response.results.map(hasMeaningfulMatch))
+    const results = response.results.filter((_, index) => matches[index])
+    if (results.length === response.results.length) return response
 
-    const matches = await Promise.all(remaining.map(hasMeaningfulMatch))
-    const results = remaining.filter((_, index) => matches[index])
     return { ...response, results, unfilteredResultCount: results.length }
 }
