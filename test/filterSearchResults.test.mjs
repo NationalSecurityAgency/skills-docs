@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { filterSearchResults, normalizeSearchQuery } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
+import { filterSearchResults, normalizeSearchQuery } from '../docs/.vuepress/public/docs-search/filterSearchResults.js'
 
 function hit(content, words = [0]) {
     return { words, data: async () => ({ content }) }
