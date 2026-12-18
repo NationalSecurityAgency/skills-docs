@@ -14,12 +14,8 @@ export function normalizeSearchQuery(query) {
     return searchTerms(query).join(' ') || query
 }
 
-export async function filterSearchResults(query, response) {
-    if (!response?.results.length || exactQuery.test(query)) return response
-
+export function searchQueryWords(query) {
     const terms = searchTerms(query).map(normalizeWord).filter(Boolean)
-    if (!terms.length) return response
-
     // Keep prefix completion and stemming, but don't let Pagefind backtrack
     // a whole query to a tiny prefix (for example, arbitrary text to `-d`).
     const substantiveTerms = terms.filter((term) => !commonWords.has(term))
@@ -27,20 +23,29 @@ export async function filterSearchResults(query, response) {
         const length = Math.max(3, Math.ceil(term.length / 2))
         return term.slice(0, length)
     })
+    return { terms, prefixes }
+}
+
+export function searchWordForms(word = '') {
+    // JVM options attach -D directly to the first part of a property name.
+    const property = word.match(/^-D([\p{L}\p{N}\p{Pc}]+)\./u)?.[1]
+    const parts = searchTerms(word)
+    if (property) parts.push(property)
+    return parts.map(normalizeWord)
+}
+
+export async function filterSearchResults(query, response) {
+    if (!response?.results.length || exactQuery.test(query)) return response
+
+    const { terms, prefixes } = searchQueryWords(query)
+    if (!terms.length) return response
 
     async function hasMeaningfulMatch(result) {
         const data = await result.data().catch(() => null)
         if (!data) return true
 
         const words = data.content.split(' ')
-        const forms = result.words.flatMap((position) => {
-            const word = words[position] ?? ''
-            // JVM options attach -D directly to the first part of a property name.
-            const property = word.match(/^-D([\p{L}\p{N}\p{Pc}]+)\./u)?.[1]
-            const parts = searchTerms(word)
-            if (property) parts.push(property)
-            return parts.map(normalizeWord)
-        })
+        const forms = result.words.flatMap((position) => searchWordForms(words[position]))
         if (!prefixes.length) return terms.every((term) => forms.includes(term))
         return prefixes.every((prefix) => forms.some((form) => form.startsWith(prefix)))
     }

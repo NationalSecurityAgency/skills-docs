@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { searchQueryWords } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
 import { linkAuthSection } from '../docs/.vuepress/public/docs-search/linkAuthSection.mjs'
 
 const page = '/docs/skills-client/endpoints.html'
@@ -53,4 +54,36 @@ test('keeps an auth section link when its in-panel matches are stronger', () => 
 
     assert.equal(linked.url, mixedSection.url)
     assert.equal(linked.sub_results[0], mixedSection)
+})
+
+test('prefers an auth section matching all substantive terms over repeated matches for one term', () => {
+    const password = { id: 'java-examples-password', location: 30 }
+    const passwordEnd = { id: 'java-examples-password-search-end', location: 40 }
+    const partial = section(password, 31, 5)
+    partial.weighted_locations.push({ location: 32, balanced_score: 5 })
+    const complete = section(panel, 11, 1)
+    complete.weighted_locations.push({ location: 12, balanced_score: 1 })
+    const data = result(partial, complete)
+    data.anchors.push(password, passwordEnd)
+    const words = Array(40).fill('text')
+    words[11] = words[31] = words[32] = 'client'
+    words[12] = 'Certificate.'
+    data.content = words.join(' ')
+
+    const { prefixes } = searchQueryWords('client certificate and the')
+    assert.equal(linkAuthSection(data, prefixes).url, complete.url)
+})
+
+test('keeps the stronger excerpt when a remapped link duplicates an existing link', () => {
+    const existing = { ...section(parentHeading, 9, 5), excerpt: 'Existing excerpt' }
+    const remapped = { ...section(heading, 20, 8), excerpt: 'Remapped excerpt' }
+    const unrelated = section(intro, 5, 1)
+
+    const linked = linkAuthSection(result(existing, unrelated, remapped))
+    assert.deepEqual(linked.sub_results.map(({ url }) => url), [existing.url, unrelated.url])
+    assert.equal(linked.sub_results[0].excerpt, remapped.excerpt)
+    assert.deepEqual(linked.sub_results[0].locations, [9, 20])
+
+    remapped.weighted_locations[0].balanced_score = 3
+    assert.equal(linkAuthSection(result(existing, remapped)).sub_results[0].excerpt, existing.excerpt)
 })

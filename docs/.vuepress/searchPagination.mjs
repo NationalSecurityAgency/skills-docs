@@ -14,7 +14,9 @@ export function searchPagination(modal) {
     }
 
     let current
+    let focusBatch
     function update(response) {
+        focusBatch = undefined
         current = response?.loadMore ? response : undefined
         button.hidden = !current
         button.removeAttribute('aria-disabled')
@@ -25,7 +27,7 @@ export function searchPagination(modal) {
     modal.querySelector('pagefind-modal-body').append(button)
     instance.on('loading', () => update(), modal)
     instance.on('results', (response) => {
-        if (modal.querySelector('input')?.value === instance.searchTerm) update(response)
+        if (response !== focusBatch && modal.querySelector('input')?.value === instance.searchTerm) update(response)
     }, modal)
     const clearPagination = () => update()
     modal.addEventListener('input', clearPagination)
@@ -46,17 +48,34 @@ export function searchPagination(modal) {
             }
             return
         }
-        if (current !== response || !modal.querySelector('dialog')?.open) return
+        const dialog = modal.querySelector('dialog')
+        if (current !== response || !dialog?.open) return
 
+        const firstNewIndex = response.results.length
+        const hasNewResults = next.results.length > firstNewIndex
         if (!next.loadMore && ownerDocument.activeElement === button) {
-            modal.querySelector('input').focus({ preventScroll: true })
+            if (hasNewResults) focusBatch = next
+            else modal.querySelector('input').focus({ preventScroll: true })
         }
-        update(next)
+        if (focusBatch !== next) update(next)
         // Publish through Pagefind's results hook so its results, summary and announcements stay in sync.
         instance.searchResult = next
-        if (next.results.length !== response.results.length || (!next.loadMore && !next.results.length)) {
+        if (hasNewResults || (!next.loadMore && !next.results.length)) {
             instance.__dispatch__('results', next)
         }
+
+        if (focusBatch !== next) return
+        const results = modal.querySelector('pagefind-results')
+        // Pagefind normally waits for the result's placeholder to enter the viewport before loading it.
+        await results?.results[firstNewIndex]?.load()
+        if (focusBatch !== next) return
+
+        if (dialog.open && ownerDocument.activeElement === button) {
+            const link = results.querySelector(`.pf-results > [data-pf-result-index="${firstNewIndex}"] .pf-result-link`)
+            if (link) link.focus()
+            else modal.querySelector('input').focus({ preventScroll: true })
+        }
+        update(next)
     })
 
     return () => {
