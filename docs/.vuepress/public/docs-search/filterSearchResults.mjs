@@ -1,3 +1,4 @@
+const maxCandidatesToCheck = 20
 const normalizeWord = (word) => word.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}_]/gu, '')
 
 export async function filterSearchResults(query, response) {
@@ -24,8 +25,11 @@ export async function filterSearchResults(query, response) {
         })
     }
 
-    const matches = await Promise.all(response.results.map(hasMeaningfulMatch))
-    const results = response.results.filter((_, index) => matches[index])
+    // Pagefind normally loads fragments as they scroll into view. Checking relevance
+    // needs the fragment text, so limit upfront work to the highest-ranked candidates.
+    const candidates = response.results.slice(0, maxCandidatesToCheck)
+    const matches = await Promise.all(candidates.map(hasMeaningfulMatch))
+    const results = candidates.filter((_, index) => matches[index])
     if (results.length === response.results.length) return response
 
     return { ...response, results, unfilteredResultCount: results.length }

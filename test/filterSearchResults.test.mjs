@@ -52,6 +52,21 @@ test('drops weak lower-ranked hits even when the top hit matches', async () => {
     assert.deepEqual(await filterSearchResults('authorization', response), responseWith(topHit, anotherMatch))
 })
 
+test('limits fragment loads for a broad result list with a weak top hit', async (t) => {
+    const weakHit = hit('SkillTree')
+    const optionHit = hit('skillTreeServiceUrl')
+    const candidates = Array.from({ length: 20 }, () => weakHit)
+    candidates[3] = optionHit
+    const lowerRankedData = t.mock.fn(async () => ({ content: 'skillTreeServiceUrl' }))
+    const lowerRanked = Array.from({ length: 22 }, () => ({ words: [0], data: lowerRankedData }))
+    const response = responseWith(...candidates, ...lowerRanked)
+
+    const filtered = await filterSearchResults('skillTreeServiceUrl', response)
+
+    assert.equal(lowerRankedData.mock.callCount(), 0)
+    assert.deepEqual(filtered, responseWith(optionHit))
+})
+
 test('leaves exact, empty and punctuation-only queries to Pagefind', async (t) => {
     const data = t.mock.fn(async () => ({ content: 'quoted phrase' }))
     const response = responseWith({ words: [0, 1], data })
