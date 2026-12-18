@@ -128,6 +128,8 @@ if (showSelector.value) {
       :data-scroll-target="showSelector ? `${sectionId}-mode-controls` : undefined"
       :data-pagefind-title="`${sectionTitle} — ${item.label} Auth`">
       <Content :path="item.path" />
+      <!-- An untitled anchor lets search distinguish panel content from the text after it. -->
+      <span :id="`${panelId(item)}-search-end`" aria-hidden="true"></span>
     </div>
   </div>
 </template>

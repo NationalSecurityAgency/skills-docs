@@ -54,6 +54,51 @@
   visibility: hidden !important;
 }
 
+.docs-search .docs-search-more {
+  inline-size: fit-content;
+  min-block-size: 2.75rem;
+  margin: 1rem auto 0;
+  overflow-anchor: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  background: var(--pf-hover);
+  color: var(--vp-c-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.docs-search .docs-search-more:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.docs-search .docs-search-more::after {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  margin-block-end: 0.2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.docs-search .docs-search-more:not([aria-disabled="true"]):hover {
+  border-color: var(--vp-c-brand);
+  background: var(--pf-skeleton);
+}
+
+.docs-search .docs-search-more:focus-visible {
+  outline: 2px solid var(--pf-outline-focus);
+  outline-offset: 2px;
+}
+
+.docs-search .docs-search-more[aria-disabled="true"] {
+  cursor: wait;
+}
+
 .vp-home .vp-home-content,
 .vp-doc-layout.has-aside .content > .content-container {
   max-width: 1200px;

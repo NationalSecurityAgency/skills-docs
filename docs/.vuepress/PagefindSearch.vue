@@ -1,14 +1,19 @@
 <script>
 import { h, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vuepress/client'
+import { searchPagination } from './searchPagination.mjs'
 import { smoothResultUpdates } from './smoothResultUpdates.mjs'
 
 export default {
     setup() {
         const ready = ref(false)
         const modal = ref(null)
-        watch(modal, (element, _, onCleanup) => {
-            if (element) onCleanup(smoothResultUpdates(element))
+        watch(modal, async (element, _, onCleanup) => {
+            if (!element) return
+
+            onCleanup(smoothResultUpdates(element))
+            await customElements.whenDefined('pagefind-modal')
+            if (modal.value === element && element.isConnected) onCleanup(searchPagination(element))
         })
 
         onMounted(() => {

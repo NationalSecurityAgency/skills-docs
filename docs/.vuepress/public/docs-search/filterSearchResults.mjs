@@ -1,4 +1,4 @@
-const maxCandidatesToCheck = 20
+const candidateBatchSize = 20
 const normalizeWord = (word) => word.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}_]/gu, '')
 
 export async function filterSearchResults(query, response) {
@@ -25,12 +25,20 @@ export async function filterSearchResults(query, response) {
         })
     }
 
-    // Pagefind normally loads fragments as they scroll into view. Checking relevance
-    // needs the fragment text, so limit upfront work to the highest-ranked candidates.
-    const candidates = response.results.slice(0, maxCandidatesToCheck)
-    const matches = await Promise.all(candidates.map(hasMeaningfulMatch))
-    const results = candidates.filter((_, index) => matches[index])
-    if (results.length === response.results.length) return response
+    async function checkBatch(start, previousResults) {
+        const end = start + candidateBatchSize
+        const candidates = response.results.slice(start, end)
+        const matches = await Promise.all(candidates.map(hasMeaningfulMatch))
+        const results = [...previousResults, ...candidates.filter((_, index) => matches[index])]
+        if (results.length === response.results.length) return response
 
-    return { ...response, results, unfilteredResultCount: results.length }
+        const filtered = { ...response, results, unfilteredResultCount: results.length }
+        if (end < response.results.length) {
+            filtered.loadMore = () => checkBatch(end, results)
+        }
+        return filtered
+    }
+
+    // Relevance needs the fragment text; check more candidates only on request.
+    return checkBatch(0, [])
 }

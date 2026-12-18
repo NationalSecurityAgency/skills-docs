@@ -52,19 +52,29 @@ test('drops weak lower-ranked hits even when the top hit matches', async () => {
     assert.deepEqual(await filterSearchResults('authorization', response), responseWith(topHit, anotherMatch))
 })
 
-test('limits fragment loads for a broad result list with a weak top hit', async (t) => {
+test('checks 20 candidates at a time and keeps relevant hits from later batches', async (t) => {
     const weakHit = hit('SkillTree')
     const optionHit = hit('skillTreeServiceUrl')
     const candidates = Array.from({ length: 20 }, () => weakHit)
     candidates[3] = optionHit
     const lowerRankedData = t.mock.fn(async () => ({ content: 'skillTreeServiceUrl' }))
     const lowerRanked = Array.from({ length: 22 }, () => ({ words: [0], data: lowerRankedData }))
+    lowerRanked[0] = weakHit
     const response = responseWith(...candidates, ...lowerRanked)
 
     const filtered = await filterSearchResults('skillTreeServiceUrl', response)
 
     assert.equal(lowerRankedData.mock.callCount(), 0)
-    assert.deepEqual(filtered, responseWith(optionHit))
+    assert.deepEqual(filtered.results, [optionHit])
+
+    const more = await filtered.loadMore()
+    assert.equal(lowerRankedData.mock.callCount(), 19)
+    assert.deepEqual(more.results, [optionHit, ...lowerRanked.slice(1, 20)])
+    assert.equal(more.unfilteredResultCount, 20)
+
+    const last = await more.loadMore()
+    assert.equal(lowerRankedData.mock.callCount(), 21)
+    assert.deepEqual(last, responseWith(optionHit, ...lowerRanked.slice(1)))
 })
 
 test('leaves exact, empty and punctuation-only queries to Pagefind', async (t) => {
