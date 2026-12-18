@@ -1,6 +1,7 @@
 import { createInstance as createPagefindInstance } from '../pagefind/pagefind.js'
-import { filterSearchResults, normalizeSearchQuery, searchQueryWords } from './filterSearchResults.mjs'
-import { linkAuthSection } from './linkAuthSection.mjs'
+// The default nginx MIME map recognizes .js but not .mjs for browser modules.
+import { filterSearchResults, normalizeSearchQuery, searchQueryWords } from './filterSearchResults.js'
+import { linkAuthSection } from './linkAuthSection.js'
 
 export function createInstance(options) {
     const pagefind = createPagefindInstance(options)

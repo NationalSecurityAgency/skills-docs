@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { searchQueryWords } from '../docs/.vuepress/public/docs-search/filterSearchResults.mjs'
-import { linkAuthSection } from '../docs/.vuepress/public/docs-search/linkAuthSection.mjs'
+import { searchQueryWords } from '../docs/.vuepress/public/docs-search/filterSearchResults.js'
+import { linkAuthSection } from '../docs/.vuepress/public/docs-search/linkAuthSection.js'
 
 const page = '/docs/skills-client/endpoints.html'
 const intro = { id: 'introduction', location: 0 }

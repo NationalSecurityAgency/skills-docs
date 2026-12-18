@@ -1,4 +1,4 @@
-import { searchWordForms } from './filterSearchResults.mjs'
+import { searchWordForms } from './filterSearchResults.js'
 
 const compare = (a, b) => Number(a.matchesAll) - Number(b.matchesAll) || a.score - b.score
 
