@@ -72,7 +72,7 @@ When creating training content, ensure accessibility for all users by:
 For meaningful images in descriptions:
 1. Use the upload image feature
    - Click the `Insert Image` button
-   - Or use the keyboard shortcut `CTRL+ALT+i`
+   - Or use the keyboard shortcut `Ctrl + Alt + I`
 2. Add descriptive alt text in the `Description` input box of the insert image popup
 
 ### Text Formatting
