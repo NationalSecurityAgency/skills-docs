@@ -1,152 +1,91 @@
 # Skills Catalog
 
-Skills Catalog is a feature that facilitates the re-use of skills across projects. 
-Skills can be exported to the Catalog which makes those skills available for re-use in other projects. 
-Once exported to the catalog, those skills can be easily imported into other projects as a read-only skill with the exception of the points field to allow the imported skill's point values to be scaled to the point values within the importing project (importing projects may NOT change the number of required ocurrences). As skill occurrences are reported to the original project they are also automatically propagated 
-to the imported skills within other projects. Changes to the original skill (ex. description, occurrences) are 
-automatically synchronized to all the imported skills as well. 
+The Skills Catalog lets project administrators reuse a skill across projects. The project that owns the original skill (the **source project**) exports it to the catalog. Other projects can then import and finalize a linked copy.
+
+Changes to the original skill, such as its description or the number of times learners must perform it, sync to its copies. Each receiving project can set its own **Point Increment**, the number of points awarded each time the skill is performed.
 
 ![User Skills Catalog Example](./diagrams/skills-catalog.jpg)
 
-In the diagram above two skills from ``Project A`` and two skills from ``Project B`` were exported to the Skills Catalog. 
-These skills were then imported by three different projects. 
+In this example, Projects A and B each export two skills. Three other projects import skills from the catalog. Each receiving project awards credit for its finalized copies when the learner [participates in that project](#how-learners-earn-credit).
 
 ## Exporting Skills
-To export to the Skills Catalog please navigate to the Skills page (``Project -> Subject``), 
-then select skills to export and click on the ``Action`` button located on the top-right above the skills' table. 
-Select ``Export to Catalog`` and proceed with the catalog export.
+Open the subject in your project and select the skills you want to share. Above the skills table, choose **Action → Export To Catalog** and confirm the export.
 
 ![Export skills to Catalog](../../screenshots/admin/page-export-to-catalog.png)
 
-Once skills are exported to the Catalog you will see an "Exported" tag next to each skill. 
-You can also review and manage currently exported skills on the ``Skills Catalog`` page (``Project -> Skill Catalog``)  
+Exported skills have an **Exported** tag. Open **Project → Skills Catalog** to review and manage your exports.
 
 ![Skills exported to Catalog](../../screenshots/admin/page-skills-exported-to-catalog.png)
 
-Please note that:
-- all the skills under a subject can be easily selected for export via the ``Select All`` button
-- skill name and ID duplicates are not allowed in the Skill Catalog
-- to export skills under a group - expand that group then select at least one skill and click ``Action -> Export To Catalog`` under that group 
+::: tip
+- Skill names and IDs must be unique in the Skills Catalog.
+- To export skills from a group, expand the group, select the skills, and use **Action → Export To Catalog** within the group.
+:::
 
 ## Importing Skills
 
-To import skills please follow these steps: 
+1. **Import skills.** Open the subject where you want to add the skills and click **Import**. Find and select one or more skills in the dialog.
 
-1. **Import one or more skills** - skills will be disabled; disabled skills do not contribute to the overall points and skill occurrences do not propagate to the imported skills prior to import finalization (step 3)
-2. *(Optional)* **Adjust imported skills' ``Point Increment``** to match your project's point system/layout
-3. **Finalize imported skills** - user points from the original project are migrated and level achievements are calculated. After finalization, user points and achievements against the original exported skill will continue to be propagated to the imported copy as they take place.
+   ![Import skills from catalog](../../screenshots/admin/modal-import_catalog_skills.png)
 
-Catalog Skills can be easily imported by navigating to the subject's page (``Project -> Subject``) 
-and clicking the ``Import`` button on the top right. The import dialog allows users to locate, select and
-import one or more skills. 
+   Imported skills stay disabled until you finalize them. While disabled, they are hidden from learners, do not count toward project or subject point totals, and cannot receive credit, accept self-reports, or be added to badges.
 
-![Import skills from catalog](../../screenshots/admin/modal-import_catalog_skills.png)
+   ![Skills table with disabled imports](../../screenshots/admin/component-table_with_disabled_skills.png)
 
-After skills are initially imported they are in a disabled state. Disabled state means:
-- Skills do NOT contribute to the overall project or subject points
-- Skill occurrences do not propagate to the imported skills and can NOT be self-reported (if the original skill is a self-reported skill)
-- Skills are not visible on the Skills Display and/or Progress and Ranking views
-- Skills can NOT be added to badges
+   To import skills into a [skill group](/dashboard/user-guide/skills-groups.html), expand the group and click its **Import** button.
 
-![Table with the disbled skills](../../screenshots/admin/component-table_with_disabled_skills.png)
+2. **Adjust the Point Increment (optional).** Click **Edit Skill** next to an imported skill to set a point value that fits your project. For example, if most of your skills award 10 points at a time and the original awards 100, you can set the copy to 10. The number of times learners must perform the skill is set in the source project.
 
-::: tip
-To import skills into a [Skill Group](/dashboard/user-guide/skills-groups.html) expand the group and click the ``Import`` button under that group.
-:::
+   ![Edit Imported Skill](../../screenshots/admin/modal-edit_imported_skill.png)
 
-The next step is optional - change the ``Point Increment`` for each imported skill. 
-The ``Point Increment`` as defined in the originating project may not work well for the point system in your project. 
-For example, most of the skills in your project may be 10 points but the imported skill(s) define the increment as 100 points, which would cause the imported skill to have an outsized impact on level achievements within your project.
-To adjust the point increment for an imported skill please click on the ![Edit Skill](../../screenshots/admin/component-edit_skill_button.png) button. 
+3. **Finalize the imports.** Once you've imported the skills you plan to add, click **Finalize** in the dashboard alert. Review the **Finalize Imported Skills** dialog, then click **Let's Finalize!** The process may take several minutes.
 
-![Edit Imported Skill](../../screenshots/admin/modal-edit_imported_skill.png)
-
-::: tip
-Please note that only ``Point Increment`` can be modified, the rest of the skill's attributes can only be mutated within the original project. 
-:::
-
-Once the skills of interest are imported and optionally edited, then it is time to Finalize the import. 
-The finalization process enables the imported skills, migrates users' points and calculates achievements for those users. 
-
-::: tip
-Please note that it is important to import all the intended skills before performing the finalization step. 
-Finalization migrates users' points from the original project and calculates achievements. 
-Since adding new skills changes the point layout of the project, incremental import/finalization may cause users to 
-prematurely achieve levels. 
-:::
-
-Once at least one skill is imported, the SkillTree Dashboard display the finalization alert with a ``Finalize`` button. 
-
-![Finalizer Alert](../../screenshots/admin/component-catalog_finalize_alert.png)
-
-Please click the ``Finlize`` button to get started. Please note that the finalization process is expensive and may take several minutes.
+   ![Dashboard alert with the Finalize button](../../screenshots/admin/component-catalog_finalize_alert.png)
 
 ## Finalization
-Finalization is a very important step in completing the import of skills. The Finalization process will make the following modifications:
-- Imported skills will now contribute to the overall project and subject points.
-- Skill points are migrated to this project for all the users who made progress in the imported skills (in the original project).
-- Project and subject level achievements are calculated for the users that have points for the imported skills.
-
-The Finalization process exists to protect importing projects from premature level achievement. Levels' are, by default, calculated based on a percentage of subject/project points, therefore as skills are added/imported the points required to achieve a particular level are adjusted and any users who meet the current requirements are awarded those level achievements. Consequently, as a best practice, it is important to import as many skills of interest as feasible before executing Finalize. 
+Finalization enables the imported skills, makes them visible to learners, and adds their available points to the project and subject totals. SkillTree applies eligible progress from the original skills for learners who already participate in the receiving project, including partial progress, and recalculates their project and subject levels. Learners who participate later automatically receive eligible credit they already earned. In both cases, the receiving project's **Point Increment** determines how many points that progress is worth.
 
 ::: tip
-Please note that the finalization process is expensive and may take several minutes to complete.
+Import the skills you want to add before finalizing them together. By default, levels are based on a percentage of available points. Finalizing in smaller batches can award levels before all the intended points are available.
 :::
 
-::: tip User Progress Filtering
-After skills are finalized, user progress tables will feature an **"Exclude Users that only earned points in imported skills"** toggle switch. 
-When enabled, only users who have earned at least one point in native (non-imported) skills will be displayed in the progress tables. 
-This filtering capability allows administrators to easily distinguish between users who have made progress specifically in their project's original skills versus those whose progress comes from a combination of both local and imported achievements.
-The toggle switch state is saved in the browser's local storage and will persist as you navigate between user progress tables for the overall project, subjects, skills, or badges.
-:::
+## How learners earn credit
 
-## Good To Know
+A learner qualifies for credit in a receiving project when they do either of the following:
 
-This section will cover several features and inner-workings of the Skills Catalog. 
+- Open that project's **Progress and Rankings** page in the dashboard or its embedded [Skills Display](/skills-client/#skills-display-integration).
+- Earn points from a local skill in that project.
 
-### Skill occurrences propagation
+SkillTree checks participation separately for each receiving project. Earning credit in the source project alone does not qualify a learner in any receiving project. Once a learner qualifies, SkillTree applies eligible progress they already earned and automatically syncs new credit from the original skill to the finalized copy. Syncing runs in the background, so points may take a moment to appear.
 
-When skill occurrences are reported for a skill that was exported to the catalog, SkillTree checks whether that skill
-was imported by other projects. For every imported instance the occurrence is queued up to be propagated to the imported skills. 
-The queue is handled in an asynchronous manner so there is a small delay before the skill occurrence is propagated to each importing project.
+Suppose **Original** exports a skill that learners must perform three times. Two projects import and finalize it: **Importer A** awards 10 points each time the skill is performed, and **Importer B** awards 15.
+
+1. **Original:** Jordan performs the skill twice. That progress counts only in Original so far.
+2. **Importer A:** Jordan opens this project's Skills Display. The progress from Original carries over, giving Jordan **20 points** (2 × 10) in Importer A. Importer B still hasn't awarded any credit for the skill.
+3. **Importer B:** Jordan earns points from a local skill in this project. The same progress from Original now counts for **30 points** (2 × 15) in Importer B, in addition to the points from the local skill.
+
+When Jordan performs the skill a third time in Original, SkillTree adds 10 points in Importer A and 15 in Importer B. Jordan doesn't have to repeat the skill in either importing project.
+
+## Managing imported skills
 
 ### Modify skill in the original project
 
-Catalog exported skills can be mutated at any time. 
-After the attributes of the original skill are mutated they are queued up to be propagated to all imported versions of the edited skill.
-Please note that skill attribute propagation is performed asynchronously, it may take a few moments for changes to appear in all imported skills. 
-
-::: tip
-Skill's attributes are propagated with the exception of the ``Point Increment`` attribute. 
-The ``Point Increment`` attribute is only copied initially and thereafter managed within the importing project.
-:::
+Edit a shared skill in its source project. SkillTree syncs those changes to all imported copies in the background. The **Point Increment** is copied when you import the skill and is then managed by each receiving project.
 
 ### Self Reporting and Imported Skills
 
-As skill occurrences are reported to the original project they are also automatically propagated to all imported copies in other projects.
-Generally skill occurrences are not allowed to be reported against an imported skill copy, after all it is meant to be read-only.
+Report skill events to the original skill. Learners can also self-report through a finalized copy in **Progress and Rankings** or the embedded **Skills Display**. SkillTree sends the self-report to the original skill and applies its usual rules. When the learner earns credit there, that credit syncs in the background to finalized copies in projects where the learner [qualifies for credit](#how-learners-earn-credit).
 
-The one exception to this restriction is self-reported skills. Self-reported skills can be reported to the original skill OR to any of its imported copies. Regardless of whether it was reported against an imported copy or the natively declared skill, the points are applied to the original AND all of its copies (assuming points are due based on the current configuration and the reported user's prior contributions).
-When a self-reported skill occurrence is reported to the imported copy then the request is simply routed to the originally-declared skill.
-From there on the flow is identical to any skill occurrence that is being reported to the original skill.
-
-The Self-reporting `request points` button is visualized for each imported skill in the ``Skills Display`` and Progress and Rankings views.
-Skills Catalog supports all the self-reporting types (`Honor System`, `Approval Queue`, `Quiz`, and `Survey`), 
-to learn more please visit the [Self Reporting](/dashboard/user-guide/self-reporting.html) section.
+The Skills Catalog supports all [self-reporting options](/dashboard/user-guide/self-reporting.html): **Honor System**, **Approval Queue**, **Quiz**, and **Survey**.
 
 ### Catalog and Skills Prerequisites
 
-Skills with prerequisites can NOT be exported to the Skills Catalog. 
-Since those skills require completion of its prerequisites first they make poor candidates for re-use in other projects. 
-
-On the other hand imported skills can be added as prerequisites to an importing project's native skills. 
+Only skills without prerequisites can be exported to the Skills Catalog. A receiving project can use an imported skill as a prerequisite for one of its local skills.
 
 ### Imported skills and badges
 
-Imported skills can be added to a project badge. 
-However, imported skills have to be finalized before they can be added to a badge - disabled skills are not eligible. 
+You can add an imported skill to a project badge after finalizing the skill.
 
 ### Deleting exported skills
 
-When a skill exported to the Skills Catalog is removed all of its associated imported skills will also be removed. 
-SkillTree will warn a dashbaord user if that skill was imported in other projects. However, please remove with care.  
+Deleting the original skill also removes its imported copies. SkillTree warns you when other projects have imported the skill.

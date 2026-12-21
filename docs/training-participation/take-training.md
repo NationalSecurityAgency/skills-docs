@@ -2,9 +2,9 @@
 
 A single training is also known as a SkillTree Project.
 
-![Client Display Project Page](../screenshots/progress-and-ranking/client-display-proj.png)
+![Project progress page in Expanded view](../screenshots/progress-and-ranking/client-display-proj.png)
 
-The training entry page provides an overview of your progress and includes the following key items:
+In **Expanded** view, the training entry page provides an overview of your progress and includes the following key items:
 
 - **Overall Points**: Displays your total points and progress across all skills
 - **Overall Level**: Shows your current level and progress toward the next level
@@ -24,14 +24,36 @@ From here users can proceed to:
 
 At the bottom of the page, you'll find a **Download Transcript** button that allows you to save a detailed record of your training progress. For more information about the transcript and its contents, check out the [Transcript](/training-participation/take-training.html#transcript) section.
 
+::: tip Good To Know
+If this training uses skills from the Skills Catalog, eligible progress you've already earned on those skills can count here too. While SkillTree syncs that credit, the progress home page may show **Loading your latest progress**. You can keep browsing. The home page refreshes automatically when the sync finishes.
+:::
+
 ::: tip
 If the project has not been added to your homepage, you will see a `My Projects +` button shortcut at the top of the page to seamlessly add this project to your training portfolio.
 To learn more about managing your training portfolio on the homepage, please visit the [Home Page](/training-participation/training-portfolio.html#home-page) section.
 :::
 
+## Compact Progress View
+
+Use **Compact** view when you want to check your progress at a glance and get back to learning. The smaller overview leaves more room for the subjects or skills you came to work on. Switch to **Expanded** view when you want to take a closer look at your progress.
+
+On a project or subject progress page, the toggle is in the top-right corner of the progress overview card. Select **Collapse progress view** to switch to **Compact** view, or select **Expand progress view** in the same spot to return to **Expanded** view.
+
+![Movies project in Compact view, with the expand button at the top right of the progress overview and six subject cards below](../screenshots/progress-and-ranking/client-display-proj-compact.png)
+
+In the SkillTree dashboard, the toggle changes the view only for the current page. If you navigate away or reload the page, SkillTree returns to your saved preference or the project's default.
+
+To set the starting view across projects, go to [User Preferences](/training-participation/training-portfolio.html#preferences) and choose **Default Progress View**. Select **Compact** or **Expanded** to override the project default, or select **Use project default** to follow each project's setting.
+
+::: tip Good To Know
+If you're viewing SkillTree training inside another web application, SkillTree saves your view choice in the browser you're using instead of in **User Preferences**.
+:::
+
 ## My Rank Page
 
-To access the My Rank page, click the **View** button inside the **My Rank** card. The My Rank page provides a comprehensive overview of your ranking, including:
+To open the My Rank page, select **View** in the **My Rank** card in **Expanded** view, or select **Rank details** in **Compact** view when the link is available.
+
+The My Rank page shows:
 - **Your Rank**: Your current position among all participants
 - **Current Level**: Your current skill level
 - **Total Points**: Your cumulative points across all skills
@@ -48,7 +70,9 @@ Use the **10 Around Me** button to see your position relative to other participa
 
 ## My Badges Page
 
-To access the My Badges page, click the **View** button inside the **My Badges** card. The My Badges page provides a comprehensive overview of your earned and available badges, including:
+To open the My Badges page, select **View** in the **My Badges** card in **Expanded** view, or select **View badges** in **Compact** view when the link is available.
+
+The My Badges page shows:
 
 - **My Earned Badges**: A list of badges you've earned
 - **Available Badges**: A list of badges you can still earn
@@ -66,7 +90,7 @@ You can also drill down into any earned [badge](/training-participation/take-tra
 
 ## Learning Path Page
 
-When a training has a learning path, its overview page includes a **Learning Path** card showing the number of items you have achieved in the learning path and your completion percentage. Click **View** in this card to open the Learning Path page.
+When a training has a learning path, the project overview links to it. In **Expanded** view, the **Learning Path** card shows the number of items you have achieved and your completion percentage. Click **View** in this card to open the Learning Path page.
 
 A learning path connects skills and badges in the order required by the training creator. For example, in `Skill A -> Skill B`, you must fully achieve **Skill A** before you can earn points toward **Skill B**. If an item has multiple prerequisites, you must complete all of them before proceeding.
 
@@ -80,7 +104,7 @@ The page displays an interactive diagram of the training's learning path:
 
 Use the diagram to identify prerequisites you still need to complete, then open a skill or badge to review its requirements and continue training.
 
-![Learning Path Page](../screenshots/admin/client-display-learning-path.png)
+![Learning Path Page](../screenshots/progress-and-ranking/client-display-learning-path.png)
 
 ### Learning Path Routes
 
@@ -95,17 +119,25 @@ Below the diagram, the **Learning Path Routes** table lists each prerequisite re
 
 Click a skill or badge name in the table to open its details. You can sort the columns and use the pagination controls to browse longer paths. Prerequisites shared from another project include the source project's name.
 
+### Continue with Up Next
+
+After you complete a skill or earn a project badge in a learning path, look for **Up Next** near the achievement date on its details page. Click the linked skill or badge name to continue. **Up Next** suggests one step at a time and skips items you've already completed. If there’s no remaining step to suggest, the link doesn't appear.
+
+![Completed skill showing the Up Next link beside the achievement date](../screenshots/progress-and-ranking/client-display-learning-path-up-next.png)
+
+If the next item is locked, **Up Next** can take you to an unfinished prerequisite you can work on now. For example, if **Skill C** requires both **Skill A** and **Skill B**, completing **Skill A** can send you to **Skill B** first. Once both are complete, you can continue to **Skill C**.
+
 ### Customize the Diagram
 
 Use the controls above the diagram to switch between vertical and horizontal orientations or open the diagram in fullscreen mode. Your orientation preference is saved in your browser between sessions.
 
 ::: tip
-Learning paths are optional and are configured by the training creator. The Learning Path card appears only when the training has a learning path. To learn about configuring prerequisites, visit the [Learning Path administrative guide](/dashboard/user-guide/learning-path.html).
+Learning paths are optional and are configured by the training creator. To learn about configuring prerequisites, visit the [Learning Path administrative guide](/dashboard/user-guide/learning-path.html).
 :::
 
 ## Subject Page
 
-To navigate to a project page, click the **View** button inside the **Subject** card. Subjects offer similar progression features as the entire training, including:
+To open a subject page, click **View** on its **Subject** card. The subject progress overview supports both [Compact and Expanded views](#compact-progress-view). In **Expanded** view, the overview includes:
 - **Subject Points**: Overall subject points progress
 - **Subject Level**: Shows your current level and progress toward the next level for this specific subject (which may differ from the overall training or other subjects)
 - **Subject Rank**: Your standing among all users in this subject (which differs from the overall training or other subjects)
@@ -113,7 +145,7 @@ To navigate to a project page, click the **View** button inside the **Subject** 
 
 Following the overall subject progression displays, you'll find a list of all skills and their progress in the current subject.
 
-![client-display-subject-comedy.png](../screenshots/progress-and-ranking/client-display-subject-comedy.png)
+![Subject progress page in Expanded view](../screenshots/progress-and-ranking/client-display-subject-comedy.png)
 
 Each skill displays points and a progress bar showing completed points versus total available. Click on a skill name or progress bar to view its [Skill Page](/training-participation/take-training.html#skill-page).
 
@@ -208,6 +240,8 @@ To access a Badge page, click the **View** button inside the **My Badges** card 
 The badge page shows badge's name, description, and overall badge progress followed by a list of skills and points that contribute to earning the badge.
 Earn all the skills and you will get the badge! 
 
+When you earn a project badge in a learning path, look for [**Up Next**](#continue-with-up-next) near the achievement date to continue along the path.
+
 ![client-display-badge-page.png](../screenshots/progress-and-ranking/client-display-badge-page.png)
 
 Each skill displays points and a progress bar showing completed points versus total available. Click on a skill name or progress bar to view its [Skill Page](/training-participation/take-training.html#skill-page).
@@ -272,7 +306,7 @@ Additional optional elements may appear in the skill details, depending on the s
 - **Enhanced Media**: Optional video or audio content to enrich the learning experience
 - **Expiration**: A clear deadline indicating when the skill will expire (if applicable)
 
-Use the **Next** and **Previous** buttons featured both at the top and the bottom of the skill page to move between skills.
+Use the **Next** and **Previous** buttons at the top and bottom of the skill page to browse skills in list order. After you complete a skill in a learning path, use [**Up Next**](#continue-with-up-next) near the achievement date to follow the learning path.
 
 ::: tip Keyboard Shortcuts
 Navigate between skills using these keyboard shortcuts:

@@ -3,7 +3,7 @@
 The steps to getting started with SkillTree are:
 1. [Prerequisites](/dashboard/install-guide/quickStart.html#_1-prerequisites) - don't worry there isn't much here
 1. [Install and Start the Dashboard](/dashboard/install-guide/quickStart.html#_2-install-start-dashboard-and-service) and create your project
-1. *(Optional)* [Integrate Client Libraries](/dashboard/install-guide/quickStart.html#_3-integrate-client-libraries) into your application (examples will be provided)
+1. *(Optional)* [Integrate Client Libraries](#_4-integrate-client-libraries-optional) into your application (examples will be provided)
 
 ::: tip Please Note
 Please note that the integrating the SkillTree Client Library is **optional** and is only applicable when integrating gamification training directly into an existing or new web application.

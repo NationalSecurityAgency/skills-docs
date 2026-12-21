@@ -62,6 +62,24 @@ Cypress.Commands.overwrite('request', (originalFn, ...args) => {
     });
 });
 
+Cypress.Commands.add('discardRestoredForm', (dialogSelector = '[role="dialog"]:visible') => {
+    const discardButton = '[data-cy="discardContentButton"]';
+    const restoredMessage = '[data-cy="contentRestoredMessage"]';
+
+    // The Cancel button and restore warning render only after backup loading finishes.
+    return cy.get(dialogSelector).last().find('[data-cy="closeDialogBtn"]')
+        .should('be.visible')
+        .closest('[role="dialog"]')
+        .within(($dialog) => {
+            // Let Cypress wait for the button to become clickable during the dialog transition.
+            if ($dialog.find(discardButton).length) {
+                cy.get(discardButton).click();
+            }
+
+            cy.get(restoredMessage).should('not.exist');
+        });
+});
+
 Cypress.Commands.add('snap', (name, selector = null, options = {}) => {
     cy.wait(1500);
     let snapLoc = name;
@@ -83,6 +101,22 @@ Cypress.Commands.add('snap', (name, selector = null, options = {}) => {
     }
 });
 
+Cypress.Commands.add('snapWithRoundedWidth', (name, selector) => {
+    let originalWidth;
+    return cy.snap(name, selector, {
+        onBeforeScreenshot($content) {
+            const content = $content[0];
+            originalWidth = content.style.width;
+            // Cypress's crop and stitch steps round fractional widths differently.
+            const width = Math.round(content.getBoundingClientRect().width);
+            content.style.width = `${width}px`;
+        },
+        onAfterScreenshot($content) {
+            $content[0].style.width = originalWidth;
+        },
+    });
+});
+
 Cypress.Commands.add('login', (username = 'bill@email.org') => {
     cy.visit('/')
     cy.get('[id="username"]').type(username);
@@ -90,6 +124,11 @@ Cypress.Commands.add('login', (username = 'bill@email.org') => {
     cy.get('[data-cy="login"]').should('be.enabled')
     cy.get('[data-cy="login"]').click({force: true});
     cy.contains('Progress And Rankings');
+});
+
+// Render email-dependent controls for screenshots without configuring SMTP.
+Cypress.Commands.add('stubEmailAvailable', () => {
+    cy.intercept({ method: 'GET', pathname: '/public/isFeatureSupported', query: { feature: 'emailservice' } }, { body: true });
 });
 
 Cypress.Commands.add('saveEmailServer', () => {

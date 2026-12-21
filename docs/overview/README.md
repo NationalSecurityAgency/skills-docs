@@ -78,7 +78,7 @@ For example:
 - **Arrange skills under Subjects** - a way to group and organize skill definitions within a gamified training profile.
 - **Badges** - further reward your users by providing these prestigious symbols
 - **Self Reporting** - users can self report completion with mutliple handling strategies including Approval Queues and an Honor System
-- **AI Assistant** - Streamline content creation with AI-powered generation of skill descriptions and quiz questions, integrated throughout the SkillTree Dashboard.
+- **SI Assistant** - Streamline content creation with SI-powered generation of skill descriptions and quiz questions, integrated throughout the SkillTree Dashboard.
 - **Skills Catalog** - skills can be exported to the Catalog which makes those skills available for re-use in other projects
 - **Knowledge Checks** - requires successful passage of a quiz in order to earn the skill and its points
 - **Surveys** - method to get feedback about that skill or collect some pieces of important data related to the skill
@@ -143,12 +143,6 @@ SkillTree Platfrom is Open Source and can be found on <external-url label="GitHu
 - <external-url label="skills-client-examples" url="https://github.com/NationalSecurityAgency/skills-client-examples" />: Simple Integration examples using client libraries. 
 
 Please support SkillTree by adding a :star: to the <external-url label="skills-service" url="https://github.com/NationalSecurityAgency/skills-service"/> and <external-url label="skills-client" url="https://github.com/NationalSecurityAgency/skills-client" /> projects on GitHub. 
-
-<conditional visibilityFlag="showContributionGuide" :visibility-value="true">
-
-Please visit [Contribution Guide](/contribution/#contribution-guidelines) if you are interested to contribute to the SkillTree platform.
-
-</conditional>
 
 ## Accessibility
 SkillTree is committed to accessibility, employing both manual and automated testing to ensure an inclusive experience. 
@@ -227,9 +221,9 @@ points will be awarded toward Skill B until Skill A is fully accomplished.
 The screenshot below demonstrates visualization and management of a project's learning path:
 ![Project Learning Page](../screenshots/admin/page-project-learning-path.png)
 
-SkillTree's AI Assistant is a powerful tool that helps administrators create high-quality learning content quickly and efficiently. 
-The AI Assistant is integrated throughout the SkillTree Dashboard, providing automated content generation for various components of your learning ecosystem.
-![AI Generated Skill Description](../screenshots/admin/ai-gen-new-skill-description.png)
+SkillTree's SI Assistant is a powerful tool that helps administrators create high-quality learning content quickly and efficiently. 
+The SI Assistant is integrated throughout the SkillTree Dashboard, providing automated content generation for various components of your learning ecosystem.
+![SI Generated Skill Description](../screenshots/admin/ai-gen-new-skill-description.png)
 
 Almost every page in the SkillTree dashboard exposes metrics and statistics about that particular entity/concept. These
 metrics are very much context aware so as an example, graphs and charts you see on a subject page will be for that
@@ -257,8 +251,14 @@ specific subject and metrics on the project page will be for the entire project.
 SkillTree JS display libraries are integrated into your existing web-based application which provide your users a fully
 interactive user ranking and progress display. The screenshots below highlight some of the features of this display. 
 
-This is a landing page for the display components that shows user's progress and ranking:
-![Client Display Project Page](../screenshots/progress-and-ranking/client-display-proj.png)
+**Expanded view** shows detailed progress and ranking on the project landing page.
+![Movies project Skills Display in Expanded view](../screenshots/progress-and-ranking/client-display-proj.png)
+
+------------------------
+------------------------
+
+**[Compact view](/training-participation/take-training.html#compact-progress-view)** summarizes the same project's progress and leaves more room for its subject cards.
+![Movies project Skills Display in Compact view with six subject cards in two rows](../screenshots/progress-and-ranking/client-display-proj-compact.png)
 
 ------------------------
 ------------------------

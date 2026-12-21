@@ -5,6 +5,7 @@ context('Progress and Ranking: Generate Screenshots', () => {
   const displayWidth = 1200;
   beforeEach(() => {
     cy.viewport(displayWidth, 900);
+    cy.stubEmailAvailable();
     cy.login();
 
     cy.addToMyProjects('movies');
@@ -23,9 +24,12 @@ context('Progress and Ranking: Generate Screenshots', () => {
   it('Gen Select My Projects', () => {
     cy.viewport(1300, 900);
     cy.visit('/progress-and-rankings/manage-my-projects')
-    const tableSelector = '[data-cy="discoverProjectsTable"]';
-    const rowSelector = `${tableSelector} tbody tr`;
-    cy.get(rowSelector).should('have.length', 3).as('cyRows');
+    cy.get('[data-cy="discoverProjectsTable"]').within(() => {
+      cy.get('[data-cy="removeBtn-movies"]').should('be.visible');
+      cy.get('[data-cy="removeBtn-shows"]').should('be.visible');
+      cy.get('[data-cy="contactOwnerBtn_movies"]').should('be.visible');
+      cy.get('[data-cy="contactOwnerBtn_shows"]').should('be.visible');
+    });
     cy.snap('page-progress-and-rankings-manage-my-projects');
   })
 
@@ -65,12 +69,59 @@ context('Progress and Ranking: Generate Screenshots', () => {
 
   });
 
+  const closeProjectCelebrations = () => {
+    const closeButton = '[data-cy="closeCelebrationMsgBtn"]';
+    const projectDisplay = '[data-cy="skillsDisplayHome"]';
+
+    cy.get(projectDisplay).then(($display) => {
+      const $closeButtons = $display.find(closeButton);
+      if ($closeButtons.length) {
+        cy.wrap($closeButtons).each(($button) => {
+          cy.wrap($button).click();
+        });
+      }
+    });
+    cy.get(`${projectDisplay} ${closeButton}`).should('not.exist');
+  };
+
   it('Gen Skills Display - project', () => {
+    cy.viewport(1440, 900);
     cy.visit('/progress-and-rankings/projects/movies');
     cy.wait('@getConfig');
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="pointHistoryChart-animationEnded"]')
     cy.get('[data-cy="skillsDisplayHome"] [data-cy="subjectTileBtn"]').should('have.length', 6);
+    cy.get('[data-cy="contactOwnerBtn"]').should('be.visible');
+    closeProjectCelebrations();
     cy.snap('client-display-proj', '[data-cy="skillsDisplayHome"]');
+  });
+
+  it('Capture the Movies project and its subjects in Compact view', () => {
+    const projectDisplay = '[data-cy="skillsDisplayHome"]';
+    const toggle = '[data-cy="progressViewExpandCollapseButton"]';
+    const compactOverview = '[data-cy="compactProgressOverview"]';
+    const preferenceMessage = '[data-cy="progressViewPreferenceMessage"]';
+
+    cy.viewport(1440, 900);
+    cy.visit('/progress-and-rankings/projects/movies');
+    cy.wait('@getConfig');
+    cy.get(toggle).should('be.visible').and('be.enabled').then(($toggle) => {
+      // The screenshot account may already default to Compact view.
+      if ($toggle.attr('aria-expanded') === 'true') {
+        // Let Chart.js finish rendering before collapsing the expanded overview.
+        cy.get('[data-cy="pointHistoryChart-animationEnded"]').should('exist');
+        cy.get(toggle).click();
+        cy.get(`${preferenceMessage} button[aria-label="Close"]`).click();
+        cy.get(preferenceMessage).should('not.exist');
+      }
+    });
+
+    cy.get(compactOverview).should('be.visible');
+    cy.get(`${compactOverview} [data-cy="compactMetric-rank"]`).should('not.have.attr', 'aria-busy');
+    cy.get(`${compactOverview} [data-cy="viewLearningPathLink"]`).should('be.visible');
+    cy.get(`${projectDisplay} [data-cy="subjectTileBtn"]`).should('have.length', 6);
+    cy.get('[data-cy="contactOwnerBtn"]').should('be.visible');
+    closeProjectCelebrations();
+    cy.snap('client-display-proj-compact', projectDisplay);
   });
 
   it('Gen Skills Display - Learning Path', () => {
@@ -132,6 +183,37 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.snap('client-display-skill-page-avatar', '#mainContent2');
   });
 
+  it('Gen Skills Display - Up Next learning path link', () => {
+    const skillId = 'HarryPotterandthePhilosophersStone';
+    const learner = 'learning-path-screenshot@email.com';
+    const day = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+
+    cy.request('POST', '/logout');
+    cy.register(learner, 'password', 'Learning Path', 'Learner');
+    cy.login();
+
+    // Use older events so the achievement banner doesn't obscure the screenshot.
+    [10, 9, 8].forEach((daysAgo) => {
+      cy.request('POST', `/api/projects/movies/skills/${skillId}`, { userId: learner, timestamp: now - daysAgo * day });
+    });
+    cy.request('POST', '/logout');
+    cy.login(learner);
+
+    cy.visit(`/progress-and-rankings/projects/movies/subjects/Family/skills/${skillId}`);
+    cy.get('[data-cy="achievementDate"]').should('be.visible');
+    cy.get('[data-cy="nextLearningPathHint"]').should('be.visible').and('contain.text', 'Up Next');
+    cy.get('[data-cy="nextLearningPathHintItem_HarryPotterandtheChamberofSecrets"]').should('be.visible');
+    const content = '#mainContent2';
+    cy.get('[data-cy="achievementAndNextStep"]').then(($row) => {
+      const { top } = $row.closest(content)[0].getBoundingClientRect();
+      const { bottom } = $row[0].getBoundingClientRect();
+      cy.snap('client-display-learning-path-up-next', content, {
+        clip: { x: 0, y: 0, width: displayWidth, height: Math.ceil(bottom - top) + 4 },
+      });
+    });
+  });
+
   it('self report honor tag', () => {
     cy.visit('/progress-and-rankings/projects/movies/subjects/Comedy/skills/MonstersInc');
     cy.get('[data-cy="skillProgressTitle"]').should('be.visible')
@@ -140,13 +222,15 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.snap('client-display-self-report-honor-tag', '[data-cy="skillProgressTitle-MonstersInc"]');
   })
 
-  it('prerequisites card', () => {
+  it('prerequisites card shows the graph', () => {
+    // Cypress needs the entire canvas in the viewport to capture it.
+    cy.viewport(displayWidth, 1800);
     cy.visit('/progress-and-rankings/projects/movies/subjects/Action/skills/TheAvengers');
-    cy.get('[data-cy="skillProgressTitle"]').should('be.visible')
+    cy.get('[data-cy="prerequisitesGraph"]').should('have.attr', 'data-render-ready', 'true');
+    cy.get('[data-cy="prerequisitesGraph"] canvas').should('be.visible');
 
-    cy.wait(5000)
     cy.snap('client-display-card-prerequisites', '[data-cy="prerequisitesCard"]');
-  })
+  });
 
   it('Gen Skills Display - skill with depts', () => {
     cy.visit('/test-skills-display/movies/subjects/Family/skills/HarryPotterandtheGobletofFire');
@@ -171,45 +255,126 @@ context('Progress and Ranking: Generate Screenshots', () => {
     cy.snap('client-display-themed-proj', '[data-cy="skillsDisplayHome"]');
   })
 
-  it('Take quiz', () => {
-    cy.intercept('/api/projects/quizzesAndSurveys/skills/ShortScienceQuizSkill/summary').as('getQuizSummary')
-    cy.visit('/test-skills-display/quizzesAndSurveys/subjects/scienceQuizzes/skills/ShortScienceQuizSkill');
-    cy.wait(1000)
-    cy.get('[data-cy="skillsDisplayHome"] [data-cy="takeQuizBtn"]').click()
-    cy.wait('@getQuizSummary')
-    cy.wait(4000)
-    cy.get('[data-cy="skillsDisplayHome"]')
-        .then((param) => {
-          if(param.find('[data-cy="startQuizAttempt"]').length) {
-            cy.get('[data-cy="startQuizAttempt"]').click()
-          }
-        });
-    cy.get('[data-cy="skillsDisplayHome"]').find('[data-cy="question_1"]')
-        .then((param) => {
-          if (!param.find('[data-cy="selected_true"]').length) {
-            cy.get('[data-cy="question_1"] [data-cy="answer_1"]').click()
-          }
-        })
-    cy.get('[data-cy="skillsDisplayHome"]').find('[data-cy="question_2"]')
-        .then((param) => {
-          if (!param.find('[data-cy="selected_true"]').length) {
-            cy.get('[data-cy="question_2"] [data-cy="answer_2"]').click()
-          }
-        })
+  const quizProjectId = 'quizzesAndSurveys';
 
-    cy.snap('client-display-quiz-run', '[data-cy="skillsDisplayHome"]');
-  })
+  const createIfMissing = (collection, idKey, id, attributes) => {
+    return cy.request(collection).then(({ body }) => {
+      if (!body.some((item) => item[idKey].toLowerCase() === id.toLowerCase())) {
+        return cy.request('POST', `${collection}/${id}`, { [idKey]: id, ...attributes });
+      }
+    });
+  };
+
+  // The screenshot server can have Movies and Shows without the optional quiz dataset.
+  const ensureQuizSkill = ({ quizId, name, type, subjectId, subjectName, skillName, questions }) => {
+    const quizAdmin = `/admin/quiz-definitions/${quizId}`;
+    const projectAdmin = `/admin/projects/${quizProjectId}`;
+
+    createIfMissing('/app/quiz-definitions', 'quizId', quizId, { name, type });
+    cy.request(`${quizAdmin}/questions`).then(({ body }) => {
+      questions.slice(body.questions.length).forEach(({ question, options, correctIndex }) => {
+        cy.request('POST', `${quizAdmin}/create-question`, {
+          question,
+          questionType: 'SingleChoice',
+          answers: options.map((answer, index) => ({ answer, isCorrect: index === correctIndex })),
+        });
+      });
+    });
+
+    // The admin project list can omit existing projects that aren't pinned.
+    cy.request('POST', '/app/projectExist', { projectId: quizProjectId }).then(({ body: exists }) => {
+      if (!exists) {
+        return cy.request('POST', `/app/projects/${quizProjectId}`, { name: 'Surveys and Quizzes Skills' });
+      }
+    });
+    createIfMissing(`${projectAdmin}/subjects`, 'subjectId', subjectId, { name: subjectName });
+    createIfMissing(`${projectAdmin}/subjects/${subjectId}/skills`, 'skillId', `${quizId}Skill`, {
+      name: skillName,
+      pointIncrement: 100,
+      numPerformToCompletion: 1,
+      selfReportingType: 'Quiz',
+      quizId,
+    });
+    cy.request('POST', `${projectAdmin}/settings/production.mode.enabled`, {
+      projectId: quizProjectId,
+      setting: 'production.mode.enabled',
+      value: 'true',
+    });
+  };
+
+  it('Take quiz', () => {
+    const quizId = 'ShortScienceQuiz';
+    const subjectId = 'scienceQuizzes';
+    const display = '[data-cy="skillsDisplayHome"]';
+    const start = '[data-cy="startQuizAttempt"]';
+    const firstQuestion = '[data-cy="question_1"]';
+
+    ensureQuizSkill({
+      quizId, name: 'Short Science Quiz', type: 'Quiz', subjectId, subjectName: 'Science', skillName: 'Short Science',
+      questions: [
+        { question: 'Why does a spoon in a glass of water look bent?', options: ['Light is refracted.', 'Light is conducted.', 'Light is absorbed.'], correctIndex: 0 },
+        { question: 'How does a string carry sound between two paper cups?', options: ['It stretches.', 'It vibrates.', 'It is strong.'], correctIndex: 1 },
+      ],
+    });
+    cy.visit(`/test-skills-display/${quizProjectId}/subjects/${subjectId}/skills/${quizId}Skill`);
+    cy.get(`${display} [data-cy="takeQuizBtn"]`).click();
+    // A previous screenshot run can leave an attempt in progress.
+    cy.get(`${display} ${start}, ${display} ${firstQuestion}`).first().should('be.visible').then(($element) => {
+      if ($element.is(start)) {
+        cy.wrap($element).click();
+      }
+    });
+
+    [1, 2].forEach((number) => {
+      const answer = `${display} [data-cy="question_${number}"] [data-cy="answer_${number}"]`;
+      cy.get(answer).should('be.visible').then(($answer) => {
+        if (!$answer.find('[data-cy="selected_true"]').length) {
+          cy.wrap($answer).click();
+        }
+      });
+      cy.get(`${answer} [data-cy="selected_true"]`).should('exist');
+    });
+    cy.snap('client-display-quiz-run', display);
+  });
 
   it('quiz grading attempts page', () => {
+    const quizId = 'WhichTVcharacterareyou';
+    const name = 'Which TV character are you?';
+    const learner = 'user1@email.com';
+    const table = '[data-cy="myQuizAttemptsTable"]';
+    ensureQuizSkill({
+      quizId, name, type: 'Survey', subjectId: 'surveys', subjectName: 'Surveys', skillName: name,
+      questions: [
+        { question: 'Which Golden Girl are you?', options: ['Blanche Devereaux', 'Sophia Petrillo', 'Rose Nylund', 'Dorothy Zbornak'] },
+        { question: 'Which Friend are you?', options: ['Rachel', 'Phoebe', 'Ross', 'Monica', 'Chandler', 'Joey'] },
+        { question: 'Which Seinfeld character are you?', options: ['Kramer', 'George Costanza', 'Elaine Benes', 'Newman', 'Jerry Seinfeld'] },
+      ],
+    });
     cy.request('POST', '/logout');
-    cy.login('user1@email.com');
-    cy.visit('/progress-and-rankings/my-quiz-attempts')
-    cy.get('[data-cy="myQuizAttemptsTable"] [data-cy="skillsBTableTotalRows"]').should('have.text', '9')
-    cy.snap('page-my-quiz-attempts');
+    cy.register(learner, 'password', 'Quiz', 'Learner');
+    cy.login(learner);
+    cy.request({
+      url: '/api/quizAttempts',
+      qs: { quizNameQuery: name, limit: 10, page: 1, orderBy: 'started', ascending: false },
+    }).then(({ body }) => {
+      if (!body.data.some((attempt) => attempt.quizId === quizId)) {
+        const attemptUrl = `/api/quizzes/${quizId}/attempt`;
+        cy.request('POST', attemptUrl, { projectId: quizProjectId, skillId: `${quizId}Skill` }).then(({ body: attempt }) => {
+          attempt.questions.forEach(({ answerOptions }) => {
+            cy.request('POST', `${attemptUrl}/${attempt.id}/answers/${answerOptions[0].id}`, { isSelected: true });
+          });
+          cy.request('POST', `${attemptUrl}/${attempt.id}/complete`);
+        });
+      }
+    });
 
-    cy.get('[data-cy="myQuizAttemptsTable"] [data-p-index="0"] [data-cy="viewQuizAttempt"]').click()
+    cy.visit('/progress-and-rankings/my-quiz-attempts');
+    cy.get(table).contains('[data-cy="viewQuizAttempt"]', name).should('be.visible');
+    cy.snap('page-my-quiz-attempts');
+    cy.get(table).contains('[data-cy="viewQuizAttempt"]', name).click();
+    cy.get('[data-cy="quizName"]').should('have.text', name);
     cy.snap('page-my-quiz-single-attempt');
-  })
+  });
 
   it('training wide search modal', () => {
     cy.visit('/progress-and-rankings/projects/shows')
@@ -221,10 +386,9 @@ context('Progress and Ranking: Generate Screenshots', () => {
 
   it('contact form', () => {
     cy.visit('/progress-and-rankings/projects/movies/')
-    cy.wait('@getConfig');
-    cy.get('[data-cy="skillsDisplaySearchBtn"]')
     cy.get('[data-cy="contactOwnerBtn"]').click()
-    cy.get('[data-cy="contactProjectOwnerDialog"]').contains('Send your message to the administrators of Movies training')
+    cy.discardRestoredForm('[data-cy="contactProjectOwnerDialog"]');
+    cy.get('[data-cy="contactProjectOwnerDialog"]').contains('Send your message to the administrators of Movies training').should('be.visible');
     cy.snap('contact_admins_form', '[data-cy="contactProjectOwnerDialog"]');
   })
 

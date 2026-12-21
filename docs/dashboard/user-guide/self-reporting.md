@@ -45,7 +45,7 @@ the available Quizzes or Surveys.
 ![Quiz Skill Configuration Screenshot](../../screenshots/admin/component-quiz-skill.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-description-generation)
 :::
 
 ::: tip Useful Tips
@@ -66,7 +66,7 @@ The button's label will depend on the Self Reporting type, below is an example w
 
 ![Skills with Self Reporting](../../screenshots/progress-and-ranking/client-display-skills-selfReport.png)
 
-Skills with Self Reporting can be accessed in the Skills Display component embedded within your application (via [Client Libraries](/skills-client/#client-display-integration)) 
+Skills with Self Reporting can be accessed in the Skills Display component embedded within your application (via [Client Libraries](/skills-client/#skills-display-integration))
 
 In case of Self Reporting type of `Video` the configured video is displayed above the description and once fully
 watched (>96%) then the skill and its points are awarded!  
@@ -141,8 +141,7 @@ To learn more please visit [Installation Modes](/dashboard/install-guide/install
 If your organization is already running a centralized service then your POC would be able to answer that question. 
 
 ::: warning
-SkillTree [Root Admin](/dashboard/user-guide/users.html#root) must configure email notification settings before this feature can work. 
-Please visit the [Email Notifications Settings](/dashboard/user-guide/settings.html#email-notifications) to learn more.
+SkillTree <RootDocLink to="/dashboard/user-guide/users.html#root">Root Admin</RootDocLink> must configure email notification settings before this feature can work. <conditional visibilityFlag="showDocsForRootRole">Please visit the [Email Notifications Settings](/dashboard/user-guide/settings.html#email-notifications) to learn more.</conditional>
 :::
 
 </conditional>

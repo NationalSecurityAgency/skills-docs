@@ -1,10 +1,13 @@
 ---
 sidebar: false
 externalLinkIcon: false
-home: true
+type: home
+pageClass: st-home-page
 heroText: null
 tagline: null
 title: SkillTree Documentation
 ---
 
-<ClientOnly><HomePage /></ClientOnly>
+<main>
+  <ClientOnly><HomePage /></ClientOnly>
+</main>

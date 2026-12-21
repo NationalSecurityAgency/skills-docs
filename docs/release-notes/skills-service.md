@@ -8,6 +8,24 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 
 </conditional>
 
+## 5.1
+<release-date date="December 2026" />
+
+<span aria-hidden="true">🛠️</span> **Training administration**
+
+- **Skills Catalog credit follows project participation.** Learners receive credit for imported skills once they visit a project’s Progress and Rankings page or earn at least one point in that project. Any eligible progress they earned on the original skills carries over automatically, even if they earned it before participating in the project.
+- **[Copy questions between quizzes or between surveys](/dashboard/user-guide/quizzes-and-surveys.html#copy-questions-to-another-quiz-or-survey).** Copy one or more questions to another quiz or survey of the same type that you administer. The copies appear in their original order after the destination’s existing questions.
+- **[Remove a learner’s project progress](/dashboard/user-guide/users.html#remove-a-user-from-a-project).** In the project’s **Users** area, use **Remove User** to clear a learner’s participation and permanently delete their progress in that project. The learner keeps their account, roles, and access. SkillTree records the removal under **Project → Admin Activity**.
+- **[Browse large lists of shared prerequisites](/dashboard/user-guide/learning-path.html#cross-project-prerequisites).** Both sharing tables support pagination and sorting. Shared skills are hidden by default in the Learning Path **From** picker. Select **Include skills shared from other projects** to browse or search for them.
+- **Review more self-report requests at once.** The approval queue now offers page sizes of 50 and 100 requests.
+- **Refine SI-generated quiz questions with follow-up prompts.** The SI Assistant carries the latest answers forward as you refine a question. When you apply suggested wording to an existing matching question, its matching pairs are preserved.
+
+<span aria-hidden="true">🎓</span> **Learner experience**
+
+- **[Switch to a compact progress view](/training-participation/take-training.html#compact-progress-view).** Choose between **Compact** and **Expanded** views on project and subject progress pages. Project admins can set the default, and learners can choose their own default in **User Preferences**. Skills displays embedded through the Skills Client remember the learner’s choice in their browser.
+- **See what’s next in your learning path.** After completing a skill or project badge, follow the [**Up Next**](/training-participation/take-training.html#continue-with-up-next) link to the next available step. If the next item is locked, the link can take you to an unfinished prerequisite.
+- **Follow links in PDF slides.** Open web links and jump to other pages in the PDF directly from the slide viewer, even in full-screen mode.
+
 ## 5.0
 <release-date date="October 2026" />
 
@@ -25,7 +43,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 - **[Markdown Editing](/dashboard/user-guide/rich-text-editor.html)** - Enhanced the Rich Text Editor to support Markdown editing alongside the existing WYSIWYG (What You See Is What You Get) mode
 - **[Skill Copying](/dashboard/user-guide/skills.html#copying-skills-into-hidden-subjects)** - Added support for copying skills into hidden subjects, making it easier to prepare content before making it available to trainees
 - **[Contact Project Administrators](/dashboard/user-guide/quizzes-and-surveys.html#skill-association)** - Added a Contact button to the associated skills table on quiz and survey administration pages to email administrators of projects you cannot administer
-- **Software Stack Upgrades** - Upgraded Spring Boot, Spring AI, and Spring AWS
+- **Software Stack Upgrades** - Upgraded Spring Boot, Spring SI, and Spring AWS
 - **Database Migration Tool** - Migrated database schema management from Liquibase to Flyway
 - **Bug Fixes**
 
@@ -86,7 +104,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 - **Quiz Experience Enhancements**
   - **[Project Association Visibility](/training-participation/training-portfolio.html#quizzes-and-surveys-history)** - Enhanced My Quiz Attempts table and single attempt pages to display project associations with navigation back to the originating skill
   - **Try Again Functionality** - Added "Try Again" button on quiz-attempt pages when quizzes are failed and additional attempts remain available
-- **[Native Skills Filter](/dashboard/user-guide/users.html#progress-table-with-imported-skills)** - Added filter to project Users pages to display only users with points from native (non-imported) skills, with toggle option to show/hide imported points and achievements
+- **Native Skills Filter** - Added filter to project Users pages to display only users with points from native (non-imported) skills, with toggle option to show/hide imported points and achievements
 - **[Automated Email Notifications](/dashboard/user-guide/skills.html#expiration-notifications)**
   - **Expiration Reminders** - Automated email notifications to remind users when skills with daily expiration settings are approaching expiration
   - **Expiration Notifications** - Email notifications to inform users when monthly or yearly expiration skills have passed their expiration date and achievements were removed
@@ -119,9 +137,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 ## 4.1
 <release-date date="February 2026" />
-- ✨ **[AI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#ai-powered-grading)** - Streamlined grading experience for Input Text questions using AI technology
-  - Configure the AI grader with correct answers and confidence thresholds directly from question cards
-  - Automatic AI grading with transparency through confidence levels and detailed reasoning
+- ✨ **[SI-Powered Grading](/dashboard/user-guide/quizzes-and-surveys.html#si-powered-grading)** - Streamlined grading experience for Input Text questions using SI technology
+  - Configure the SI grader with correct answers and confidence thresholds directly from question cards
+  - Automatic SI grading with transparency through confidence levels and detailed reasoning
   - Manual grade-override functionality with optional user email notifications
   - Failed grading attempts are automatically retried
 - **Self-Admin Removal** - Allow users to remove themselves from admin roles
@@ -134,8 +152,8 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 ## 4.0
 <release-date date="January 2026" />
-- ✨ [AI-Powered Content Generation](/dashboard/user-guide/ai-assistant.html)
-  - **AI Assistant Integration**: Streamline your content creation with our new AI Assistant, now available for generating high-quality skill descriptions and quiz questions
+- ✨ [SI-Powered Content Generation](/dashboard/user-guide/ai-assistant.html)
+  - **SI Assistant Integration**: Streamline your content creation with our new SI Assistant, now available for generating high-quality skill descriptions and quiz questions
   - **Smart Quiz Creation**: Automatically generate complete quizzes for skills based on their descriptions, complete with multiple-choice questions and answers
 - **Improved Learning Path Display**: Better handling of large skill sets with optimized rendering and navigation as well as full-screen display option
 - **Improved Skill Navigation**: Quick access to adjacent skills with Previous and Next buttons in the Admin Skill Details page
@@ -290,9 +308,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
   - [Project Metrics Skills](/dashboard/user-guide/metrics.html#project-skills-metrics): Analyze skills data in a concise table format
   - [Skill Definitions](/dashboard/user-guide/skills.html#skills-definition-export): Access detailed skill definitions in a downloadable table on the subject page
 - User Training Transcript Export: Now, users can easily export their current training transcript to PDF format.
-  - Additionally, project admins have the ability to [export transcripts for any user](/dashboard/user-guide/users.html#skills-display-client-display) who has made progress in the project, providing greater flexibility and convenience for managing training records.
+  - Additionally, project admins have the ability to [export transcripts for any user](/dashboard/user-guide/users.html#individual-user-skills-display) who has made progress in the project, providing greater flexibility and convenience for managing training records.
 - Quiz and Survey Enhancements:
-  - Multi-Attempt Capability: A new property allows users to take [surveys](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion-2) or [quizzes](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion) multiple times, with accurate tracking and presentation of metrics.
+  - Multi-Attempt Capability: A new property allows users to take [surveys](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion-1) or [quizzes](/dashboard/user-guide/quizzes-and-surveys.html#setting-allow-retakes-after-completion) multiple times, with accurate tracking and presentation of metrics.
   - [Detailed Feedback](/dashboard/user-guide/quizzes-and-surveys.html#quiz-settings): A new quiz option provides users with detailed feedback on failed attempts, showing correct and incorrect questions and answers to help them learn and improve.
 - [Visual Learning Path Representation](/dashboard/user-guide/learning-path.html#learning-path): Enhanced the Learning Path graph to showcase the skills associated with each badge, providing a more intuitive visual representation of the Learning Path.
 - Skills Progress: Skills Display now has a new progress bar on project and subject pages which visualizes the number of completed skills, providing a clear and concise snapshot of user progress.
@@ -355,7 +373,7 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 #### 2.8
 <release-date date="July 2023" />
 - Added ability to embed [training videos](/dashboard/user-guide/skills.html#videos) into skill's description
-- Added ability to [achieve skill](/dashboard/user-guide/skills.html#achieve-skill-by-watching-the-video) based on watching embedded video
+- Added ability to [achieve skill](/dashboard/user-guide/skills.html#achieving-skills-through-audio-video-playback) based on watching embedded video
 - Added [bonus award](/dashboard/user-guide/badges.html#bonus-award) feature to create more competitive aspect to badges
 
 #### 2.7
@@ -450,9 +468,9 @@ Before upgrading from version 4 to version 5, review the [Version 5 Migration Gu
 
 #### 2.0
 <release-date date="August 2022" />
-- [Invite-Only / Private Project](/dashboard/user-guide/projects.html#setting-visibility) - Progress and Ranking pages can only be accessed by users who have been invited to join the project and who have accepted the invite, any other user attempting to access the project will receive an ``Access Denied`` error
+- [Invite-Only / Private Project](/dashboard/user-guide/projects.html#setting-project-discoverability) - Progress and Ranking pages can only be accessed by users who have been invited to join the project and who have accepted the invite, any other user attempting to access the project will receive an ``Access Denied`` error
 - [Copy Project Definition](/dashboard/user-guide/projects.html#copy-project) - use an existing Project as a template - copy its training profile (subjects, skills, badges, etc..) into a brand-new project.
-- [Move Skills](/dashboard/user-guide/skills.html#move-skills) between subjects and groups in the same project.
+- [Move Skills](/dashboard/user-guide/skills.html#moving-skills) between subjects and groups in the same project.
 - Project-level capability to [customize certain labels](/dashboard/user-guide/projects.html#setting-custom-labels) on the Skills Display components
 - Optionally require the comment/justification for self-report skills
 - When old client lib is being used, display a record on the [Issues](/dashboard/user-guide/projects.html#issues) page that suggests upgrading

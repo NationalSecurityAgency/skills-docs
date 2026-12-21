@@ -48,12 +48,14 @@ This UI component is integrated into your web-based application by utilizing Ski
 
 ![Integrated Application Image](./diagrams/Integration-SkillsDisplay.jpg)
 
-Below is a screenshot of the component's landing view: 
+Below is a screenshot of the component's landing page in **Expanded** view:
 
 ![Skills Platform Skills Display Image](../screenshots/progress-and-ranking/client-display-proj.png)
 
 Rank, Badges and Subject cards are clickable and allow users to drill down to those views.
-Please visit the [Screenshots](/overview/#ranking-and-progress-display) section to see more examples of the Skills Display component.
+Please visit the [Screenshots](/overview/#skills-display) section to see more examples of the Skills Display component.
+
+Learners can switch between **Compact** and **Expanded** views on project and subject progress pages. When SkillTree training is displayed inside your application, their choice is remembered in the current browser. See [Compact Progress View](/training-participation/take-training.html#compact-progress-view).
 
 ::: tip
 You can easily theme this component to match your application's look-and-feel.

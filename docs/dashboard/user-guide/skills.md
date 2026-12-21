@@ -11,7 +11,7 @@ To create a skill, navigate to ``Project -> Subject`` then click on ``Skill +``,
 ![SkillTree Skills Page](../../screenshots/admin/modal-skills-new_skill.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-description-generation)
 :::
 
 | Property                                                                         | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 
@@ -220,7 +220,7 @@ Here are simple steps to enable Skills Versioning in your application:
 1. When creating a skill, specify a target version (always last deployed version + 1)
    - Version selection can be found on the top-right in the create/edit skills dialogue
 1. When initializing the display component, provide the latest target version for that instance. 
-   - [Client Integration](/skills-client/#pure-javascript)
+   - [Client Integration](/skills-client/js.html#skills-display)
 
 
 Let's walk through a simple scenario to get a better understanding of how Skill Versioning operates. 
@@ -246,7 +246,7 @@ The skills from previous versions are automatically included, so version 3 will 
 :::   
 
 ::: warning Important
-Conveniently, the Skills Dashboard provides a way to view the [Client Display](/dashboard/user-guide/users.html#client-display) for a specific version. 
+Conveniently, the Skills Dashboard provides a way to view the [Client Display](/dashboard/user-guide/users.html#individual-user-skills-display) for a specific version.
 Navigate to ``Project -> User -> Client Display`` and then select a previous version on the drop-down located above the client display.  
 :::
 

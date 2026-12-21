@@ -30,6 +30,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.visit('/administrator/quizzes')
         cy.get('[data-cy="quizNameFilter"]')
         cy.get('[data-cy="btn_Quizzes And Surveys"]').click()
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="quizName"]')
         cy.get('[data-cy="quizDescription"] [data-cy="markdownEditorInput"]')
@@ -39,7 +40,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
 
     it('quiz page', () => {
         cy.visit('/administrator/quizzes/ShortScienceQuiz')
-        cy.get('[data-cy="editQuestionButton_1"')
+        cy.get('[data-cy="editQuestionButton_1"]')
         cy.snap('page-quiz');
     })
 
@@ -48,15 +49,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.visit('/administrator/quizzes/ShortScienceQuiz')
         cy.get('[data-cy="editQuestionButton_1"]')
         cy.get('[data-cy="btn_Questions"]').click()
-        // discard the form reload warning if present
-        cy.get('body').then(($body) => {
-            const $button = $body.find('[data-cy="discardContentButton"]')
-                .filter(':visible');
-
-            if ($button.length) {
-                cy.wrap($button.first()).click();
-            }
-        });
+        cy.discardRestoredForm();
         cy.get('[data-cy="answer-0"] [data-cy="selectCorrectAnswer"]').click()
         cy.get('[data-cy="answer-1"] [data-cy="selectCorrectAnswer"]').click()
         cy.get('[data-cy="answer-0"] [data-cy="answerText"]').type('Blue')
@@ -86,6 +79,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.get('@getConfig')
         cy.get('[data-cy="editQuestionButton_1"]')
         cy.get('[data-cy="btn_Questions"]').click()
+        cy.discardRestoredForm();
         cy.snap('ai-assistant-button', '.p-dialog button[data-cy="aiButton"]')
 
         cy.get('[data-cy="aiButton"]').click()
@@ -94,18 +88,19 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.get('[data-cy="aiModelsSelector"]  [data-cy="modelSettingsButton"]').click()
         cy.get('[data-cy="aiModelsSelector"] [data-cy="modelSettings"]').should('be.visible')
         cy.snap('ai-model-settings', '[data-cy="aiModelsSelector"]')
-        cy.get('[data-cy="instructionsInput"]').type('Off sides in ice hockey{enter}')
+        cy.get('[data-cy="instructionsInput"]').type('Great rock bands{enter}')
         cy.get('[data-cy="aiMsg-2"] [data-cy="finalSegment"]', {
           timeout: 60000,
         }).should('contain.text', 'Take a look at what I came up with!');
-        cy.get('div.p-dialog.p-component:has(span:contains("AI Assistant"))')
-        cy.snap('ai-gen-new-question', 'div.p-dialog.p-component:has(span:contains("AI Assistant"))')
+        cy.get('div.p-dialog.p-component:has(span:contains("SI Assistant"))')
+        cy.snap('ai-gen-new-question', 'div.p-dialog.p-component:has(span:contains("SI Assistant"))')
         cy.realPress('Escape');
     })
 
     it('configure quiz', () => {
         cy.visit('/administrator/projects/movies/subjects/Action/')
         cy.get('[data-cy="newSkillButton"]').click()
+        cy.discardRestoredForm();
         cy.get('[data-pc-name="pcmaximizebutton"]').click()
         cy.get('[data-cy="descriptionMarkdownEditor"]')
         cy.get('[data-cy="selfReportEnableCheckbox"]').click();
@@ -164,9 +159,10 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
     })
 
     it('quiz grading page', () => {
-        // going to expect email server is already configured
+        cy.stubEmailAvailable();
         cy.viewport(1100, 500);
         cy.visit('/administrator/quizzes/ChessInsight/grading')
+        cy.get('[data-cy="unsubscribeContainer"]').should('be.visible');
         cy.get('[data-cy="gradeBtn_user4@email.com"]').click()
         cy.get('[data-cy="question_1"] [data-cy="questionDisplayText"]')
         cy.snap('page-quiz-grading');
@@ -196,17 +192,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.visit('/administrator/quizzes/CodingLanguageandFrameworksPreferences')
         cy.get('[data-cy="editQuestionButton_1"]')
         cy.get('[data-cy="btn_Questions"]').click()
-        cy.get('[data-cy="questionText"] [data-cy="markdownEditorInput"]')
-
-        // discard the form reload warning if present
-        cy.get('body').then(($body) => {
-            const $button = $body.find('[data-cy="discardContentButton"]')
-                .filter(':visible');
-
-            if ($button.length) {
-                cy.wrap($button.first()).click();
-            }
-        });
+        cy.discardRestoredForm();
 
         cy.get('[data-cy="answer-0"] [data-cy="answerText"]').type('Blue')
         cy.get('[data-cy="answer-1"] [data-cy="answerText"]').type('Yellow')
@@ -231,7 +217,7 @@ context('Admin: Generate Quiz and Surveys Screenshots', () => {
         cy.get('[data-cy="answerForGrading"]')
         cy.get('[data-cy="saveGraderSettingsBtn"]').should('be.disabled')
 
-        cy.snap('component-ai-text-input-grader', '#mainContent2');
+        cy.snapWithRoundedWidth('component-ai-text-input-grader', '#mainContent2');
     })
 
 })

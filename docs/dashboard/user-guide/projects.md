@@ -18,7 +18,7 @@ To create a project click the ``Project +`` button.
 ![SkillTree Projects Admin](../../screenshots/admin/modal-projects-new_project.png)
 
 ::: tip
-Did you know, you can use **SkillTree's AI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#ai-powered-description-generation)
+Did you know, you can use **SkillTree's SI Assistant** to generate descriptions, [Learn more](/dashboard/user-guide/ai-assistant.html#si-powered-description-generation)
 :::
 
 A Project is composed of Subjects which are made up of Skills and a single skill defines a training unit within the gamification framework. 
@@ -143,6 +143,10 @@ setting will hide the group's information from the skill page.
 Trainee achievement celebrations are displayed throughout training displays when levels, badges, and skills are
 achieved. These congratulatory messages can be hidden by enabling the `Hide Achievement Celebration` setting.
 
+### Setting: Default to Compact User Progress
+
+Enable this setting to start learners in [Compact view](/training-participation/take-training.html#compact-progress-view) on project and subject progress pages. Learners can override this setting in [User Preferences](/training-participation/training-portfolio.html#preferences).
+
 ### Setting: Project Deletion Protection
 
 When this setting is enabled, project deletion will be prevented, and the Delete button will be hidden. 
@@ -179,7 +183,7 @@ The dropdown lists Admin Groups that you administer and that have not already be
 If the project has been configured with a visibility of ``Private Invite Only``, invite and access revocation are controlled here.
 
 ::: tip
-The ``Project User: Invite`` and ``Project User: Revoke`` user interface controls are only displayed if the project has been configured with a [Project Discoverability](/dashboard/user-guide/projects.html#setting-visibility) of Invite Only
+The ``Project User: Invite`` and ``Project User: Revoke`` user interface controls are only displayed if the project has been configured with a [Project Discoverability](#setting-project-discoverability) of Invite Only
 :::
 
 #### Invite Users
@@ -209,7 +213,7 @@ Each email recipient receives a unique project invite code, therefore distributi
 :::
 
 ::: warning Important
-To invite users to join a ``Private Invite Only`` project, the SkillTree instance MUST be configured to support email. Please see [Email Server Settings](/dashboard/user-guide/settings.html#email-settings) for more information.
+To invite users to join a ``Private Invite Only`` project, the SkillTree instance MUST be configured to support email. <conditional visibilityFlag="showDocsForRootRole">Please see [Email Server Settings](/dashboard/user-guide/settings.html#email-settings) for more information.</conditional>
 :::
 
 ##### Manage Invites Pending Acceptance

@@ -5,6 +5,7 @@
   "description": "SkillTree Docs",
   "author": "SkillTree Team",
   "scripts": {
+    "test": "node --test",
     "licenseDepCheck": "license-checker --production --onlyAllow='MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC' --summary",
     "docs:dev": "vuepress dev docs",
     "docs:build": "npm run licenseDepCheck && npm run updateBrowserslistDb && vuepress build docs",
@@ -17,17 +18,18 @@
     "updateBrowserslistDb": "npx update-browserslist-db@latest"
   },
   "dependencies": {
-    "vue": "3.5.28"
+    "vue": "3.5.47"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.19",
-    "@vuepress/plugin-register-components": "2.0.0-rc.66",
-    "@vuepress/plugin-search": "2.0.0-rc.70",
-    "@vuepress/theme-default": "2.0.0-rc.69",
-    "cypress": "15.10.0",
-    "cypress-real-events": "1.15.0",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/plugin-register-components": "2.0.0-rc.143",
+    "@vuepress/theme-default": "2.0.0-rc.144",
+    "cypress": "16.6.0",
+    "cypress-real-events": "1.15.1",
+    "jsdom": "31.3.0",
     "license-checker": "25.0.1",
-    "sass-embedded": "1.97.3",
-    "vuepress": "2.0.0-rc.19"
+    "pagefind": "1.6.0",
+    "sass-embedded": "1.109.0",
+    "vuepress": "2.0.0-rc.33"
   }
 }

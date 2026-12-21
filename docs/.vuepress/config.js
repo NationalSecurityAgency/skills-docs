@@ -3,9 +3,8 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { getDirname, path } from 'vuepress/utils'
-import { backToTopPlugin } from '@vuepress/plugin-back-to-top'
+import { pagefindPlugin } from './pagefind.js'
 const __dirname = import.meta.dirname || getDirname(import.meta.url)
-import { searchPlugin } from '@vuepress/plugin-search'
 
 const videosJson = require('./components/videos/skilltree-training-videos.json');
 
@@ -23,7 +22,6 @@ const videosJson = require('./components/videos/skilltree-training-videos.json')
  *  skillTreeServiceUrl=https://myverycoolsite.com : remove Install Guide; replaces all occurences of http://localhost:8080 with the provided url
  *  removeProgressAndRankingInstallNote=true : removes installation note in Progress and Ranking section; set this to true if the install enables Progress and Ranking views
  *  removeProgressAndRankingPageFromDashboardUserGuide=true: remove Progress and Ranking section if Progress and Ranking views are disabled
- *  removeContributionsGuide=true: remove Contribution Guide form docs
  *  noExternalLinks=true: there will be no external links in the docs
  *  removeDocsForRootRole=true: remove docs for root role
  */
@@ -31,7 +29,6 @@ const videosJson = require('./components/videos/skilltree-training-videos.json')
 let removeInstallGuide = false;
 let removeProgressAndRankingPageFromDashboardUserGuide = false;
 let removeProgressAndRankingInstallNote = false;
-let removeContributionsGuide = false;
 let removeDocsForRootRole = false;
 
 let removeAuthPageFromIntegrationGuide = false;
@@ -73,8 +70,6 @@ if (confValue) {
             docsTitle = val;
         } else if (key === 'installType') {
             installTypeProp = val;
-        } else if (key === 'removeContributionsGuide' && val === 'true') {
-            removeContributionsGuide = true;
         } else if (key === 'noExternalLinks' && val === 'true') {
             noExternalLinks = true;
         } else if (key === 'removeDocsForRootRole' && val === 'true') {
@@ -95,7 +90,6 @@ let nav = [
     { text: 'Training Participation Guide', link: '/training-participation/' },
     { text: 'Admin User Guide', link: '/dashboard/user-guide/' },
     { text: 'Integration Guide', link: '/skills-client/' },
-    { text: 'Contribute', link: '/contribution/' },
 ];
 
 let sidebar = [ { text: 'Overview', link: '/overview/', collapsible: true }];
@@ -107,7 +101,7 @@ if (videosJson.length > 0) {
 sidebar = sidebar.concat([{
         text: 'Install Guide',
         collapsible: true,
-        children: [
+        items: [
             '/dashboard/install-guide/',
             '/dashboard/install-guide/quickStart',
             '/dashboard/install-guide/distributions',
@@ -119,7 +113,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Admin User Guide',
         collapsible: true,
-        children: [
+        items: [
             '/dashboard/user-guide/',
             '/dashboard/user-guide/projects',
             '/dashboard/user-guide/subjects',
@@ -149,7 +143,7 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Training Participation Guide',
         collapsible: true,
-        children: [
+        items: [
             '/training-participation/',
             '/training-participation/training-portfolio',
             '/training-participation/take-training',
@@ -158,26 +152,16 @@ sidebar = sidebar.concat([{
     }, {
         text: 'Integration Guide',
         collapsible: true,
-        children: [
+        items: [
             '/skills-client/',
             '/skills-client/js',
             '/skills-client/auth',
             '/skills-client/endpoints',
-            '/skills-client/legacy',
-        ]
-    }, {
-        text: 'Open Source Contributions',
-        collapsible: true,
-        children: [
-            '/contribution/',
-            '/contribution/architecture.md',
-            '/contribution/devEnv.md',
         ]
     }, {
         text: 'Release Notes',
         collapsible: true,
-        sidebarDepth: 3,
-        children: [
+        items: [
             '/release-notes/',
             '/release-notes/skills-service.md',
             '/release-notes/skills-client.md',
@@ -187,7 +171,7 @@ sidebar = sidebar.concat([{
 
 if (removeDocsForRootRole) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Admin User Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('contact-admins'))
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('contact-admins'))
 }
 if (removeInstallGuide) {
     const toFilter = 'Install Guide';
@@ -196,26 +180,27 @@ if (removeInstallGuide) {
 }
 if (removeProgressAndRankingPageFromDashboardUserGuide) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Admin User Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('progress-and-ranking'))
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('progress-and-ranking'))
 }
 if (removeAuthPageFromIntegrationGuide) {
     const dashboardGuide = sidebar.find((item) => item.text === 'Integration Guide');
-    dashboardGuide.children = dashboardGuide.children.filter((item) => !item.endsWith('auth'))
-}
-if (removeContributionsGuide) {
-    nav = nav.filter((item) => item.text !== 'Contribute');
-    sidebar = sidebar.filter((item) => item.text !== 'Open Source Contributions');
+    dashboardGuide.items = dashboardGuide.items.filter((item) => !item.endsWith('auth'))
 }
 if (pkiAuthInstallOnly) {
     // remove Auth section all together, it's not adding any value to pki-only install
     const integrationGuide = sidebar.find((item) => item.text === 'Integration Guide');
-    integrationGuide.children = integrationGuide.children.filter((item) => !item.endsWith('auth'))
+    integrationGuide.items = integrationGuide.items.filter((item) => !item.endsWith('auth'))
 }
 
 console.log(`Sidebar object:\n${JSON.stringify(sidebar, null, 2)}`);
 
 export default defineUserConfig({
-    bundler: viteBundler(),
+    bundler: viteBundler({
+        viteOptions: {
+            // The theme helper imports VuePress-generated sidebar data via @temp.
+            ssr: { noExternal: ['@vuepress/theme-helper'] },
+        },
+    }),
     port: 9999,
     lang: 'en-US',
     description: 'Innovative approach to application training!',
@@ -231,33 +216,25 @@ export default defineUserConfig({
         registerComponentsPlugin({
             componentsDir: path.resolve(__dirname, './components'),
         }),
-        backToTopPlugin({ progress: false}),
-        searchPlugin({
-            isSearchable: (page) => {
-                if (removeContributionsGuide && page.path.startsWith('/contribution')) {
-                    return false;
-                }
-                if (removeInstallGuide && page.path.startsWith('/dashboard/install-guide')) {
-                    return false;
-                }
-
-                if (page.path.startsWith('/skills-client/legacy.html')) {
-                    return false
-                }
-                return true
-            },
-            getExtraFields: (page) => page.frontmatter.tags ?? [],
-        }),
+        pagefindPlugin(({ path }) => path !== '/' &&
+            !path.includes('/common/') &&
+            !path.startsWith('/skills-client/auth/') &&
+            !(removeInstallGuide && path.startsWith('/dashboard/install-guide/')) &&
+            !(removeAuthPageFromIntegrationGuide && path === '/skills-client/auth.html') &&
+            !(removeDocsForRootRole && path === '/dashboard/user-guide/contact-admins.html') &&
+            !(removeProgressAndRankingPageFromDashboardUserGuide && path === '/dashboard/user-guide/progress-and-ranking.html')
+        ),
     ],
     theme: defaultTheme({
         contributors: false,
         navbar: nav,
         sidebar,
-        sidebarDepth: 4,
-        container: 'fluid',
-        logo: '/img/skilltree_logo_v1.svg',
-        logoDark: '/img/skilltree_logo_v1_dark_mode.svg',
-        logoAlt: 'SkillTree Home',
+        outline: [2, 5],
+        logo: {
+            light: '/img/skilltree_logo_v1.svg',
+            dark: '/img/skilltree_logo_v1_dark_mode.svg',
+            alt: 'SkillTree Home',
+        },
         lastUpdated: true,
         visibility: {
             progressAndRankingInstallNote: !removeProgressAndRankingInstallNote,
@@ -268,13 +245,15 @@ export default defineUserConfig({
             allAuthModes: !pkiAuthInstallOnly && !passAuthInstallOnly,
             skillTreeServiceUrl: skillTreeServiceUrl && skillTreeServiceUrl.length > 0 && skillTreeServiceUrlDefaultValue !== skillTreeServiceUrl,
             showInstallGuide: !removeInstallGuide,
-            showContributionGuide: !removeContributionsGuide,
             showDocsForRootRole,
             noExternalLinks,
         },
         installType: installTypeProp,
         skillTreeServiceUrl,
         themePlugins: {
+            // Keep the chosen hash until scroll tracking accounts for the sticky header.
+            activeHeaderLinks: false,
+            backToTop: { progress: false },
             git: false,
         }
     }),

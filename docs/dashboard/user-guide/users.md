@@ -7,42 +7,21 @@ It will also touch on access management, and a way to view the Skill Display thr
 
 ### User Progress Table
 
-Easily track user progress in a specific project by visiting the User Progress Table, accessible via the 
-`Project -> Users` Page. This table provides a comprehensive overview of user performance, including:
+Open **Project → Users** to see who is participating in your project and how far they've progressed. Learners can appear in this table and its Excel export with **0 points** after opening the project's **Progress and Rankings** page. A project visit alone does not add a learner to the progress tables for individual subjects, skills, or badges.
 
-- User: Display user ID, first name, and last name (if available)
-- Progress: View total points earned, overall percent complete, and current level achieved
-- Recent Activity: See the date and time when points were last earned by each user
+- **User:** The learner's ID and name, when available.
+- **Progress:** The learner's total points, overall percent complete, and current level.
+- **First Seen:** The earliest date SkillTree has for the learner in this project. When both dates are available, SkillTree uses the earlier of the recorded participation date and the earliest retained earning date. In Excel, this column is **First Seen (UTC)**.
+- **Points Last Earned:** When the learner most recently earned points. The table and export show **N/A** when there is no earning date.
 
 ![User Progress Table](../../screenshots/admin/component-user_progress_table.png)
 
-::: tip
-Please note that a user has to earn at least 1 point in order to show up in on the Users table.
-:::
+#### Filters, Sorting and Export
 
-#### Filters, Sorting And Export
-The User Progress Table offers filtering, sorting, and export capabilities to help you analyze user performance. You can:
-
-- Filter by user ID, first name, and last name using the User Filter
-- Filter by minimum and maximum user progress percentage using the User Progress filter
-- *"Exclude Users that only earned points in imported skills"* toggle switch - only shown when there are [Skill Catalog](/dashboard/user-guide/skills-catalog.html#importing-skills) imported skills.  
-- Sort any column by clicking its header
-- Export table data to Excel by clicking the Export button in the top right
-
-::: tip
-Note that the export will respect any currently applied filters.
-:::
-
-##### Progress Table with Imported Skills
-
-If the project has imported and finalized skills from the [Skill Catalog](/dashboard/user-guide/skills-catalog.html#importing-skills), user progress tables will feature an **"Exclude Users that only earned points in imported skills"** toggle switch.
-When enabled, only users who have earned at least one point in native (non-imported) skills will be displayed in the progress tables.
-
-This filtering capability allows administrators to easily distinguish between users who have made progress specifically in their project's original skills versus those whose progress comes from a combination of both local and imported achievements.
-
-::: tip
-The toggle switch state is saved in the browser's local storage and will persist as you navigate between user progress tables for the overall project, subjects, skills, or badges.
-:::
+- Use **User Filter** to find learners by ID, first name, or last name.
+- Use **User Progress** to set a minimum and maximum completion percentage.
+- Click a column header to sort by that column.
+- Click **Export** in the top right to download the table data to Excel. The export respects your current filters.
 
 
 ### Users Archive 
@@ -76,21 +55,21 @@ Project administrators have the ability to remove individual, selected or all sk
 * To delete multiple skill events, select them and click the `Delete Selected` button
 
 ::: tip
-If you remove **all** of the skill events then it will practically remove this user from this project
+After **Delete All**, a learner can still appear in the project's **Users** table if SkillTree has recorded their participation, such as a visit to the project's Skills Display. SkillTree can restore eligible [Skills Catalog credit](./skills-catalog.md#how-learners-earn-credit) from the original project. To clear their participation and remove them from the table, see [Remove a user from a project](#remove-a-user-from-a-project).
 :::
 
 ### Individual User Skills Display
 
 You can see what the skills profile and progress display would look like for a particular user by navigating to a specific user page in the dashboard - ``Project -> Users -> Select a User -> User's Display``.
-This will allow you to see the project from the trainee's point of view. These displays depict the project skills profile and user's points at that exact moment.
+The preview shows the project from the learner's point of view, including their current progress. Opening an admin preview does not record learner participation.
 
 ::: tip
-We suggest visiting the [Skills Display](/skills-client/#skills-display) view often while building a skill profile to better understand how your users will view the gamification profile and their progress.
-Optionally you can also [Add Events Manually](/dashboard/user-guide/skills.html#manually-add-skill-event) to better understand the client display.
+We suggest visiting the [Skills Display](/skills-client/#skills-display-integration) view often while building a skill profile to better understand how your users will view the gamification profile and their progress.
+Optionally you can also [Add Events Manually](/dashboard/user-guide/skills.html#manually-report-skills) to better understand the client display.
 :::
 
 If your gamification profile is utilizing [Skills Versioning](/dashboard/user-guide/skills.html#skills-versioning) then you can view
-what the [Skills Display](/skills-client/#skills-display) would look like for a specific version by selecting a different version in the drop-down located on the top-right of the page.
+what the [Skills Display](/skills-client/#skills-display-integration) would look like for a specific version by selecting a different version in the drop-down located on the top-right of the page.
 
 ::: tip
 Project administrators can now easily export transcripts for users who have made progress in the project, providing a convenient way to manage training records. To download a user's transcript, follow these steps:
@@ -101,6 +80,21 @@ Project administrators can now easily export transcripts for users who have made
 
 This feature offers greater flexibility and convenience for managing training records, making it easier for project
 administrators to track user progress and stay organized.
+:::
+
+### Remove a user from a project
+
+Project administrators can remove a learner from the project's **Users** list and reset their progress.
+
+1. Go to **Project → Users**, select the learner, and open **User's Display**.
+2. Select **Remove User**.
+3. Review the effects in the confirmation dialog and confirm the removal.
+
+SkillTree permanently deletes the learner's existing project progress, including points and achievements, and records the removal under **Project → Admin Activity**. The learner keeps their SkillTree account, roles, and existing project access, so they can return and start again. If the project imports skills from the Skills Catalog, SkillTree can automatically restore eligible credit from the original project when the learner [participates again](./skills-catalog.md#how-learners-earn-credit).
+
+::: warning Effects on other projects
+- SkillTree deletes the learner's passed attempts and submissions awaiting grading for quizzes linked to the project. This can affect the learner's progress in other projects that share those quizzes.
+- If the project exports skills through the [Skills Catalog](./skills-catalog.md), the learner may lose points and achievements in projects that import those skills.
 :::
 
 ## Overall Progress

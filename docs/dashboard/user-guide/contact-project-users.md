@@ -4,7 +4,7 @@ A Project's Contact Users page gives Project Administrators the ability to commu
 based off a variety of different filters. 
 
 ::: warning Important
-This feature will only be enabled if the necessary [email configuration](/dashboard/user-guide/settings.html#email-notifications) properties have been set for this instance
+This feature will only be enabled if the necessary <RootDocLink to="/dashboard/user-guide/settings.html#email-notifications">email configuration</RootDocLink> properties have been set for this instance
 of SkillTree
 :::
 
