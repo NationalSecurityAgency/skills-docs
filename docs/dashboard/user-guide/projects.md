@@ -66,6 +66,8 @@ There are three possible values for the Project Discoverability setting:
 ``Private Invite Only`` projects can only be accessed by users who have been invited to join the project and who have accepted the invite. Any other user attempting to access the project will receive an Access Denied error. Users who have been 
 designated as Project Administrators will continue to have access to the project. Users can be invited to join the project using the [Project Access](/dashboard/user-guide/projects.html#invite-only) page.
 
+You can share individual skills through the Skills Catalog while keeping your project private. See [Exports from invite-only projects](/dashboard/user-guide/skills-catalog.html#exports-from-invite-only-projects).
+
 ::: warning
 There may be a delay of up to several minutes after changing a [Project Discoverability](/dashboard/user-guide/projects.html#setting-project-discoverability) from or to ``Private Invite Only`` before the change is reflected for all users.
 :::
