@@ -76,7 +76,34 @@ If ``User Info Service`` utilizes 2-way SSL then add the following client authen
 
 <Content path="/dashboard/install-guide/common/prod-install-basic-jvm-props.md"/>
 
-## Version 5 Migration Guide
+## Version 5.1.2 Migration Guide
+
+## Upgrade action required for Azure and Hydra sign-in
+
+SkillTree now identifies Azure and Hydra users by the issuer (`iss`) and subject (`sub`) in their validated OpenID Connect ID tokens. Flyway adds the account-binding column and its constraints automatically.
+
+Existing Azure and Hydra accounts do not have a recorded provider identity. To preserve a user's existing SkillTree ID, roles, project access, and history, an administrator must verify ownership and link the account before that user signs in. An unlinked sign-in creates a separate account.
+
+1. Upgrade every SkillTree instance, let Flyway apply the schema migration, and invalidate any persisted sessions before reopening sign-in.
+2. Verify ownership against trusted identity-provider and account records. A matching email address or display name alone is insufficient. Obtain the exact, case-sensitive `iss` and `sub` for this SkillTree client. Review any legacy account with a local password separately before linking.
+3. For each verified mapping, supply `legacy_user_id`, `registration_id` (`azure` or `hydra`), `issuer`, and `subject` as `psql` variables and run the following PostgreSQL update. Verify that it affects exactly one row. The database prevents linking the same identity to multiple accounts.
+
+   ```sql
+   UPDATE users
+   SET oidc_identity = 'oidc-' || encode(sha256(convert_to(:'issuer' || chr(10) || :'subject', 'UTF8')), 'hex')
+       || '-' || :'registration_id'
+   WHERE user_id = :'legacy_user_id' AND oidc_identity IS NULL AND password IS NULL;
+   ```
+
+Sign-in with Azure or Hydra requires the `openid` scope. For single-tenant Azure, configure the provider's `issuer-uri` as `https://login.microsoftonline.com/<tenant-id>/v2.0` and use the tenant-specific endpoints. For Hydra, configure the login provider to assign a stable, non-reassigned `sub` to each user.
+
+## Upgrade action for deployments that allow OAuth and password sign-in
+
+SkillTree refuses OAuth sign-in if the provider maps the user to a password-backed SkillTree account. Existing passwordless OAuth accounts keep their account IDs, subject to the Azure and Hydra upgrade steps above. Password reset only works for accounts that already have a local password.
+
+If OAuth sign-in is blocked by a conflicting account, verify ownership against trusted provider and SkillTree records before restoring access. If an account was already shared between OAuth and local sign-in before the upgrade, review the account's activity and revoke any affected sessions and tokens. The upgrade cannot determine who owns a previously shared account and does not change its password or permissions.
+
+## Version 5.0 Migration Guide
 
 skills-service version 5.0 introduces changes to database migrations, skills-client compatibility, and HTTP session storage. Review the requirements below before upgrading and coordinate the service deployment with any client application and configuration updates.
 
