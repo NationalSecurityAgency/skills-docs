@@ -33,7 +33,7 @@ spring.security.oauth2.client.provider.gitlab.token-uri=https://gitlab.com/oauth
 spring.security.oauth2.client.provider.gitlab.user-info-uri=https://gitlab.com/api/v4/user
 spring.security.oauth2.client.provider.gitlab.user-name-attribute=username
 
-# Azure AD
+# Azure AD (single tenant)
 spring.security.oauth2.client.registration.azure.client-id=<Azure App Registration client ID>
 spring.security.oauth2.client.registration.azure.client-secret=<Azure App Registration client secret>
 spring.security.oauth2.client.registration.azure.redirect-uri=https://<SkillTree Dashboard URL>/{action}/oauth2/code/{registrationId}
@@ -42,11 +42,11 @@ spring.security.oauth2.client.registration.azure.scope=openid,profile,email
 spring.security.oauth2.client.registration.azure.authorization-grant-type=authorization_code
 spring.security.oauth2.client.registration.azure.client-name=Azure
 spring.security.oauth2.client.registration.azure.provider=azuread
-spring.security.oauth2.client.provider.azuread.authorization-uri=https://login.microsoftonline.com/common/oauth2/v2.0/authorize
-spring.security.oauth2.client.provider.azuread.token-uri=https://login.microsoftonline.com/common/oauth2/v2.0/token
-spring.security.oauth2.client.provider.azuread.user-info-uri=https://graph.microsoft.com/oidc/userinfo
-spring.security.oauth2.client.provider.azuread.jwk-set-uri=https://login.microsoftonline.com/common/discovery/keys
+spring.security.oauth2.client.provider.azuread.issuer-uri=https://login.microsoftonline.com/<tenant-id>/v2.0
 ```
+
+For single-tenant Azure, replace `<tenant-id>` with your Microsoft Entra tenant ID. Spring discovers the provider endpoints from the issuer metadata. If you are updating an existing configuration, remove the explicit `authorization-uri`, `token-uri`, `user-info-uri`, and `jwk-set-uri` settings under `spring.security.oauth2.client.provider.azuread`; they override discovery. Verify that Azure supplies `given_name`, `family_name`, and `email` in the OIDC profile. SkillTree requires all three for Azure sign-in.
+
 Excluding a provider configuration section will prevent the respective OAuth login button from being added to the Login page. 
 
 Note: To disable username/password authentication entirely and *only* support OAuth based authentication, set the following configuration property:
