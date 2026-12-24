@@ -22,6 +22,21 @@ Exported skills have an **Exported** tag. Open **Project → Skills Catalog** to
 - To export skills from a group, expand the group, select the skills, and use **Action → Export To Catalog** within the group.
 :::
 
+### Exports from invite-only projects
+
+If you export a skill from a [Private Invite Only project](/dashboard/user-guide/projects.html#setting-project-discoverability), other projects can import it through the Skills Catalog. The export shares only that skill. Your project and its other content stay private.
+
+Learners who can access the importing project can self-report the skill there without an invitation to the source project. The importing project must [finalize the skill](#finalization), and the skill must have self-reporting enabled.
+
+What happens next depends on the skill's self-reporting type:
+
+- **Honor System:** SkillTree awards credit on the original skill as soon as the learner submits a qualifying report.
+- **Approval Queue:** The request goes to the source project's approval queue. The learner earns credit only after the request is approved.
+
+Earned credit [syncs to the imported copy in the background](#how-learners-earn-credit), so it may take a moment to appear.
+
+Learners can also self-report when the importing project's **Skills Display** is embedded in another web app.
+
 ## Importing Skills
 
 1. **Import skills.** Open the subject where you want to add the skills and click **Import**. Find and select one or more skills in the dialog.
