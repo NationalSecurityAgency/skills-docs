@@ -11,6 +11,14 @@ To obtain deployable artifacts please visit [Distributions](/dashboard/install-g
 ## 5.1
 <release-date date="December 2026" />
 
+<conditional visibilityFlag="showInstallGuide">
+
+::: warning Before Upgrading to 5.1.3
+If you use OAuth sign-in, review the [Version 5.1.3 Migration Guide](/dashboard/install-guide/prodInstall.html#version-5-1-3-migration-guide) before upgrading. Link verified legacy accounts before their first sign-in to preserve their roles, access, and training history.
+:::
+
+</conditional>
+
 <span aria-hidden="true">🛠️</span> **Training administration**
 
 - **Skills Catalog credit follows project participation.** Learners receive credit for imported skills once they visit a project’s Progress and Rankings page or earn at least one point in that project. Any eligible progress they earned on the original skills carries over automatically, even if they earned it before participating in the project.
